@@ -1,0 +1,177 @@
+
+/* LIGHT THEME */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme='light'] body {
+  background: #fffdf7;
+  color: #243b2b;
+}
+
+/* DARK THEME */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root[data-theme='dark'] body {
+  background: #101a14;
+  color: #e8efe9;
+}
+
+/* NAVBAR */
+:root[data-theme='dark'] .site-header {
+  background: #17251b;
+  border-bottom-color: #304536;
+}
+
+:root[data-theme='dark'] .nav-links a {
+  color: #dce8dd;
+}
+
+:root[data-theme='dark'] .nav-links a:hover,
+:root[data-theme='dark'] .nav-links a.active {
+  color: #79c58b;
+}
+
+:root[data-theme='dark'] .theme-toggle {
+  background: #26382b;
+  color: #f5f5e9;
+  border-color: #526b56;
+}
+
+/* HOMEPAGE */
+:root[data-theme='dark'] .home-page {
+  background: #101a14;
+  color: #e8efe9;
+}
+
+:root[data-theme='dark'] .hero-content h1,
+:root[data-theme='dark'] .section-heading h2,
+:root[data-theme='dark'] .category-content h3,
+:root[data-theme='dark'] .services-intro h2,
+:root[data-theme='dark'] .service-card h3 {
+  color: #e8f1e8;
+}
+
+:root[data-theme='dark'] .hero-description,
+:root[data-theme='dark'] .section-heading p,
+:root[data-theme='dark'] .category-content p,
+:root[data-theme='dark'] .services-intro p,
+:root[data-theme='dark'] .service-card p {
+  color: #b5c4b8;
+}
+
+:root[data-theme='dark'] .hero-label {
+  background: #3b3520;
+  color: #f5c842;
+}
+
+:root[data-theme='dark'] .hero-points span {
+  color: #b9d6bf;
+}
+
+:root[data-theme='dark'] .secondary-button {
+  color: #e8efe9;
+  border-color: #d6a928;
+}
+
+:root[data-theme='dark'] .secondary-button:hover {
+  background: #303523;
+}
+
+:root[data-theme='dark'] .category-card,
+:root[data-theme='dark'] .service-card {
+  background: #1b2a20;
+  border-color: #35483a;
+}
+
+:root[data-theme='dark'] .category-link,
+:root[data-theme='dark'] .service-card a {
+  color: #83d398;
+}
+
+:root[data-theme='dark'] .services-section {
+  background: #17251b;
+}
+
+:root[data-theme='dark'] .service-number {
+  color: #758779;
+}
+
+:root[data-theme='dark'] .service-icon {
+  background: #3b3520;
+}
+
+/* SHOP PAGE */
+:root[data-theme='dark'] .shop-page {
+  background: #101a14;
+  color: #e8efe9;
+}
+
+:root[data-theme='dark'] .shop-container {
+  color: #e8efe9;
+}
+
+:root[data-theme='dark'] .shop-topbar h2,
+:root[data-theme='dark'] .results-heading h2,
+:root[data-theme='dark'] .product-information h3 {
+  color: #e8efe9;
+}
+
+:root[data-theme='dark'] .shop-topbar p,
+:root[data-theme='dark'] .results-heading span,
+:root[data-theme='dark'] .product-information p {
+  color: #b5c4b8;
+}
+
+:root[data-theme='dark'] .cart-summary,
+:root[data-theme='dark'] .product-card {
+  background: #1b2a20;
+  border-color: #35483a;
+}
+
+:root[data-theme='dark'] .cart-summary small,
+:root[data-theme='dark'] .product-price small {
+  color: #b5c4b8;
+}
+
+:root[data-theme='dark'] .shop-controls input {
+  background: #1b2a20;
+  border-color: #405745;
+  color: #f0f5f0;
+}
+
+:root[data-theme='dark'] .shop-controls input::placeholder {
+  color: #9aaa9e;
+}
+
+:root[data-theme='dark'] .category-filters button {
+  background: #1b2a20;
+  border-color: #405745;
+  color: #dce8dd;
+}
+
+:root[data-theme='dark'] .category-filters button:hover,
+:root[data-theme='dark'] .category-filters button.selected {
+  background: #246b3b;
+  border-color: #246b3b;
+  color: #fff;
+}
+
+:root[data-theme='dark'] .product-card-bottom {
+  border-top-color: #35483a;
+}
+
+:root[data-theme='dark'] .empty-products {
+  color: #b5c4b8;
+}
+
+/* GENERAL */
+:root[data-theme='dark'] .app-shell {
+  min-height: 100vh;
+}
+
+:root[data-theme='dark'] .app-shell main:not(.home-page):not(.shop-page) {
+  color: #e8efe9;
+}

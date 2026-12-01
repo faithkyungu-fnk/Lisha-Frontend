@@ -1,16 +1,17 @@
+
 import { Link, NavLink } from 'react-router-dom'
 import './Navbar.css'
 
-export default function Navbar() {
+export default function Navbar({ theme, toggleTheme }) {
   return (
     <header className="site-header">
       <div className="navbar container">
         <Link to="/" className="brand">
-          <span className="brand-icon">🌱</span>
-          <span>
-            <strong>Lisha Agrovet</strong>
-            <small>Growing better farming</small>
-          </span>
+          <img
+            src="/lisha-logo.png"
+            alt="Lisha Agrovet"
+            className="brand-logo"
+          />
         </Link>
 
         <nav className="nav-links" aria-label="Main navigation">
@@ -21,9 +22,20 @@ export default function Navbar() {
           <NavLink to="/contact">Contact</NavLink>
         </nav>
 
-        <Link to="/shop" className="nav-button">
-          Explore Shop
-        </Link>
+        <div className="navbar-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+          >
+            {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+          </button>
+
+          <Link to="/shop" className="nav-button">
+            Explore Shop
+          </Link>
+        </div>
       </div>
     </header>
   )

@@ -1,49 +1,50 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+
+import { useEffect, useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import Home from './pages/Home.jsx'
+import Shop from './pages/Shop'
 import './App.css'
+import './theme.css'
 
-function PagePlaceholder({ title }) {
+function Placeholder({ title }) {
   return (
-    <main>
+    <main style={{ padding: '80px 5%', textAlign: 'center' }}>
       <h1>{title}</h1>
-      <p>This page is being built.</p>
-      <Link to="/">Return home</Link>
-    </main>
-  )
-}
-
-function Home() {
-  return (
-    <main>
-      <h1>Lisha Agrovet</h1>
-      <p>Your farm inputs, animal health services, and farmer training.</p>
-
-      <nav aria-label="Main navigation">
-        <Link to="/shop">Shop</Link>
-        {' | '}
-        <Link to="/services">Services</Link>
-        {' | '}
-        <Link to="/training">Training</Link>
-        {' | '}
-        <Link to="/contact">Contact</Link>
-        {' | '}
-        <Link to="/login">Sign in</Link>
-      </nav>
+      <p>This section is under development.</p>
     </main>
   )
 }
 
 export default function App() {
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem('lisha-theme') || 'light'
+  )
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    localStorage.setItem('lisha-theme', theme)
+  }, [theme])
+
+  function toggleTheme() {
+    setTheme((current) => current === 'light' ? 'dark' : 'light')
+  }
+
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/shop" element={<PagePlaceholder title="Shop" />} />
-        <Route path="/services" element={<PagePlaceholder title="Services" />} />
-        <Route path="/training" element={<PagePlaceholder title="Training" />} />
-        <Route path="/contact" element={<PagePlaceholder title="Contact" />} />
-        <Route path="/login" element={<PagePlaceholder title="Sign in" />} />
-        <Route path="*" element={<PagePlaceholder title="Page not found" />} />
-      </Routes>
+      <div className="app-shell">
+        <Navbar theme={theme} toggleTheme={toggleTheme} />
+
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/services" element={<Placeholder title="Our Services" />} />
+          <Route path="/training" element={<Placeholder title="Farmer Training" />} />
+          <Route path="/contact" element={<Placeholder title="Contact Us" />} />
+          <Route path="/login" element={<Placeholder title="Sign In" />} />
+          <Route path="*" element={<Placeholder title="Page Not Found" />} />
+        </Routes>
+      </div>
     </BrowserRouter>
   )
 }
