@@ -1,12 +1,43 @@
 
-import { useMemo, useState } from 'react'
-import { categories, products } from '../data/products'
+import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { getProducts, getCategories } from '../services/productService'
+import { useCart } from '../context/CartContext'
 import './Shop.css'
 
 export default function Shop() {
   const [activeCategory, setActiveCategory] = useState('All')
   const [search, setSearch] = useState('')
-  const [cartCount, setCartCount] = useState(0)
+  const [products, setProducts] = useState([])
+  const [categories, setCategories] = useState(['All'])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  const { addToCart, cartCount } = useCart()
+
+  useEffect(() => {
+    async function loadShopData() {
+      try {
+        setLoading(true)
+        setError('')
+
+        const [productData, categoryData] = await Promise.all([
+          getProducts(),
+          getCategories(),
+        ])
+
+        setProducts(productData)
+        setCategories(categoryData)
+      } catch (err) {
+        console.error('Failed to load shop data:', err)
+        setError('We could not load the products. Please try again.')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadShopData()
+  }, [])
 
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
@@ -20,13 +51,13 @@ export default function Shop() {
 
       return matchesCategory && matchesSearch
     })
-  }, [activeCategory, search])
+  }, [products, activeCategory, search])
 
   return (
     <main className="shop-page">
       <section className="shop-hero">
         <div className="shop-hero-content">
-          <span className="eyebrow">LISHA AGROVET COLLECTION</span>
+          <span className="eyebrow">LISHA AGRIVITA COLLECTION</span>
           <h1>Everything Your Farm Needs.</h1>
           <p>
             Explore agricultural supplies, livestock feeds,
@@ -47,13 +78,13 @@ export default function Shop() {
             <p>Find the right supplies for your farm.</p>
           </div>
 
-          <div className="cart-summary">
+          <Link to="/cart" className="cart-summary">
             <span>🛒</span>
             <div>
               <strong>{cartCount} items</strong>
-              <small>Cart preview</small>
+              <small>View your cart</small>
             </div>
-          </div>
+          </Link>
         </div>
 
         <div className="shop-controls">
@@ -84,66 +115,103 @@ export default function Shop() {
             <h2>
               {activeCategory === 'All' ? 'All products' : activeCategory}
             </h2>
-            <span>{filteredProducts.length} products</span>
+
+            <span>
+              {loading ? 'Loading...' : `${filteredProducts.length} products`}
+            </span>
           </div>
 
-          <div className="product-grid">
-            {filteredProducts.map((product) => (
-              <article className="product-card" key={product.id}>
-                <div className="product-image">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    loading="lazy"
-                    onError={(event) => {
-                      event.currentTarget.style.display = 'none'
-                    }}
-                  />
-                </div>
+          {loading && <p className="shop-message">Loading products...</p>}
 
-                <div className="product-information">
-                  <span className="product-category">
-                    {product.category}
-                  </span>
-
-                  <h3>{product.name}</h3>
-                  <p>{product.description}</p>
-
-                  <div className="product-card-bottom">
-                    <div className="product-price">
-                      {product.price > 0 ? (
-                        <>
-                          <strong>
-                            KSh {product.price.toLocaleString('en-KE')}
-                          </strong>
-                          <small>{product.unit}</small>
-                        </>
-                      ) : (
-                        <>
-                          <strong>Call for price</strong>
-                          {product.unit && <small>{product.unit}</small>}
-                        </>
-                      )}
-                    </div>
-
-                    <button
-                      type="button"
-                      className="add-cart-button"
-                      onClick={() => setCartCount((count) => count + 1)}
-                    >
-                      Add to cart
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {filteredProducts.length === 0 && (
+          {!loading && error && (
             <div className="empty-products">
-              <h3>No products found</h3>
-              <p>Try another search or choose a different category.</p>
+              <h3>Unable to load products</h3>
+              <p>{error}</p>
             </div>
+          )}
+
+          {!loading && !error && (
+            <>
+              <div className="product-grid">
+                {filteredProducts.map((product) => (
+                  <article className="product-card" key={product.id}>
+                    <Link
+                      to={`/shop/${product.id}`}
+                      className="product-card-image-link"
+                      aria-label={`View ${product.name}`}
+                    >
+                      <div className="product-image">
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          loading="lazy"
+                          decoding="async"
+                          width="400"
+                          height="300"
+                          onError={(event) => {
+                            event.currentTarget.onerror = null
+                            event.currentTarget.src =
+                              '/images/product-placeholder.svg'
+                          }}
+                        />
+                      </div>
+                    </Link>
+
+                    <div className="product-information">
+                      <span className="product-category">
+                        {product.category}
+                      </span>
+
+                      <h3>
+                        <Link
+                          to={`/shop/${product.id}`}
+                          className="product-title-link"
+                        >
+                          {product.name}
+                        </Link>
+                      </h3>
+
+                      <p>{product.description}</p>
+
+                      <div className="product-card-bottom">
+                        <div className="product-price">
+                          {product.price > 0 ? (
+                            <>
+                              <strong>
+                                KSh {product.price.toLocaleString('en-KE')}
+                              </strong>
+                              <small>{product.unit}</small>
+                            </>
+                          ) : (
+                            <>
+                              <strong>Call for price</strong>
+                              {product.unit && <small>{product.unit}</small>}
+                            </>
+                          )}
+                        </div>
+
+                        <button
+                          type="button"
+                          className="add-cart-button"
+                          onClick={() => addToCart(product)}
+                        >
+                          Add to cart
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              {filteredProducts.length === 0 && (
+                <div className="empty-products">
+                  <h3>No products found</h3>
+                  <p>
+                    Try another search or choose a different category.
+                  </p>
+                </div>
+              )}
+            </>
           )}
         </section>
       </section>
