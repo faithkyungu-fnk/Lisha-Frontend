@@ -1,9 +1,9 @@
-
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Home from './pages/Home.jsx'
 import Shop from './pages/Shop'
+import About from './pages/About'
 import './App.css'
 import './theme.css'
 
@@ -37,6 +37,7 @@ export default function App() {
 
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/services" element={<Placeholder title="Our Services" />} />
           <Route path="/training" element={<Placeholder title="Farmer Training" />} />

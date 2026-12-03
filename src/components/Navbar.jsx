@@ -1,4 +1,3 @@
-
 import { Link, NavLink } from 'react-router-dom'
 import './Navbar.css'
 
@@ -9,13 +8,14 @@ export default function Navbar({ theme, toggleTheme }) {
         <Link to="/" className="brand">
           <img
             src="/lisha-logo.png"
-            alt="Lisha Agrovet"
+            alt="Lisha Agrivita"
             className="brand-logo"
           />
         </Link>
 
         <nav className="nav-links" aria-label="Main navigation">
           <NavLink to="/">Home</NavLink>
+          <NavLink to="/about">About</NavLink>
           <NavLink to="/shop">Shop</NavLink>
           <NavLink to="/services">Services</NavLink>
           <NavLink to="/training">Training</NavLink>
