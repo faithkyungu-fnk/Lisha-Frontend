@@ -1,0 +1,354 @@
+
+.contact-page {
+  --contact-green: #245b38;
+  --contact-dark: #193c29;
+  --contact-muted: #68776c;
+  --contact-cream: #faf9f3;
+  color: #293b30;
+  background: #fff;
+}
+
+.contact-page * {
+  box-sizing: border-box;
+}
+
+.contact-hero {
+  min-height: 370px;
+  padding: 75px max(5%, calc((100% - 1120px) / 2));
+  background: var(--contact-cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.contact-hero-content {
+  max-width: 680px;
+}
+
+.contact-eyebrow {
+  display: inline-block;
+  color: var(--contact-green);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 16px;
+}
+
+.contact-hero h1 {
+  color: var(--contact-dark);
+  font-size: clamp(2.7rem, 6vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 0 0 20px;
+}
+
+.contact-hero-content > p {
+  max-width: 580px;
+  color: var(--contact-muted);
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.contact-primary-button,
+.contact-whatsapp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 22px;
+  margin-top: 17px;
+  background: var(--contact-green);
+  color: #fff;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.contact-primary-button:hover,
+.contact-whatsapp-button:hover {
+  background: var(--contact-dark);
+  transform: translateY(-2px);
+}
+
+.contact-hero-decoration {
+  width: 225px;
+  height: 225px;
+  flex: 0 0 225px;
+  border: 1px solid #d9e4d1;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--contact-green);
+  gap: 12px;
+  transform: rotate(-8deg);
+}
+
+.contact-decoration-circle {
+  width: 125px;
+  height: 125px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8efdc;
+  color: var(--contact-dark);
+  font-family: Georgia, serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+}
+
+.contact-hero-decoration > span {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.contact-main {
+  width: min(1120px, 90%);
+  margin: 0 auto;
+  padding: 80px 0;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 75px;
+  align-items: start;
+}
+
+.contact-information h2,
+.contact-form-panel h2 {
+  color: var(--contact-dark);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.2;
+  margin: 0 0 15px;
+}
+
+.contact-intro,
+.contact-form-panel > p {
+  color: var(--contact-muted);
+  line-height: 1.8;
+  margin: 0 0 30px;
+}
+
+.contact-detail {
+  display: flex;
+  gap: 16px;
+  margin: 27px 0;
+}
+
+.contact-icon {
+  flex: 0 0 45px;
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf3e7;
+  color: var(--contact-green);
+  font-size: 1.3rem;
+}
+
+.contact-detail h3 {
+  color: var(--contact-dark);
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+
+.contact-detail a,
+.contact-detail p {
+  display: block;
+  color: var(--contact-green);
+  font-weight: 700;
+  text-decoration: none;
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.contact-detail a:hover {
+  text-decoration: underline;
+}
+
+.contact-detail span {
+  display: block;
+  color: var(--contact-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.contact-detail .contact-directions {
+  font-size: 0.86rem;
+  margin-top: 8px;
+}
+
+.contact-hours {
+  padding: 23px 0;
+  margin-top: 30px;
+  border-top: 1px solid #e6ece4;
+  border-bottom: 1px solid #e6ece4;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 14px;
+  color: var(--contact-muted);
+  font-size: 0.88rem;
+}
+
+.hours-row strong {
+  color: var(--contact-dark);
+  text-align: right;
+}
+
+.contact-whatsapp-button {
+  margin-top: 25px;
+}
+
+.contact-form-panel {
+  padding: 38px;
+  background: var(--contact-cream);
+  border: 1px solid #edf0e8;
+  border-radius: 12px;
+}
+
+.contact-form-panel > p {
+  margin-bottom: 25px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.contact-form label {
+  color: var(--contact-dark);
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #dce4d9;
+  border-radius: 6px;
+  background: #fff;
+  color: #293b30;
+  font: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: var(--contact-green);
+  box-shadow: 0 0 0 3px #245b3818;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 125px;
+}
+
+.contact-submit-button {
+  width: 100%;
+  border: 0;
+  border-radius: 7px;
+  padding: 16px;
+  margin-top: 12px;
+  background: var(--contact-green);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.contact-submit-button:hover {
+  background: var(--contact-dark);
+}
+
+.contact-form small {
+  color: var(--contact-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  text-align: center;
+  margin-top: 5px;
+}
+
+.contact-bottom {
+  padding: 65px 20px;
+  background: #eef3e7;
+  text-align: center;
+}
+
+.contact-bottom h2 {
+  color: var(--contact-dark);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin: 0 0 12px;
+}
+
+.contact-bottom p {
+  color: var(--contact-muted);
+  margin: 0;
+  line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+  .contact-hero {
+    padding: 60px 6%;
+  }
+
+  .contact-hero-decoration {
+    width: 170px;
+    height: 170px;
+    flex-basis: 170px;
+  }
+
+  .contact-decoration-circle {
+    width: 95px;
+    height: 95px;
+    font-size: 2.2rem;
+  }
+
+  .contact-main {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding: 60px 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-hero {
+    min-height: auto;
+    padding: 48px 6%;
+  }
+
+  .contact-hero-decoration {
+    display: none;
+  }
+
+  .contact-hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .contact-primary-button,
+  .contact-whatsapp-button {
+    width: 100%;
+  }
+
+  .contact-form-panel {
+    padding: 25px 19px;
+  }
+
+  .hours-row {
+    font-size: 0.82rem;
+  }
+}

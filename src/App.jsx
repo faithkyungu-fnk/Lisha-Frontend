@@ -1,22 +1,16 @@
+
 import { useEffect, useState } from 'react'
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-} from 'react-router-dom'
-
-
-
-
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import Navbar from './components/Navbar'
 
-import Home from './pages/Home'
+import Home from './pages/Home.jsx'
 import About from './pages/About'
 import Shop from './pages/Shop'
-import Services from './pages/Services'
 import ProductDetails from './pages/ProductDetails'
 import Cart from './pages/Cart'
+import Services from './pages/Services'
+import Contact from './pages/Contact'
 
 import { CartProvider } from './context/CartContext'
 
@@ -25,19 +19,17 @@ import './theme.css'
 
 function Placeholder({ title }) {
   return (
-    <main className="placeholder-page">
-      <div className="container">
-        <h1>{title}</h1>
-        <p>This page is currently being developed.</p>
-      </div>
+    <main style={{ padding: '80px 5%', textAlign: 'center' }}>
+      <h1>{title}</h1>
+      <p>This section is under development.</p>
     </main>
   )
 }
 
-function App() {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('lisha-theme') || 'light'
-  })
+export default function App() {
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem('lisha-theme') || 'light'
+  )
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -45,15 +37,15 @@ function App() {
   }, [theme])
 
   function toggleTheme() {
-    setTheme((currentTheme) =>
-      currentTheme === 'light' ? 'dark' : 'light'
+    setTheme((current) =>
+      current === 'light' ? 'dark' : 'light'
     )
   }
 
   return (
     <BrowserRouter>
       <CartProvider>
-        <div className={`app-shell ${theme}`}>
+        <div className="app-shell">
           <Navbar
             theme={theme}
             toggleTheme={toggleTheme}
@@ -64,6 +56,8 @@ function App() {
 
             <Route path="/about" element={<About />} />
 
+            <Route path="/services" element={<Services />} />
+
             <Route path="/shop" element={<Shop />} />
 
             <Route
@@ -73,10 +67,7 @@ function App() {
 
             <Route path="/cart" element={<Cart />} />
 
-            <Route
-              path="/services"
-              element={<Services />}
-            />
+            <Route path="/contact" element={<Contact />} />
 
             <Route
               path="/training"
@@ -84,13 +75,8 @@ function App() {
             />
 
             <Route
-              path="/contact"
-              element={<Placeholder title="Contact Us" />}
-            />
-
-            <Route
               path="/login"
-              element={<Placeholder title="Login" />}
+              element={<Placeholder title="Sign In" />}
             />
 
             <Route
@@ -103,5 +89,3 @@ function App() {
     </BrowserRouter>
   )
 }
-
-export default App
