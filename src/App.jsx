@@ -4,13 +4,14 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import Navbar from './components/Navbar'
 
-import Home from './pages/Home.jsx'
+import Home from './pages/Home'
 import About from './pages/About'
 import Shop from './pages/Shop'
 import ProductDetails from './pages/ProductDetails'
 import Cart from './pages/Cart'
 import Services from './pages/Services'
 import Contact from './pages/Contact'
+import Training from './pages/Training'
 
 import { CartProvider } from './context/CartContext'
 
@@ -19,33 +20,33 @@ import './theme.css'
 
 function Placeholder({ title }) {
   return (
-    <main style={{ padding: '80px 5%', textAlign: 'center' }}>
+    <main className="placeholder-page">
       <h1>{title}</h1>
-      <p>This section is under development.</p>
+      <p>This section is being prepared. Please check back soon.</p>
     </main>
   )
 }
 
-export default function App() {
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem('lisha-theme') || 'light'
-  )
+function App() {
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('lisha-theme') || 'light'
+  })
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     localStorage.setItem('lisha-theme', theme)
   }, [theme])
 
-  function toggleTheme() {
-    setTheme((current) =>
-      current === 'light' ? 'dark' : 'light'
+  const toggleTheme = () => {
+    setTheme((currentTheme) =>
+      currentTheme === 'light' ? 'dark' : 'light'
     )
   }
 
   return (
-    <BrowserRouter>
-      <CartProvider>
-        <div className="app-shell">
+    <CartProvider>
+      <BrowserRouter>
+        <div className="app">
           <Navbar
             theme={theme}
             toggleTheme={toggleTheme}
@@ -57,6 +58,8 @@ export default function App() {
             <Route path="/about" element={<About />} />
 
             <Route path="/services" element={<Services />} />
+
+            <Route path="/training" element={<Training />} />
 
             <Route path="/shop" element={<Shop />} />
 
@@ -70,13 +73,8 @@ export default function App() {
             <Route path="/contact" element={<Contact />} />
 
             <Route
-              path="/training"
-              element={<Placeholder title="Farmer Training" />}
-            />
-
-            <Route
               path="/login"
-              element={<Placeholder title="Sign In" />}
+              element={<Placeholder title="Login" />}
             />
 
             <Route
@@ -85,7 +83,9 @@ export default function App() {
             />
           </Routes>
         </div>
-      </CartProvider>
-    </BrowserRouter>
+      </BrowserRouter>
+    </CartProvider>
   )
 }
+
+export default App
