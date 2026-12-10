@@ -12,6 +12,7 @@ import Cart from './pages/Cart'
 import Services from './pages/Services'
 import Contact from './pages/Contact'
 import Training from './pages/Training'
+import FAQ from './pages/FAQ'
 
 import { CartProvider } from './context/CartContext'
 
@@ -60,6 +61,8 @@ function App() {
             <Route path="/services" element={<Services />} />
 
             <Route path="/training" element={<Training />} />
+
+            <Route path="/faq" element={<FAQ />} />
 
             <Route path="/shop" element={<Shop />} />
 

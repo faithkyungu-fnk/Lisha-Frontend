@@ -1,3 +1,4 @@
+
 import { Link, NavLink } from 'react-router-dom'
 import './Navbar.css'
 
@@ -14,11 +15,12 @@ export default function Navbar({ theme, toggleTheme }) {
         </Link>
 
         <nav className="nav-links" aria-label="Main navigation">
-          <NavLink to="/">Home</NavLink>
+          <NavLink to="/" end>Home</NavLink>
           <NavLink to="/about">About</NavLink>
           <NavLink to="/shop">Shop</NavLink>
           <NavLink to="/services">Services</NavLink>
           <NavLink to="/training">Training</NavLink>
+          <NavLink to="/faq">FAQ</NavLink>
           <NavLink to="/contact">Contact</NavLink>
         </nav>
 

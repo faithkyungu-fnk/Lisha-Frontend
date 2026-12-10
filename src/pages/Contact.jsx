@@ -4,6 +4,9 @@ import './Contact.css'
 
 const WHATSAPP_NUMBER = '254704158848'
 
+const MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=Broadways+Hotel%2C+Tala%2C+Machakos+County%2C+Kenya'
+
 export default function Contact() {
   const [form, setForm] = useState({
     name: '',
@@ -30,8 +33,11 @@ export default function Contact() {
       form.message,
     ].join('\n')
 
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+      '_blank',
+      'noopener,noreferrer'
+    )
   }
 
   return (
@@ -88,15 +94,22 @@ export default function Contact() {
             <div className="contact-icon" aria-hidden="true">⌖</div>
             <div>
               <h3>Visit our shop</h3>
-              <p>Tala Town, Machakos County, Kenya</p>
+              <p>
+                Tala, Machakos County, along Thika–Kilimbogo Road,
+                past Broadways Hotel.
+              </p>
               <a
                 className="contact-directions"
-                href="https://www.google.com/maps/search/?api=1&query=Lisha+Agrivita+Tala+Machakos+Kenya"
+                href={MAPS_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
-                Search for us on Google Maps ↗
+                Find Broadways Hotel on Google Maps ↗
               </a>
+              <span>
+                Use Broadways Hotel as a nearby landmark. The shop is past
+                the hotel.
+              </span>
             </div>
           </div>
 
@@ -114,9 +127,11 @@ export default function Contact() {
 
           <a
             className="contact-whatsapp-button"
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello Lisha Agrivita, I would like to make an enquiry.')}`}
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+              'Hello Lisha Agrivita, I would like to make an enquiry.'
+            )}`}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Chat with us on WhatsApp <span aria-hidden="true">→</span>
           </a>
@@ -125,7 +140,10 @@ export default function Contact() {
         <div className="contact-form-panel">
           <span className="contact-eyebrow">SEND US A MESSAGE</span>
           <h2>How can we help you?</h2>
-          <p>Fill in the details below and continue to WhatsApp to send us your enquiry.</p>
+          <p>
+            Fill in the details below and continue to WhatsApp to send us
+            your enquiry.
+          </p>
 
           <form onSubmit={handleSubmit} className="contact-form">
             <label htmlFor="contact-name">Your name</label>
@@ -149,7 +167,9 @@ export default function Contact() {
               required
             />
 
-            <label htmlFor="contact-subject">What is your enquiry about?</label>
+            <label htmlFor="contact-subject">
+              What is your enquiry about?
+            </label>
             <select
               id="contact-subject"
               name="subject"
@@ -181,8 +201,8 @@ export default function Contact() {
             </button>
 
             <small>
-              Your message will open in WhatsApp. You will still need to press
-              Send there.
+              Your message will open in WhatsApp. You will still need to
+              press Send there.
             </small>
           </form>
         </div>
