@@ -22,6 +22,7 @@ export default function Navbar({ theme, toggleTheme }) {
           <NavLink to="/training">Training</NavLink>
           <NavLink to="/faq">FAQ</NavLink>
           <NavLink to="/contact">Contact</NavLink>
+          <NavLink to="/admin">Admin (Demo)</NavLink>
         </nav>
 
         <div className="navbar-actions">
@@ -33,6 +34,10 @@ export default function Navbar({ theme, toggleTheme }) {
           >
             {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
           </button>
+
+          <Link to="/login" className="nav-button">
+            Login
+          </Link>
 
           <Link to="/shop" className="nav-button">
             Explore Shop
