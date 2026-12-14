@@ -1,0 +1,307 @@
+
+.faq-page {
+  background: #fffdf8;
+  color: #293d2e;
+  min-height: 70vh;
+}
+
+.faq-hero {
+  background:
+    linear-gradient(100deg, rgba(24, 54, 31, 0.94), rgba(42, 77, 44, 0.82)),
+    url('/images/services/farmer-training.jpg') center 45% / cover;
+  padding: 85px 5%;
+  color: white;
+  text-align: center;
+}
+
+.faq-hero-content {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.faq-eyebrow {
+  display: inline-block;
+  color: #87a66c;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.faq-hero .faq-eyebrow {
+  color: #d3e4c2;
+}
+
+.faq-hero h1 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin: 0 0 17px;
+}
+
+.faq-hero p {
+  max-width: 580px;
+  margin: 0 auto;
+  color: #e4ebdf;
+  line-height: 1.8;
+}
+
+.faq-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 590px;
+  margin: 30px auto 0;
+  background: white;
+  border-radius: 9px;
+  padding: 0 18px;
+  min-height: 57px;
+  color: #66805b;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.13);
+}
+
+.faq-search > span {
+  font-size: 1.8rem;
+}
+
+.faq-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  color: #293d2e;
+  background: transparent;
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.faq-content {
+  width: min(1050px, 92%);
+  margin: 0 auto;
+  padding: 55px 0 85px;
+}
+
+.faq-category-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 55px;
+}
+
+.faq-category-list button {
+  padding: 11px 19px;
+  border: 1px solid #dfe7d8;
+  background: white;
+  color: #536a52;
+  border-radius: 30px;
+  font: inherit;
+  font-size: 0.87rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.faq-category-list button:hover {
+  border-color: #76965d;
+}
+
+.faq-category-list button.active {
+  background: #315d39;
+  border-color: #315d39;
+  color: white;
+}
+
+.faq-group {
+  margin-bottom: 42px;
+}
+
+.faq-group h2 {
+  font-size: 1.45rem;
+  margin: 0 0 17px;
+  color: #315d39;
+}
+
+.faq-questions {
+  border-top: 1px solid #e8ecdf;
+}
+
+.faq-item {
+  border-bottom: 1px solid #e8ecdf;
+  background: white;
+}
+
+.faq-question {
+  width: 100%;
+  min-height: 68px;
+  padding: 17px 20px;
+  border: none;
+  background: transparent;
+  color: #304734;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq-question:hover {
+  color: #64864b;
+}
+
+.faq-toggle {
+  flex: 0 0 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: #edf3e6;
+  color: #557747;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+}
+
+.faq-item.open .faq-toggle {
+  background: #315d39;
+  color: white;
+}
+
+.faq-answer {
+  padding: 0 65px 20px 20px;
+}
+
+.faq-answer p {
+  color: #718075;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  margin: 0;
+}
+
+.faq-empty {
+  padding: 45px 20px;
+  text-align: center;
+  background: #f3f6ee;
+  border-radius: 12px;
+}
+
+.faq-empty h2 {
+  margin: 0 0 10px;
+}
+
+.faq-empty p {
+  color: #718075;
+}
+
+.faq-empty button {
+  margin-top: 12px;
+  background: #315d39;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq-contact {
+  background: #f0f4e9;
+  padding: 55px max(4%, calc((100% - 1050px) / 2));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+}
+
+.faq-contact h2 {
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  margin: 0 0 12px;
+}
+
+.faq-contact p {
+  max-width: 580px;
+  color: #718075;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.faq-contact-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  flex-shrink: 0;
+}
+
+.faq-whatsapp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 22px;
+  border-radius: 7px;
+  background: #315d39;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.faq-whatsapp-button:hover {
+  background: #24492c;
+  transform: translateY(-2px);
+}
+
+.faq-contact-link {
+  color: #496c3e;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.faq-contact-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .faq-hero {
+    padding: 65px 6%;
+  }
+
+  .faq-content {
+    padding: 40px 0 60px;
+  }
+
+  .faq-category-list {
+    justify-content: flex-start;
+    margin-bottom: 40px;
+  }
+
+  .faq-category-list button {
+    font-size: 0.82rem;
+    padding: 10px 14px;
+  }
+
+  .faq-question {
+    padding: 16px 12px;
+    font-size: 0.93rem;
+  }
+
+  .faq-answer {
+    padding: 0 15px 18px 12px;
+  }
+
+  .faq-contact {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 50px 6%;
+  }
+
+  .faq-contact-actions {
+    width: 100%;
+  }
+
+  .faq-whatsapp-button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

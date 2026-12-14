@@ -1,0 +1,221 @@
+
+.auth-page {
+  min-height: calc(100vh - 80px);
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  background: #faf9f3;
+  color: #243b2b;
+}
+
+.auth-card {
+  width: min(100%, 520px);
+  margin: auto;
+  padding: 55px 45px;
+}
+
+.signup-card {
+  padding-top: 35px;
+  padding-bottom: 35px;
+}
+
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  margin-bottom: 42px;
+}
+
+.auth-brand img {
+  width: 145px;
+  height: auto;
+  object-fit: contain;
+}
+
+.auth-brand span {
+  color: #66806a;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.auth-eyebrow {
+  display: block;
+  color: #397448;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  margin-bottom: 12px;
+}
+
+.auth-heading h1 {
+  color: #193c29;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin: 0 0 12px;
+}
+
+.auth-heading p {
+  color: #718073;
+  line-height: 1.7;
+  margin: 0 0 28px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-form label {
+  color: #294633;
+  font-size: 0.87rem;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.auth-form input {
+  width: 100%;
+  min-height: 49px;
+  padding: 13px 14px;
+  border: 1px solid #dce5d9;
+  border-radius: 7px;
+  background: #fff;
+  color: #243b2b;
+  font: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-form input:focus {
+  border-color: #397448;
+  box-shadow: 0 0 0 3px #39744818;
+}
+
+.auth-submit {
+  width: 100%;
+  min-height: 51px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 7px;
+  background: #245b38;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.auth-submit:hover {
+  background: #193c29;
+  transform: translateY(-1px);
+}
+
+.auth-message {
+  padding: 12px 14px;
+  border-radius: 7px;
+  background: #edf3e7;
+  color: #245b38;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.auth-switch {
+  color: #718073;
+  text-align: center;
+  font-size: 0.9rem;
+  margin: 25px 0 15px;
+}
+
+.auth-switch a,
+.auth-back {
+  color: #245b38;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.auth-switch a:hover,
+.auth-back:hover {
+  text-decoration: underline;
+}
+
+.auth-back {
+  display: block;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.auth-side {
+  min-height: 100%;
+  padding: 70px;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+  background:
+    linear-gradient(0deg, rgba(15, 43, 25, 0.9), rgba(15, 43, 25, 0.12)),
+    url('/images/services/farm-visits.jpg') center / cover no-repeat;
+}
+
+.auth-side > div {
+  max-width: 450px;
+  padding-bottom: 25px;
+}
+
+.auth-side-label {
+  color: #d8e8c9;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.auth-side h2 {
+  font-size: clamp(2.3rem, 4vw, 3.7rem);
+  line-height: 1.1;
+  margin: 17px 0;
+}
+
+.auth-side p {
+  color: #e5eee2;
+  line-height: 1.8;
+  max-width: 390px;
+}
+
+@media (max-width: 850px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-card {
+    padding: 45px 7%;
+  }
+
+  .signup-card {
+    padding-top: 35px;
+    padding-bottom: 35px;
+  }
+
+  .auth-side {
+    min-height: 280px;
+    padding: 45px 7%;
+  }
+
+  .auth-side > div {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 35px 6%;
+  }
+
+  .auth-brand {
+    margin-bottom: 32px;
+  }
+
+  .auth-side {
+    min-height: 240px;
+  }
+}
