@@ -1,39 +1,52 @@
-
 import { Link } from 'react-router-dom'
-import { useCart } from '../context/CartContext'
+import { useCart } from '../context/useCart'
 import './Cart.css'
+
+function formatPrice(cents, currency = 'KES') {
+  return new Intl.NumberFormat('en-KE', {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: 2,
+  }).format(cents / 100)
+}
 
 export default function Cart() {
   const {
     cartItems,
     cartCount,
-    cartTotal,
+    cartTotalCents,
     updateQuantity,
     removeFromCart,
     clearCart,
   } = useCart()
+
+  const itemLabel = cartCount === 1 ? 'item' : 'items'
 
   return (
     <main className="cart-page">
       <div className="cart-heading">
         <span className="eyebrow">YOUR SHOPPING CART</span>
         <h1>Shopping Cart</h1>
-        <p>{cartCount} items in your cart</p>
+        <p>
+          {cartCount} {itemLabel} in your cart
+        </p>
       </div>
 
       {cartItems.length === 0 ? (
         <div className="empty-cart">
           <h2>Your cart is empty</h2>
-          <p>Explore our agricultural supplies and find what your farm needs.</p>
+          <p>
+            Explore our agricultural supplies and find what your farm needs.
+          </p>
           <Link to="/shop" className="continue-shopping-button">
             Explore products
           </Link>
         </div>
       ) : (
         <div className="cart-layout">
-          <section className="cart-items">
+          <section className="cart-items" aria-label="Cart items">
             {cartItems.map((item) => (
-              <article className="cart-item" key={item.id}>
+              <article className="cart-item" key={item.variantId}>
                 <div className="cart-item-image">
                   <img
                     src={item.image}
@@ -50,19 +63,21 @@ export default function Cart() {
                   <span>{item.category}</span>
                   <h3>{item.name}</h3>
                   <p>
-                    {item.price > 0
-                      ? `KSh ${item.price.toLocaleString('en-KE')}`
-                      : 'Call for price'}
+                    {formatPrice(item.priceCents, item.currency)}
                     {' / '}
-                    {item.unit}
+                    {item.packSize} {item.unit}
                   </p>
 
                   <div className="cart-item-actions">
-                    <div className="cart-quantity">
+                    <div
+                      className="cart-quantity"
+                      role="group"
+                      aria-label={`${item.name} quantity`}
+                    >
                       <button
                         type="button"
                         onClick={() =>
-                          updateQuantity(item.id, item.quantity - 1)
+                          updateQuantity(item.variantId, item.quantity - 1)
                         }
                         disabled={item.quantity <= 1}
                         aria-label={`Decrease ${item.name} quantity`}
@@ -70,12 +85,14 @@ export default function Cart() {
                         −
                       </button>
 
-                      <strong>{item.quantity}</strong>
+                      <strong aria-live="polite" aria-atomic="true">
+                        {item.quantity}
+                      </strong>
 
                       <button
                         type="button"
                         onClick={() =>
-                          updateQuantity(item.id, item.quantity + 1)
+                          updateQuantity(item.variantId, item.quantity + 1)
                         }
                         aria-label={`Increase ${item.name} quantity`}
                       >
@@ -86,7 +103,7 @@ export default function Cart() {
                     <button
                       type="button"
                       className="remove-cart-item"
-                      onClick={() => removeFromCart(item.id)}
+                      onClick={() => removeFromCart(item.variantId)}
                     >
                       Remove
                     </button>
@@ -94,9 +111,10 @@ export default function Cart() {
                 </div>
 
                 <strong className="cart-item-subtotal">
-                  {item.price > 0
-                    ? `KSh ${(item.price * item.quantity).toLocaleString('en-KE')}`
-                    : 'Price on request'}
+                  {formatPrice(
+                    item.priceCents * item.quantity,
+                    item.currency
+                  )}
                 </strong>
               </article>
             ))}
@@ -110,8 +128,11 @@ export default function Cart() {
             </button>
           </section>
 
-          <aside className="cart-summary-panel">
-            <h2>Order summary</h2>
+          <aside
+            className="cart-summary-panel"
+            aria-labelledby="cart-summary-title"
+          >
+            <h2 id="cart-summary-title">Order summary</h2>
 
             <div className="cart-summary-line">
               <span>Items</span>
@@ -120,7 +141,7 @@ export default function Cart() {
 
             <div className="cart-summary-line">
               <span>Subtotal</span>
-              <strong>KSh {cartTotal.toLocaleString('en-KE')}</strong>
+              <strong>{formatPrice(cartTotalCents)}</strong>
             </div>
 
             <div className="cart-summary-line">
@@ -129,13 +150,14 @@ export default function Cart() {
             </div>
 
             <div className="cart-summary-total">
-              <span>Total</span>
-              <strong>KSh {cartTotal.toLocaleString('en-KE')}</strong>
+              <span>Estimated total</span>
+              <strong>{formatPrice(cartTotalCents)}</strong>
             </div>
 
             <p className="cart-delivery-note">
               Delivery charges depend on your location and will be confirmed
-              separately.
+              separately. This is an estimated cart total, not a confirmed
+              order total.
             </p>
 
             <button

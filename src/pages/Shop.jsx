@@ -1,9 +1,20 @@
-
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getProducts, getCategories } from '../services/productService'
-import { useCart } from '../context/CartContext'
+import { useCart } from '../context/useCart'
 import './Shop.css'
+
+function formatPrice(cents, currency = 'KES') {
+  return new Intl.NumberFormat('en-KE', {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: 2,
+  }).format(cents / 100)
+}
+
+function formatCount(count, singular, plural = `${singular}s`) {
+  return `${count} ${count === 1 ? singular : plural}`
+}
 
 export default function Shop() {
   const [activeCategory, setActiveCategory] = useState('All')
@@ -12,46 +23,79 @@ export default function Shop() {
   const [categories, setCategories] = useState(['All'])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [cartError, setCartError] = useState('')
+  const [retryCount, setRetryCount] = useState(0)
 
   const { addToCart, cartCount } = useCart()
 
   useEffect(() => {
-    async function loadShopData() {
-      try {
-        setLoading(true)
-        setError('')
+    let cancelled = false
 
+    async function loadShopData() {
+      setLoading(true)
+      setError('')
+
+      try {
         const [productData, categoryData] = await Promise.all([
           getProducts(),
           getCategories(),
         ])
 
+        if (cancelled) return
+
         setProducts(productData)
         setCategories(categoryData)
       } catch (err) {
+        if (cancelled) return
+
         console.error('Failed to load shop data:', err)
-        setError('We could not load the products. Please try again.')
+        setError(
+          err.message || 'We could not load the products. Please try again.'
+        )
       } finally {
-        setLoading(false)
+        if (!cancelled) {
+          setLoading(false)
+        }
       }
     }
 
     loadShopData()
-  }, [])
+
+    return () => {
+      cancelled = true
+    }
+  }, [retryCount])
 
   const filteredProducts = useMemo(() => {
+    const normalizedSearch = search.trim().toLowerCase()
+
     return products.filter((product) => {
       const matchesCategory =
         activeCategory === 'All' ||
         product.category === activeCategory
 
-      const matchesSearch = `${product.name} ${product.category}`
-        .toLowerCase()
-        .includes(search.toLowerCase())
+      const searchableText = [
+        product.name,
+        product.brand,
+        product.category,
+        product.description,
+      ].join(' ').toLowerCase()
+
+      const matchesSearch =
+        !normalizedSearch || searchableText.includes(normalizedSearch)
 
       return matchesCategory && matchesSearch
     })
   }, [products, activeCategory, search])
+
+  function handleQuickAdd(product, variant) {
+    try {
+      addToCart(product, variant)
+      setCartError('')
+    } catch (err) {
+      setCartError(err.message || 'Could not add this item to your cart.')
+    }
+  }
 
   return (
     <main className="shop-page">
@@ -79,9 +123,9 @@ export default function Shop() {
           </div>
 
           <Link to="/cart" className="cart-summary">
-            <span>🛒</span>
+            <span aria-hidden="true">🛒</span>
             <div>
-              <strong>{cartCount} items</strong>
+              <strong>{formatCount(cartCount, 'item')}</strong>
               <small>View your cart</small>
             </div>
           </Link>
@@ -96,12 +140,17 @@ export default function Shop() {
             onChange={(event) => setSearch(event.target.value)}
           />
 
-          <div className="category-filters">
+          <div
+            className="category-filters"
+            role="group"
+            aria-label="Filter by category"
+          >
             {categories.map((category) => (
               <button
                 key={category}
                 type="button"
                 className={activeCategory === category ? 'selected' : ''}
+                aria-pressed={activeCategory === category}
                 onClick={() => setActiveCategory(category)}
               >
                 {category}
@@ -117,90 +166,152 @@ export default function Shop() {
             </h2>
 
             <span>
-              {loading ? 'Loading...' : `${filteredProducts.length} products`}
+              {loading
+                ? 'Loading...'
+                : formatCount(filteredProducts.length, 'product')}
             </span>
           </div>
 
-          {loading && <p className="shop-message">Loading products...</p>}
+          {loading && (
+            <p className="shop-message" role="status">
+              Loading products...
+            </p>
+          )}
 
           {!loading && error && (
-            <div className="empty-products">
+            <div className="empty-products" role="alert">
               <h3>Unable to load products</h3>
               <p>{error}</p>
+              <button
+                type="button"
+                className="add-cart-button"
+                onClick={() => setRetryCount((count) => count + 1)}
+              >
+                Try again
+              </button>
             </div>
           )}
 
           {!loading && !error && (
             <>
+              {cartError && (
+                <p className="shop-message" role="alert">
+                  {cartError}
+                </p>
+              )}
+
               <div className="product-grid">
-                {filteredProducts.map((product) => (
-                  <article className="product-card" key={product.id}>
-                    <Link
-                      to={`/shop/${product.id}`}
-                      className="product-card-image-link"
-                      aria-label={`View ${product.name}`}
-                    >
-                      <div className="product-image">
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          loading="lazy"
-                          decoding="async"
-                          width="400"
-                          height="300"
-                          onError={(event) => {
-                            event.currentTarget.onerror = null
-                            event.currentTarget.src =
-                              '/images/product-placeholder.svg'
-                          }}
-                        />
-                      </div>
-                    </Link>
+                {filteredProducts.map((product) => {
+                  const variants = Array.isArray(product.variants)
+                    ? product.variants
+                    : []
 
-                    <div className="product-information">
-                      <span className="product-category">
-                        {product.category}
-                      </span>
+                  const availableVariants = variants
+                    .filter((variant) => variant.inStock)
+                    .sort((a, b) => a.priceCents - b.priceCents)
 
-                      <h3>
-                        <Link
-                          to={`/shop/${product.id}`}
-                          className="product-title-link"
-                        >
-                          {product.name}
-                        </Link>
-                      </h3>
+                  const lowestPriceVariant = availableVariants[0]
 
-                      <p>{product.description}</p>
+                  const singleVariant =
+                    variants.length === 1 ? variants[0] : null
 
-                      <div className="product-card-bottom">
-                        <div className="product-price">
-                          {product.price > 0 ? (
-                            <>
-                              <strong>
-                                KSh {product.price.toLocaleString('en-KE')}
-                              </strong>
-                              <small>{product.unit}</small>
-                            </>
+                  return (
+                    <article className="product-card" key={product.id}>
+                      <Link
+                        to={`/shop/${product.id}`}
+                        className="product-card-image-link"
+                        aria-label={`View ${product.name}`}
+                      >
+                        <div className="product-image">
+                          <img
+                            src={product.image}
+                            alt={product.name}
+                            loading="lazy"
+                            decoding="async"
+                            width="400"
+                            height="300"
+                            onError={(event) => {
+                              event.currentTarget.onerror = null
+                              event.currentTarget.src =
+                                '/images/product-placeholder.svg'
+                            }}
+                          />
+                        </div>
+                      </Link>
+
+                      <div className="product-information">
+                        <span className="product-category">
+                          {product.category}
+                        </span>
+
+                        <h3>
+                          <Link
+                            to={`/shop/${product.id}`}
+                            className="product-title-link"
+                          >
+                            {product.name}
+                          </Link>
+                        </h3>
+
+                        <p>{product.description}</p>
+
+                        <div className="product-card-bottom">
+                          <div className="product-price">
+                            {lowestPriceVariant ? (
+                              <>
+                                <strong>
+                                  {availableVariants.length > 1 ? 'From ' : ''}
+                                  {formatPrice(
+                                    lowestPriceVariant.priceCents,
+                                    lowestPriceVariant.currency
+                                  )}
+                                </strong>
+                                <small>
+                                  {variants.length === 1
+                                    ? `${lowestPriceVariant.packSize} ${lowestPriceVariant.unit}`
+                                    : `${availableVariants.length} available pack options`}
+                                </small>
+                              </>
+                            ) : (
+                              <>
+                                <strong>Unavailable</strong>
+                                <small>
+                                  {variants.length > 0
+                                    ? 'All pack options are out of stock'
+                                    : 'No active pack options'}
+                                </small>
+                              </>
+                            )}
+                          </div>
+
+                          {singleVariant ? (
+                            <button
+                              type="button"
+                              className="add-cart-button"
+                              disabled={!singleVariant.inStock}
+                              onClick={() =>
+                                handleQuickAdd(product, singleVariant)
+                              }
+                            >
+                              {singleVariant.inStock
+                                ? 'Add to cart'
+                                : 'Out of stock'}
+                            </button>
                           ) : (
-                            <>
-                              <strong>Call for price</strong>
-                              {product.unit && <small>{product.unit}</small>}
-                            </>
+                            <Link
+                              to={`/shop/${product.id}`}
+                              className="add-cart-button"
+                            >
+                              {availableVariants.length > 0
+                                ? 'Choose pack'
+                                : 'View details'}
+                            </Link>
                           )}
                         </div>
-
-                        <button
-                          type="button"
-                          className="add-cart-button"
-                          onClick={() => addToCart(product)}
-                        >
-                          Add to cart
-                        </button>
                       </div>
-                    </div>
-                  </article>
-                ))}
+                    </article>
+                  )
+                })}
               </div>
 
               {filteredProducts.length === 0 && (

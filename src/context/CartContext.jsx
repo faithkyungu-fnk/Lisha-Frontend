@@ -1,68 +1,253 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { CartContext } from './cart-context'
 
-import { createContext, useContext, useEffect, useState } from 'react'
+const CART_STORAGE_KEY = 'lisha-cart-v2'
+const CART_CURRENCY = 'KES'
 
-const CartContext = createContext(null)
+function isPositiveInteger(value) {
+  return Number.isSafeInteger(value) && value > 0
+}
 
-export function CartProvider({ children }) {
-  const [cartItems, setCartItems] = useState(() => {
-    try {
-      const savedCart = localStorage.getItem('lisha-cart')
-      return savedCart ? JSON.parse(savedCart) : []
-    } catch {
-      return []
-    }
-  })
+function parsePriceToCents(price) {
+  if (
+    typeof price !== 'string' ||
+    !/^\d+(\.\d{1,2})?$/.test(price.trim())
+  ) {
+    return null
+  }
 
-  useEffect(() => {
-    localStorage.setItem('lisha-cart', JSON.stringify(cartItems))
-  }, [cartItems])
+  const [wholePart, fractionPart = ''] = price.trim().split('.')
 
-  function addToCart(product, quantity = 1) {
-    setCartItems((currentItems) => {
-      const existingItem = currentItems.find(
-        (item) => item.id === product.id
-      )
+  const wholeCents = Number(wholePart) * 100
+  const fractionCents = Number(fractionPart.padEnd(2, '0'))
 
-      if (existingItem) {
-        return currentItems.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + quantity }
-            : item
+  const totalCents = wholeCents + fractionCents
+
+  return Number.isSafeInteger(totalCents) ? totalCents : null
+}
+
+function isValidCartItem(item) {
+  return (
+    item !== null &&
+    typeof item === 'object' &&
+    !Array.isArray(item) &&
+    isPositiveInteger(item.variantId) &&
+    isPositiveInteger(item.productId) &&
+    isPositiveInteger(item.quantity) &&
+    Number.isSafeInteger(item.priceCents) &&
+    item.priceCents >= 0 &&
+    Number.isSafeInteger(item.priceCents * item.quantity) &&
+    typeof item.name === 'string' &&
+    item.name.trim().length > 0 &&
+    (
+      item.currency === undefined ||
+      item.currency === CART_CURRENCY
+    )
+  )
+}
+
+function calculateTotals(items) {
+  return items.reduce(
+    (totals, item) => {
+      const nextCount = totals.cartCount + item.quantity
+      const nextTotal =
+        totals.cartTotalCents + item.priceCents * item.quantity
+
+      if (
+        !Number.isSafeInteger(nextCount) ||
+        !Number.isSafeInteger(nextTotal)
+      ) {
+        throw new Error(
+          'Cart totals exceed the supported safe integer range.'
         )
       }
 
-      return [...currentItems, { ...product, quantity }]
-    })
+      return {
+        cartCount: nextCount,
+        cartTotalCents: nextTotal,
+      }
+    },
+    {
+      cartCount: 0,
+      cartTotalCents: 0,
+    }
+  )
+}
+
+function loadCart() {
+  try {
+    const savedCart = localStorage.getItem(CART_STORAGE_KEY)
+
+    if (!savedCart) return []
+
+    const parsedCart = JSON.parse(savedCart)
+
+    if (!Array.isArray(parsedCart)) return []
+
+    const validItems = parsedCart
+      .filter(isValidCartItem)
+      .map((item) => ({
+        ...item,
+        currency: CART_CURRENCY,
+      }))
+
+    try {
+      calculateTotals(validItems)
+      return validItems
+    } catch {
+      return []
+    }
+  } catch {
+    return []
+  }
+}
+
+function validateProductAndVariant(product, variant, quantity) {
+  if (
+    !product ||
+    typeof product !== 'object' ||
+    !isPositiveInteger(product.id) ||
+    typeof product.name !== 'string' ||
+    !product.name.trim() ||
+    !variant ||
+    typeof variant !== 'object' ||
+    !isPositiveInteger(variant.id)
+  ) {
+    throw new Error('A valid product and variant are required.')
   }
 
-  function updateQuantity(productId, quantity) {
-    if (quantity < 1) return
+  if (variant.inStock !== true) {
+    throw new Error('This product variant is currently out of stock.')
+  }
 
-    setCartItems((currentItems) =>
-      currentItems.map((item) =>
-        item.id === productId ? { ...item, quantity } : item
+  if (!isPositiveInteger(quantity)) {
+    throw new Error('Quantity must be a positive whole number.')
+  }
+
+  if (variant.currency !== CART_CURRENCY) {
+    throw new Error('Only KES products can be added to the cart.')
+  }
+
+  const displayPriceCents = parsePriceToCents(variant.price)
+
+  if (displayPriceCents === null) {
+    throw new Error('The product display price is invalid.')
+  }
+
+  if (
+    !Number.isSafeInteger(variant.priceCents) ||
+    variant.priceCents < 0 ||
+    variant.priceCents !== displayPriceCents ||
+    !Number.isSafeInteger(variant.priceCents * quantity)
+  ) {
+    throw new Error('The product price is invalid.')
+  }
+}
+
+export function CartProvider({ children }) {
+  const [cartItems, setCartItems] = useState(loadCart)
+  const cartItemsRef = useRef(cartItems)
+
+  function commitCart(nextItems) {
+    cartItemsRef.current = nextItems
+    setCartItems(nextItems)
+  }
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems))
+    } catch (error) {
+      console.error('Could not save cart:', error)
+    }
+  }, [cartItems])
+
+  function addToCart(product, variant, quantity = 1) {
+    validateProductAndVariant(product, variant, quantity)
+
+    const currentItems = cartItemsRef.current
+    const existingItem = currentItems.find(
+      (item) => item.variantId === variant.id
+    )
+
+    let nextItems
+
+    if (existingItem) {
+      const nextQuantity = existingItem.quantity + quantity
+
+      if (!Number.isSafeInteger(nextQuantity)) {
+        throw new Error('The requested cart quantity is too large.')
+      }
+
+      nextItems = currentItems.map((item) =>
+        item.variantId === variant.id
+          ? {
+              ...item,
+              quantity: nextQuantity,
+              price: variant.price,
+              priceCents: variant.priceCents,
+              currency: CART_CURRENCY,
+            }
+          : item
       )
-    )
+    } else {
+      nextItems = [
+        ...currentItems,
+        {
+          variantId: variant.id,
+          productId: product.id,
+          sku: variant.sku || '',
+          name: product.name,
+          image: product.image || '',
+          category: product.category || '',
+          packSize: variant.packSize || '',
+          unit: variant.unit || '',
+          price: variant.price,
+          priceCents: variant.priceCents,
+          currency: CART_CURRENCY,
+          inStock: variant.inStock,
+          quantity,
+        },
+      ]
+    }
+
+    calculateTotals(nextItems)
+    commitCart(nextItems)
   }
 
-  function removeFromCart(productId) {
-    setCartItems((currentItems) =>
-      currentItems.filter((item) => item.id !== productId)
+  function updateQuantity(variantId, quantity) {
+    if (!isPositiveInteger(quantity)) return
+
+    const currentItems = cartItemsRef.current
+
+    const nextItems = currentItems.map((item) =>
+      item.variantId === variantId
+        ? { ...item, quantity }
+        : item
     )
+
+    try {
+      calculateTotals(nextItems)
+      commitCart(nextItems)
+    } catch {
+      // Preserve the current cart when the proposed update is invalid.
+    }
+  }
+
+  function removeFromCart(variantId) {
+    const nextItems = cartItemsRef.current.filter(
+      (item) => item.variantId !== variantId
+    )
+
+    commitCart(nextItems)
   }
 
   function clearCart() {
-    setCartItems([])
+    commitCart([])
   }
 
-  const cartCount = cartItems.reduce(
-    (total, item) => total + item.quantity,
-    0
-  )
-
-  const cartTotal = cartItems.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0
+  const { cartCount, cartTotalCents } = useMemo(
+    () => calculateTotals(cartItems),
+    [cartItems]
   )
 
   return (
@@ -70,7 +255,7 @@ export function CartProvider({ children }) {
       value={{
         cartItems,
         cartCount,
-        cartTotal,
+        cartTotalCents,
         addToCart,
         updateQuantity,
         removeFromCart,
@@ -80,14 +265,4 @@ export function CartProvider({ children }) {
       {children}
     </CartContext.Provider>
   )
-}
-
-export function useCart() {
-  const context = useContext(CartContext)
-
-  if (!context) {
-    throw new Error('useCart must be used inside CartProvider')
-  }
-
-  return context
 }
