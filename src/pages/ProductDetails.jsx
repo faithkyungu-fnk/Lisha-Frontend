@@ -1,47 +1,104 @@
-
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getProducts } from '../services/productService'
-import { useCart } from '../context/CartContext'
+import { getProductById } from '../services/productService'
+import { useCart } from '../context/useCart'
 import './ProductDetails.css'
+
+function formatPrice(cents, currency = 'KES') {
+  return new Intl.NumberFormat('en-KE', {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: 2,
+  }).format(cents / 100)
+}
 
 export default function ProductDetails() {
   const { id } = useParams()
+  const quantityLabelId = useId()
   const { addToCart } = useCart()
 
   const [product, setProduct] = useState(null)
+  const [selectedVariantId, setSelectedVariantId] = useState('')
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [quantity, setQuantity] = useState(1)
   const [added, setAdded] = useState(false)
+  const [cartError, setCartError] = useState('')
 
   useEffect(() => {
+    let cancelled = false
+
     async function loadProduct() {
       try {
         setLoading(true)
-
-        const products = await getProducts()
-        const selectedProduct = products.find(
-          (item) => String(item.id) === id
-        )
-
-        setProduct(selectedProduct || null)
+        setError('')
+        setProduct(null)
+        setSelectedVariantId('')
         setQuantity(1)
         setAdded(false)
-      } catch (error) {
-        console.error('Could not load product:', error)
-        setProduct(null)
+        setCartError('')
+
+        const selectedProduct = await getProductById(id)
+
+        if (cancelled) return
+
+        setProduct(selectedProduct)
+
+        const firstAvailableVariant = selectedProduct?.variants.find(
+          (variant) => variant.inStock
+        )
+
+        const initialVariant =
+          firstAvailableVariant || selectedProduct?.variants[0]
+
+        setSelectedVariantId(
+          initialVariant ? String(initialVariant.id) : ''
+        )
+      } catch (err) {
+        if (!cancelled) {
+          console.error('Could not load product:', err)
+          setError(err.message || 'Could not load this product.')
+        }
       } finally {
-        setLoading(false)
+        if (!cancelled) {
+          setLoading(false)
+        }
       }
     }
 
     loadProduct()
+
+    return () => {
+      cancelled = true
+    }
   }, [id])
+
+  const selectedVariant = useMemo(
+    () =>
+      product?.variants.find(
+        (variant) => String(variant.id) === selectedVariantId
+      ) || null,
+    [product, selectedVariantId]
+  )
 
   if (loading) {
     return (
       <main className="product-details-page">
-        <p className="product-loading">Loading product...</p>
+        <p className="product-loading" role="status">
+          Loading product...
+        </p>
+      </main>
+    )
+  }
+
+  if (error) {
+    return (
+      <main className="product-details-page product-not-found">
+        <h1>Unable to load product</h1>
+        <p role="alert">{error}</p>
+        <Link to="/shop" className="back-to-shop">
+          Back to shop
+        </Link>
       </main>
     )
   }
@@ -50,7 +107,7 @@ export default function ProductDetails() {
     return (
       <main className="product-details-page product-not-found">
         <h1>Product not found</h1>
-        <p>We could not find the product you are looking for.</p>
+        <p>This product may have been removed or is no longer available.</p>
         <Link to="/shop" className="back-to-shop">
           Back to shop
         </Link>
@@ -59,9 +116,36 @@ export default function ProductDetails() {
   }
 
   function handleAddToCart() {
-    addToCart(product, quantity)
-    setAdded(true)
+    try {
+      setCartError('')
+
+      if (!selectedVariant) {
+        setCartError('Please select a pack option.')
+        return
+      }
+
+      if (!selectedVariant.inStock) {
+        setCartError('This pack is currently out of stock.')
+        return
+      }
+
+      addToCart(product, selectedVariant, quantity)
+      setAdded(true)
+    } catch (err) {
+      setCartError(err.message || 'Could not add this item to your cart.')
+    }
   }
+
+  const maxSafeQuantity =
+    selectedVariant?.priceCents > 0
+      ? Math.floor(Number.MAX_SAFE_INTEGER / selectedVariant.priceCents)
+      : Number.MAX_SAFE_INTEGER
+
+  const canIncreaseQuantity = quantity < maxSafeQuantity
+
+  const totalCents = selectedVariant
+    ? selectedVariant.priceCents * quantity
+    : 0
 
   return (
     <main className="product-details-page">
@@ -75,14 +159,7 @@ export default function ProductDetails() {
 
       <section className="product-details-container">
         <div className="product-details-image">
-          <img
-            src={product.image}
-            alt={product.name}
-            onError={(event) => {
-              event.currentTarget.onerror = null
-              event.currentTarget.src = '/images/product-placeholder.svg'
-            }}
-          />
+          <img src={product.image} alt={product.name} />
         </div>
 
         <div className="product-details-information">
@@ -92,74 +169,144 @@ export default function ProductDetails() {
 
           <h1>{product.name}</h1>
 
+          {product.brand && <p>{product.brand}</p>}
+
           <p className="product-details-description">
             {product.description}
           </p>
 
-          <div className="product-details-price">
-            <strong>
-              {product.price > 0
-                ? `KSh ${product.price.toLocaleString('en-KE')}`
-                : 'Call for price'}
-            </strong>
-            <span>{product.unit}</span>
-          </div>
+          {product.variants.length > 0 ? (
+            <>
+              {product.variants.length > 1 && (
+                <div className="product-variant-selector">
+                  <label htmlFor="product-variant">Pack size</label>
+                  <select
+                    id="product-variant"
+                    value={selectedVariantId}
+                    onChange={(event) => {
+                      setSelectedVariantId(event.target.value)
+                      setQuantity(1)
+                      setAdded(false)
+                      setCartError('')
+                    }}
+                  >
+                    {product.variants.map((variant) => (
+                      <option key={variant.id} value={variant.id}>
+                        {variant.packSize} {variant.unit}
+                        {' — '}
+                        {formatPrice(variant.priceCents, variant.currency)}
+                        {variant.inStock ? '' : ' (Out of stock)'}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
-          <div className="product-details-divider" />
+              {selectedVariant && (
+                <>
+                  <div className="product-details-price">
+                    <strong>
+                      {formatPrice(
+                        selectedVariant.priceCents,
+                        selectedVariant.currency
+                      )}
+                    </strong>
+                    <span>
+                      {selectedVariant.packSize} {selectedVariant.unit}
+                    </span>
+                  </div>
 
-          <div className="product-quantity">
-            <label>Quantity</label>
+                  <p className="product-stock-status">
+                    {selectedVariant.inStock
+                      ? 'Available'
+                      : 'Currently out of stock'}
+                  </p>
 
-            <div className="quantity-controls">
-              <button
-                type="button"
-                onClick={() =>
-                  setQuantity((value) => Math.max(1, value - 1))
-                }
-                aria-label="Decrease quantity"
-              >
-                −
-              </button>
+                  <div className="product-details-divider" />
 
-              <span>{quantity}</span>
+                  <div
+                    className="product-quantity"
+                    role="group"
+                    aria-labelledby={quantityLabelId}
+                  >
+                    <span id={quantityLabelId}>Quantity</span>
 
-              <button
-                type="button"
-                onClick={() => setQuantity((value) => value + 1)}
-                aria-label="Increase quantity"
-              >
-                +
-              </button>
-            </div>
-          </div>
+                    <div className="quantity-controls">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setQuantity((value) => Math.max(1, value - 1))
+                        }
+                        disabled={quantity <= 1}
+                        aria-label="Decrease quantity"
+                      >
+                        −
+                      </button>
 
-          <div className="product-details-total">
-            <span>Total</span>
-            <strong>
-              {product.price > 0
-                ? `KSh ${(product.price * quantity).toLocaleString('en-KE')}`
-                : 'Call for price'}
-            </strong>
-          </div>
+                      <span aria-live="polite" aria-atomic="true">
+                        {quantity}
+                      </span>
 
-          <button
-            type="button"
-            className="details-add-cart"
-            onClick={handleAddToCart}
-          >
-            {added ? 'Added to cart!' : 'Add to cart'}
-          </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setQuantity((value) =>
+                            Math.min(value + 1, maxSafeQuantity)
+                          )
+                          setAdded(false)
+                        }}
+                        disabled={!canIncreaseQuantity}
+                        aria-label="Increase quantity"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
 
-          {added && (
-            <Link to="/cart" className="continue-shopping">
-              View your cart
-            </Link>
-          )}
+                  <div className="product-details-total">
+                    <span>Total</span>
+                    <strong>
+                      {formatPrice(totalCents, selectedVariant.currency)}
+                    </strong>
+                  </div>
 
-          {!added && (
-            <Link to="/shop" className="continue-shopping">
-              Continue shopping
-            </Link>
+                  {cartError && (
+                    <p className="product-cart-error" role="alert">
+                      {cartError}
+                    </p>
+                  )}
+
+                  <button
+                    type="button"
+                    className="details-add-cart"
+                    onClick={handleAddToCart}
+                    disabled={!selectedVariant.inStock}
+                  >
+                    {!selectedVariant.inStock
+                      ? 'Out of stock'
+                      : added
+                        ? 'Added to cart!'
+                        : 'Add to cart'}
+                  </button>
+
+                  {added && (
+                    <Link to="/cart" className="continue-shopping">
+                      View your cart
+                    </Link>
+                  )}
+
+                  {!added && (
+                    <Link to="/shop" className="continue-shopping">
+                      Continue shopping
+                    </Link>
+                  )}
+                </>
+              )}
+            </>
+          ) : (
+            <p className="product-stock-status">
+              No active pack options are currently available.
+            </p>
           )}
         </div>
       </section>
