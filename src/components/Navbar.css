@@ -146,3 +146,58 @@
     font-size: 12px;
   }
 }
+
+/* Authentication controls */
+.navbar-actions {
+  flex-shrink: 0;
+}
+
+.navbar-actions button.nav-button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.navbar-actions button.nav-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.nav-user {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #39483b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 1050px) {
+  .navbar {
+    gap: 14px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .navbar-actions {
+    gap: 8px;
+  }
+
+  .nav-user {
+    max-width: 100px;
+  }
+}
+
+@media (max-width: 760px) {
+  .navbar-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .nav-user {
+    max-width: 90px;
+  }
+}

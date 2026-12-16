@@ -1,9 +1,11 @@
-
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 import './Auth.css'
 
 export default function Signup() {
+  const { register } = useAuth()
+
   const [form, setForm] = useState({
     fullName: '',
     email: '',
@@ -13,18 +15,33 @@ export default function Signup() {
   })
 
   const [message, setMessage] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSuccess, setIsSuccess] = useState(false)
 
   function handleChange(event) {
     const { name, value } = event.target
-    setForm((current) => ({ ...current, [name]: value }))
+
+    setForm((current) => ({
+      ...current,
+      [name]: value,
+    }))
+
     setMessage('')
+    setIsSuccess(false)
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
+    setMessage('')
+    setIsSuccess(false)
 
-    if (form.password.length < 8) {
-      setMessage('Your password must contain at least 8 characters.')
+    if (form.password.length < 12) {
+      setMessage('Your password must contain at least 12 characters.')
+      return
+    }
+
+    if (form.password.length > 128) {
+      setMessage('Your password cannot exceed 128 characters.')
       return
     }
 
@@ -33,16 +50,37 @@ export default function Signup() {
       return
     }
 
-    setMessage(
-      'Your details are valid. Account registration will be activated when the backend is connected.'
-    )
+    setIsSubmitting(true)
+
+    try {
+      await register({
+        fullName: form.fullName.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        password: form.password,
+      })
+
+      setIsSuccess(true)
+      setMessage('Your account was created successfully. You can now sign in.')
+      setForm({
+        fullName: '',
+        email: '',
+        phone: '',
+        password: '',
+        confirmPassword: '',
+      })
+    } catch (error) {
+      setMessage(error.message || 'Registration failed. Please try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
     <main className="auth-page">
       <section className="auth-card signup-card">
         <div className="auth-brand">
-          <img src="/lisha-logo.png" alt="Lisha Agrivita" />
+          <img src="/lisha-logo.png" alt="Lisha Agrovet" />
           <span>Grow • Protect • Thrive</span>
         </div>
 
@@ -50,7 +88,7 @@ export default function Signup() {
           <span className="auth-eyebrow">JOIN OUR COMMUNITY</span>
           <h1>Create your account.</h1>
           <p>
-            Join Lisha Agrivita and make managing your farming needs easier.
+            Join Lisha Agrovet and make managing your farming needs easier.
           </p>
         </div>
 
@@ -64,6 +102,7 @@ export default function Signup() {
             value={form.fullName}
             onChange={handleChange}
             autoComplete="name"
+            maxLength={150}
             required
           />
 
@@ -76,6 +115,7 @@ export default function Signup() {
             value={form.email}
             onChange={handleChange}
             autoComplete="email"
+            maxLength={254}
             required
           />
 
@@ -84,7 +124,7 @@ export default function Signup() {
             id="signup-phone"
             name="phone"
             type="tel"
-            placeholder="e.g. 0712345678"
+            placeholder="e.g. 0712345678 or +254712345678"
             value={form.phone}
             onChange={handleChange}
             autoComplete="tel"
@@ -96,11 +136,12 @@ export default function Signup() {
             id="signup-password"
             name="password"
             type="password"
-            placeholder="At least 8 characters"
+            placeholder="At least 12 characters"
             value={form.password}
             onChange={handleChange}
             autoComplete="new-password"
-            minLength={8}
+            minLength={12}
+            maxLength={128}
             required
           />
 
@@ -113,16 +154,31 @@ export default function Signup() {
             value={form.confirmPassword}
             onChange={handleChange}
             autoComplete="new-password"
+            minLength={12}
+            maxLength={128}
             required
           />
 
-          <button type="submit" className="auth-submit">
-            Create Account
+          <button
+            type="submit"
+            className="auth-submit"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? 'Creating account...' : 'Create Account'}
           </button>
 
           {message && (
-            <p className="auth-message" role="status">
+            <p
+              className="auth-message"
+              role={isSuccess ? 'status' : 'alert'}
+            >
               {message}
+            </p>
+          )}
+
+          {isSuccess && (
+            <p className="auth-switch">
+              <Link to="/login">Continue to sign in</Link>
             </p>
           )}
         </form>
@@ -138,7 +194,7 @@ export default function Signup() {
 
       <aside className="auth-side">
         <div>
-          <span className="auth-side-label">LISHA AGRIVITA</span>
+          <span className="auth-side-label">LISHA AGROVET</span>
           <h2>Your farming journey starts here.</h2>
           <p>
             Connect with quality farm supplies and practical
