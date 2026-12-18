@@ -4,6 +4,32 @@ const API_BASE_URL = (
 
 const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE'])
 
+let csrfTokenRequest = null
+
+export class ApiError extends Error {
+  constructor(message, { status = null, code = null, payload = null } = {}) {
+    super(message)
+    this.name = 'ApiError'
+    this.status = status
+    this.code = code
+    this.payload = payload
+  }
+}
+
+function getErrorMessage(payload, status) {
+  if (payload && typeof payload === 'object') {
+    if (typeof payload.error === 'string' && payload.error.trim()) {
+      return payload.error
+    }
+
+    if (typeof payload.message === 'string' && payload.message.trim()) {
+      return payload.message
+    }
+  }
+
+  return `Request failed with status ${status}.`
+}
+
 async function parseResponse(response) {
   if (response.status === 204) {
     return null
@@ -14,18 +40,22 @@ async function parseResponse(response) {
   try {
     payload = await response.json()
   } catch {
-    throw new Error('The server returned an invalid response.')
+    throw new ApiError('The server returned an invalid response.', {
+      status: response.status,
+    })
   }
 
   if (!response.ok) {
-    const message =
-      payload && typeof payload === 'object'
-        ? payload.error || payload.message
-        : null
-
-    throw new Error(
-      message || `Request failed with status ${response.status}.`
-    )
+    throw new ApiError(getErrorMessage(payload, response.status), {
+      status: response.status,
+      code:
+        payload &&
+        typeof payload === 'object' &&
+        typeof payload.code === 'string'
+          ? payload.code
+          : null,
+      payload,
+    })
   }
 
   return payload
@@ -34,14 +64,18 @@ async function parseResponse(response) {
 async function fetchResponse(url, options) {
   try {
     return await fetch(url, options)
-  } catch {
-    throw new Error(
+  } catch (error) {
+    if (error?.name === 'AbortError') {
+      throw error
+    }
+
+    throw new ApiError(
       'Could not connect to the server. Check your internet connection and try again.'
     )
   }
 }
 
-async function getCsrfToken() {
+async function fetchCsrfToken() {
   const response = await fetchResponse(`${API_BASE_URL}/auth/csrf`, {
     method: 'GET',
     credentials: 'include',
@@ -57,10 +91,23 @@ async function getCsrfToken() {
     typeof payload.csrf_token !== 'string' ||
     !payload.csrf_token
   ) {
-    throw new Error('The server did not provide a valid security token.')
+    throw new ApiError('The server did not provide a valid security token.', {
+      status: response.status,
+      payload,
+    })
   }
 
   return payload.csrf_token
+}
+
+function getCsrfToken() {
+  if (!csrfTokenRequest) {
+    csrfTokenRequest = fetchCsrfToken().finally(() => {
+      csrfTokenRequest = null
+    })
+  }
+
+  return csrfTokenRequest
 }
 
 export async function apiRequest(path, options = {}) {
