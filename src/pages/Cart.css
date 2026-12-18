@@ -190,8 +190,18 @@
 
 .checkout-button {
   width: 100%;
-  cursor: not-allowed;
-  opacity: 0.6;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.checkout-button:hover {
+  background: #195e32;
+}
+
+.checkout-button:focus-visible {
+  outline: 3px solid rgb(36 123 67 / 30%);
+  outline-offset: 3px;
 }
 
 .cart-back-link {

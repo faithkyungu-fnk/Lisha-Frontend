@@ -588,3 +588,40 @@
     padding: 60px 18px;
   }
 }
+
+
+/* Consistent, restrained icon treatment */
+.strip-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  font-size: 23px;
+}
+
+.service-icon {
+  width: 44px;
+  height: 44px;
+  font-size: 21px;
+  border-radius: 11px;
+}
+
+.learning-topic-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: #fff3cf;
+  font-size: 24px;
+}
+
+@media (max-width: 760px) {
+  .brand-strip > div {
+    gap: 13px;
+  }
+}

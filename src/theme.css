@@ -34,12 +34,6 @@
   color: #79c58b;
 }
 
-:root[data-theme='dark'] .theme-toggle {
-  background: #26382b;
-  color: #f5f5e9;
-  border-color: #526b56;
-}
-
 /* HOMEPAGE */
 :root[data-theme='dark'] .home-page {
   background: #101a14;
@@ -174,4 +168,54 @@
 
 :root[data-theme='dark'] .app-shell main:not(.home-page):not(.shop-page) {
   color: #e8efe9;
+}
+
+
+/* SETTINGS PAGE */
+:root[data-theme='dark'] .settings-page {
+  background: #101a14;
+  color: #e8efe9;
+}
+
+:root[data-theme='dark'] .settings-heading h1,
+:root[data-theme='dark'] .settings-panel h2,
+:root[data-theme='dark'] .theme-choice-row strong {
+  color: #e8efe9;
+}
+
+:root[data-theme='dark'] .settings-heading p,
+:root[data-theme='dark'] .settings-panel-heading p,
+:root[data-theme='dark'] .theme-choice-row p,
+:root[data-theme='dark'] .settings-footnote {
+  color: #b5c4b8;
+}
+
+:root[data-theme='dark'] .settings-panel {
+  background: #1b2a20;
+  border-color: #35483a;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme='dark'] .settings-panel-heading,
+:root[data-theme='dark'] .settings-footnote {
+  border-color: #35483a;
+}
+
+:root[data-theme='dark'] .settings-icon {
+  background: #3b3520;
+  color: #f5c842;
+}
+
+:root[data-theme='dark'] .theme-switch {
+  background: #526356;
+}
+
+:root[data-theme='dark'] .theme-switch.is-active {
+  background: #247b43;
+}
+
+
+:root[data-theme='dark'] .learning-topic-icon {
+  background: #3b3520;
+  color: #f5c842;
 }

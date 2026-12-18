@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import {
   BrowserRouter,
@@ -14,14 +13,17 @@ import About from './pages/About'
 import Shop from './pages/Shop'
 import ProductDetails from './pages/ProductDetails'
 import Cart from './pages/Cart'
+import Checkout from './pages/Checkout'
 import Services from './pages/Services'
 import Contact from './pages/Contact'
 import Training from './pages/Training'
 import FAQ from './pages/FAQ'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
+import Settings from './pages/Settings'
 import AdminDashboard from './pages/AdminDashboard'
 
+import ProtectedRoute from './routes/ProtectedRoute'
 import { CartProvider } from './context/CartContext'
 
 import './App.css'
@@ -38,13 +40,13 @@ function Placeholder({ title }) {
 
 function AppContent({ theme, toggleTheme }) {
   const location = useLocation()
-  const isAdminPage = location.pathname.startsWith('/admin')
+  const isPortalPage =
+    location.pathname.startsWith('/admin') ||
+    location.pathname.startsWith('/staff')
 
   return (
     <div className="app">
-      {!isAdminPage && (
-        <Navbar theme={theme} toggleTheme={toggleTheme} />
-      )}
+      {!isPortalPage && <Navbar />}
 
       <Routes>
         <Route path="/" element={<Home />} />
@@ -55,12 +57,33 @@ function AppContent({ theme, toggleTheme }) {
         <Route path="/shop" element={<Shop />} />
         <Route path="/shop/:id" element={<ProductDetails />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
 
-        {/* Frontend demonstration only: backend authorization is pending */}
-        <Route path="/admin" element={<AdminDashboard />} />
+        <Route
+          path="/settings"
+          element={<Settings theme={theme} toggleTheme={toggleTheme} />}
+        />
+
+        <Route
+          path="/admin/*"
+          element={
+            <ProtectedRoute allowedRoles={['admin']}>
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/staff/*"
+          element={
+            <ProtectedRoute allowedRoles={['staff', 'admin']}>
+              <Placeholder title="Staff Portal" />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
           path="*"

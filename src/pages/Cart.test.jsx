@@ -193,12 +193,12 @@ describe('Cart page', () => {
     ).toBeInTheDocument()
   })
 
-  it('keeps checkout disabled until ordering is implemented', () => {
+  it('provides an active checkout link', () => {
     renderCart([savedItem])
 
     expect(
-      screen.getByRole('button', { name: 'Checkout coming soon' })
-    ).toBeDisabled()
+      screen.getByRole('link', { name: 'Proceed to checkout' })
+    ).toHaveAttribute('href', '/checkout')
   })
 
   it('provides a continue shopping link', () => {

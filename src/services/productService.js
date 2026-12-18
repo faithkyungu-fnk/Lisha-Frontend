@@ -1,55 +1,6 @@
-const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000/api'
-).replace(/\/+$/, '')
+import { apiRequest, unwrapData } from './apiClient'
 
-async function apiRequest(path) {
-  let response
-
-  try {
-    response = await fetch(`${API_BASE_URL}${path}`, {
-      headers: {
-        Accept: 'application/json',
-      },
-    })
-  } catch {
-    throw new Error(
-      'Could not connect to the server. Check that the backend is running.'
-    )
-  }
-
-  let payload
-
-  try {
-    payload = await response.json()
-  } catch {
-    throw new Error('The server returned an invalid response.')
-  }
-
-  if (!response.ok) {
-    const message =
-      payload && typeof payload === 'object'
-        ? payload.message || payload.error
-        : null
-
-    throw new Error(
-      message || `Request failed with status ${response.status}.`
-    )
-  }
-
-  return payload
-}
-
-function unwrapData(payload) {
-  if (
-    payload &&
-    typeof payload === 'object' &&
-    Object.prototype.hasOwnProperty.call(payload, 'data')
-  ) {
-    return payload.data
-  }
-
-  return payload
-}
+const PRODUCTS_PER_PAGE = 100
 
 function isRecord(value) {
   return (
@@ -106,7 +57,6 @@ function toMinorUnits(amount) {
 
   const [whole, fraction = ''] = value.split('.')
   const cents = `${fraction}00`.slice(0, 2)
-
   const result = Number(whole) * 100 + Number(cents)
 
   return Number.isSafeInteger(result) ? result : null
@@ -189,15 +139,48 @@ function normalizeProduct(product) {
   }
 }
 
-export async function getProducts() {
-  const payload = await apiRequest('/products?per_page=100')
+async function getProductPage(page) {
+  const payload = await apiRequest(
+    `/products?page=${page}&per_page=${PRODUCTS_PER_PAGE}`
+  )
   const products = unwrapData(payload)
 
   if (!Array.isArray(products)) {
     throw new Error('The server returned an invalid product catalogue.')
   }
 
-  return products.map(normalizeProduct)
+  const pagination = payload?.pagination
+
+  if (
+    pagination &&
+    (
+      !Number.isSafeInteger(pagination.total_pages) ||
+      pagination.total_pages < 0
+    )
+  ) {
+    throw new Error('The server returned invalid product pagination.')
+  }
+
+  return {
+    products,
+    totalPages: pagination?.total_pages ?? 1,
+  }
+}
+
+export async function getProducts() {
+  const allProducts = []
+  let page = 1
+  let totalPages = 1
+
+  while (page <= totalPages) {
+    const result = await getProductPage(page)
+
+    allProducts.push(...result.products)
+    totalPages = result.totalPages
+    page += 1
+  }
+
+  return allProducts.map(normalizeProduct)
 }
 
 export async function getProductById(id) {

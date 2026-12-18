@@ -1,3 +1,11 @@
+export class ApiError extends Error {
+  constructor(message, { status } = {}) {
+    super(message)
+    this.name = 'ApiError'
+    this.status = status
+  }
+}
+
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000/api'
 ).replace(/\/+$/, '')
@@ -23,8 +31,9 @@ async function parseResponse(response) {
         ? payload.error || payload.message
         : null
 
-    throw new Error(
-      message || `Request failed with status ${response.status}.`
+    throw new ApiError(
+      message || `Request failed with status ${response.status}.`,
+      { status: response.status }
     )
   }
 

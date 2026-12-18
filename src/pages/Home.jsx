@@ -25,14 +25,12 @@ const solutions = [
 
 const services = [
   {
-    number: '01',
     title: 'Veterinary Support',
     description:
       'Access professional veterinary guidance, animal health consultations and support for livestock management.',
     icon: '🐄',
   },
   {
-    number: '02',
     title: 'Farmer Training',
     description:
       'Learn through farmer education, practical guidance and ongoing engagement to help improve farm outcomes.',
@@ -199,10 +197,11 @@ export default function Home() {
 
         <div className="services-grid">
           {services.map((service) => (
-            <article className="service-card" key={service.number}>
+            <article className="service-card" key={service.title}>
               <div className="service-card-top">
-                <span className="service-icon">{service.icon}</span>
-                <span className="service-number">{service.number}</span>
+                <span className="service-icon" aria-hidden="true">
+                  {service.icon}
+                </span>
               </div>
 
               <h3>{service.title}</h3>
@@ -249,7 +248,7 @@ export default function Home() {
                   padding: '25px',
                 }}
               >
-                <div style={{ fontSize: '32px', marginBottom: '14px' }}>
+                <div className="learning-topic-icon" aria-hidden="true">
                   {topic.icon}
                 </div>
                 <h3 style={{ marginBottom: '10px' }}>{topic.title}</h3>

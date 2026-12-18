@@ -1,0 +1,103 @@
+.settings-page {
+  min-height: calc(100vh - 82px);
+  padding: 68px 6% 90px;
+  background: #f7f8f3;
+  color: #243b2b;
+}
+
+.settings-container {
+  width: min(900px, 100%);
+  margin: 0 auto;
+}
+
+.settings-heading { margin-bottom: 32px; }
+.settings-heading > span {
+  color: #b77b13;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.settings-heading h1 {
+  margin: 10px 0;
+  color: #123d2b;
+  font-size: clamp(32px, 5vw, 44px);
+}
+.settings-heading p,
+.settings-panel-heading p,
+.theme-choice-row p {
+  color: #718073;
+  line-height: 1.7;
+}
+.settings-panel {
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #e4eae1;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(18, 61, 43, 0.06);
+}
+.settings-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #edf0ea;
+}
+.settings-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: #fff3cf;
+  color: #8a6414;
+  font-size: 25px;
+}
+.settings-panel h2 { margin: 0 0 5px; color: #193c29; font-size: 19px; }
+.settings-panel-heading p,
+.theme-choice-row p { margin: 0; font-size: 13px; }
+.theme-choice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 0 18px;
+}
+.theme-choice-row strong { color: #294633; font-size: 14px; }
+.theme-switch {
+  width: 52px;
+  height: 30px;
+  padding: 3px;
+  border: 0;
+  border-radius: 99px;
+  background: #cbd5cb;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  flex: 0 0 auto;
+}
+.theme-switch span {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px #0002;
+  transition: transform 0.2s ease;
+}
+.theme-switch.is-active { background: #247b43; }
+.theme-switch.is-active span { transform: translateX(22px); }
+.theme-switch:focus-visible { outline: 3px solid #d6a928; outline-offset: 3px; }
+.settings-footnote {
+  margin: 0;
+  padding-top: 15px;
+  border-top: 1px solid #edf0ea;
+  color: #879287;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .settings-page { padding: 48px 5% 70px; }
+  .settings-panel { padding: 22px 18px; }
+  .settings-panel-heading { align-items: flex-start; }
+  .theme-choice-row { align-items: flex-start; }
+}
