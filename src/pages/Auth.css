@@ -158,7 +158,7 @@
     linear-gradient(0deg, rgba(15, 43, 25, 0.9), rgba(15, 43, 25, 0.12)),
     url('/images/services/farm-visits.jpg');
   background-position: center, center;
-  background-size: cover, contain;
+  background-size: cover, cover;
   background-repeat: no-repeat, no-repeat;
 }
 
