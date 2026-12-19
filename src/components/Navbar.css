@@ -118,35 +118,6 @@
   gap: 12px;
 }
 
-.theme-toggle {
-  border: 1px solid #dce5dc;
-  background: #fff;
-  color: #243b2b;
-  padding: 11px 14px;
-  border-radius: 7px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.theme-toggle:hover {
-  border-color: #247b43;
-  color: #247b43;
-}
-
-@media (max-width: 760px) {
-  .navbar-actions {
-    margin-left: auto;
-    gap: 8px;
-  }
-
-  .theme-toggle {
-    padding: 10px;
-    font-size: 12px;
-  }
-}
-
 /* Authentication controls */
 .navbar-actions {
   flex-shrink: 0;
@@ -200,4 +171,31 @@
   .nav-user {
     max-width: 90px;
   }
+}
+
+.settings-link {
+  color: #39483b;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.settings-link:hover,
+.settings-link.active {
+  color: #238044;
+}
+
+@media (max-width: 760px) {
+  .settings-link {
+    font-size: 12px;
+  }
+}
+
+
+.nav-session-status {
+  color: #657568;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
 }

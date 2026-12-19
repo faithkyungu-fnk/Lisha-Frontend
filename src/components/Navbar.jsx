@@ -3,8 +3,15 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import './Navbar.css'
 
-export default function Navbar({ theme, toggleTheme }) {
-  const { user, loading, isAuthenticated, logout } = useAuth()
+export default function Navbar() {
+  const {
+    user,
+    loading,
+    sessionError,
+    retrySession,
+    isAuthenticated,
+    logout,
+  } = useAuth()
   const navigate = useNavigate()
   const [logoutError, setLogoutError] = useState('')
   const [isLoggingOut, setIsLoggingOut] = useState(false)
@@ -47,42 +54,69 @@ export default function Navbar({ theme, toggleTheme }) {
         </nav>
 
         <div className="navbar-actions">
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+          {isAuthenticated && user?.role === 'customer' && (
+            <NavLink
+              to="/my-bookings"
+              className={({ isActive }) =>
+                isActive ? 'settings-link active' : 'settings-link'
+              }
+            >
+              My Bookings
+            </NavLink>
+          )}
+
+          <NavLink
+            to="/settings"
+            className={({ isActive }) =>
+              isActive ? 'settings-link active' : 'settings-link'
+            }
           >
-            {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
-          </button>
+            Settings
+          </NavLink>
 
-          {!loading && (
-            isAuthenticated ? (
-              <>
-                <span className="nav-user">
-                  {user.full_name}
-                </span>
+          {loading ? (
+            <span className="nav-session-status" role="status">
+              Checking session...
+            </span>
+          ) : sessionError ? (
+            <>
+              <span className="nav-session-status" role="status">
+                Account status unavailable
+              </span>
 
-                <button
-                  type="button"
-                  className="nav-button"
-                  onClick={handleLogout}
-                  disabled={isLoggingOut}
-                >
-                  {isLoggingOut ? 'Signing out...' : 'Logout'}
-                </button>
-              </>
-            ) : (
-              <>
-                <Link to="/login" className="nav-button">
-                  Login
-                </Link>
+              <button
+                type="button"
+                className="nav-button"
+                onClick={retrySession}
+              >
+                Retry
+              </button>
+            </>
+          ) : isAuthenticated && user ? (
+            <>
+              <span className="nav-user">
+                {user.full_name}
+              </span>
 
-                <Link to="/signup" className="nav-button">
-                  Sign Up
-                </Link>
-              </>
-            )
+              <button
+                type="button"
+                className="nav-button"
+                onClick={handleLogout}
+                disabled={isLoggingOut}
+              >
+                {isLoggingOut ? 'Signing out...' : 'Logout'}
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="nav-button">
+                Login
+              </Link>
+
+              <Link to="/signup" className="nav-button">
+                Sign Up
+              </Link>
+            </>
           )}
 
           <Link to="/shop" className="nav-button">

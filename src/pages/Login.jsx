@@ -1,10 +1,47 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import './Auth.css'
 
+function isPathWithin(pathname, basePath) {
+  return pathname === basePath || pathname.startsWith(`${basePath}/`)
+}
+
+function getPostLoginPath(user, requestedLocation) {
+  const requestedPath = requestedLocation?.pathname || ''
+  const requestedDestination = requestedPath
+    ? `${requestedPath}${requestedLocation.search || ''}${requestedLocation.hash || ''}`
+    : ''
+
+  const isAdminPath = isPathWithin(requestedPath, '/admin')
+  const isStaffPath = isPathWithin(requestedPath, '/staff')
+
+  switch (user?.role) {
+    case 'admin':
+      return isAdminPath || isStaffPath
+        ? requestedDestination
+        : '/admin'
+
+    case 'staff':
+      return isStaffPath
+        ? requestedDestination
+        : '/staff'
+
+    case 'customer':
+    default:
+      return requestedPath &&
+        !isAdminPath &&
+        !isStaffPath &&
+        requestedPath !== '/login' &&
+        requestedPath !== '/signup'
+        ? requestedDestination
+        : '/shop'
+  }
+}
+
 export default function Login() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { login } = useAuth()
 
   const [form, setForm] = useState({
@@ -22,16 +59,22 @@ export default function Login() {
 
   async function handleSubmit(event) {
     event.preventDefault()
+
+    if (isSubmitting) return
+
     setMessage('')
     setIsSubmitting(true)
 
     try {
-      await login({
+      const authenticatedUser = await login({
         identifier: form.identifier.trim(),
         password: form.password,
       })
 
-      navigate('/', { replace: true })
+      navigate(
+        getPostLoginPath(authenticatedUser, location.state?.from),
+        { replace: true }
+      )
     } catch (error) {
       setMessage(error.message || 'Login failed. Please try again.')
     } finally {

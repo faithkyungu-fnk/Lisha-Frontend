@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   BrowserRouter,
   Routes,
@@ -9,23 +8,28 @@ import {
 
 import Navbar from './components/Navbar'
 
-import Home from './pages/Home'
-import About from './pages/About'
-import Shop from './pages/Shop'
-import ProductDetails from './pages/ProductDetails'
-import Cart from './pages/Cart'
-import Services from './pages/Services'
-import Contact from './pages/Contact'
-import Training from './pages/Training'
-import FAQ from './pages/FAQ'
-import Login from './pages/Login'
-import Signup from './pages/Signup'
-import AdminDashboard from './pages/AdminDashboard'
-
+import ProtectedRoute from './routes/ProtectedRoute'
 import { CartProvider } from './context/CartContext'
 
 import './App.css'
 import './theme.css'
+
+const Home = lazy(() => import('./pages/Home'))
+const About = lazy(() => import('./pages/About'))
+const Shop = lazy(() => import('./pages/Shop'))
+const ProductDetails = lazy(() => import('./pages/ProductDetails'))
+const Cart = lazy(() => import('./pages/Cart'))
+const Checkout = lazy(() => import('./pages/Checkout'))
+const Services = lazy(() => import('./pages/Services'))
+const Contact = lazy(() => import('./pages/Contact'))
+const Training = lazy(() => import('./pages/Training'))
+const FAQ = lazy(() => import('./pages/FAQ'))
+const Login = lazy(() => import('./pages/Login'))
+const Signup = lazy(() => import('./pages/Signup'))
+const Settings = lazy(() => import('./pages/Settings'))
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
+const StaffDashboard = lazy(() => import('./pages/StaffDashboard'))
+const CustomerBookings = lazy(() => import('./pages/CustomerBookings'))
 
 function Placeholder({ title }) {
   return (
@@ -36,37 +40,81 @@ function Placeholder({ title }) {
   )
 }
 
+function RouteLoading() {
+  return (
+    <main className="route-loading" role="status" aria-live="polite">
+      Loading page...
+    </main>
+  )
+}
+
 function AppContent({ theme, toggleTheme }) {
   const location = useLocation()
-  const isAdminPage = location.pathname.startsWith('/admin')
+  const isPortalPage =
+    location.pathname.startsWith('/admin') ||
+    location.pathname.startsWith('/staff')
 
   return (
     <div className="app">
-      {!isAdminPage && (
-        <Navbar theme={theme} toggleTheme={toggleTheme} />
-      )}
+      {!isPortalPage && <Navbar />}
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/training" element={<Training />} />
-        <Route path="/faq" element={<FAQ />} />
-        <Route path="/shop" element={<Shop />} />
-        <Route path="/shop/:id" element={<ProductDetails />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
+      <Suspense fallback={<RouteLoading />}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/training" element={<Training />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/shop/:id" element={<ProductDetails />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
 
-        {/* Frontend demonstration only: backend authorization is pending */}
-        <Route path="/admin" element={<AdminDashboard />} />
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute allowedRoles={['customer', 'staff', 'admin']}>
+                <Settings theme={theme} toggleTheme={toggleTheme} />
+              </ProtectedRoute>
+            }
+          />
 
-        <Route
-          path="*"
-          element={<Placeholder title="Page Not Found" />}
-        />
-      </Routes>
+          <Route
+            path="/my-bookings"
+            element={
+              <ProtectedRoute allowedRoles={['customer']}>
+                <CustomerBookings />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/*"
+            element={
+              <ProtectedRoute allowedRoles={['admin']}>
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/staff/*"
+            element={
+              <ProtectedRoute allowedRoles={['staff', 'admin']}>
+                <StaffDashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="*"
+            element={<Placeholder title="Page Not Found" />}
+          />
+        </Routes>
+      </Suspense>
     </div>
   )
 }

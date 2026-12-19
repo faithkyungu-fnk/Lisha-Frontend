@@ -1,9 +1,20 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { apiRequest } from './apiClient'
 import {
   getCategories,
   getProductById,
   getProducts,
 } from './productService'
+
+vi.mock('./apiClient', () => ({
+  apiRequest: vi.fn(),
+  unwrapData: (payload) =>
+    payload &&
+    typeof payload === 'object' &&
+    Object.prototype.hasOwnProperty.call(payload, 'data')
+      ? payload.data
+      : payload,
+}))
 
 const mockProduct = {
   id: 6,
@@ -29,33 +40,33 @@ const mockProduct = {
   ],
 }
 
-function mockResponse(data, options = {}) {
+function mockPage(products, page = 1, totalPages = 1) {
   return {
-    ok: options.ok ?? true,
-    status: options.status ?? 200,
-    json: vi.fn().mockResolvedValue(data),
+    data: products,
+    pagination: {
+      page,
+      per_page: 100,
+      total: products.length,
+      total_pages: totalPages,
+    },
   }
 }
 
 afterEach(() => {
-  vi.unstubAllGlobals()
-  vi.restoreAllMocks()
+  vi.clearAllMocks()
 })
 
 describe('productService', () => {
   it('fetches and normalizes the product catalogue', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      mockResponse({ data: [mockProduct] })
+    vi.mocked(apiRequest).mockResolvedValue(
+      mockPage([mockProduct])
     )
-    vi.stubGlobal('fetch', fetchMock)
 
     const products = await getProducts()
 
-    expect(fetchMock).toHaveBeenCalledWith(
-      'http://127.0.0.1:5000/api/products?per_page=100',
-      { headers: { Accept: 'application/json' } }
+    expect(apiRequest).toHaveBeenCalledWith(
+      '/products?page=1&per_page=100'
     )
-
     expect(products).toHaveLength(1)
     expect(products[0]).toMatchObject({
       id: 6,
@@ -79,6 +90,43 @@ describe('productService', () => {
     })
   })
 
+  it('fetches every page of a paginated catalogue', async () => {
+    const secondProduct = {
+      ...mockProduct,
+      id: 7,
+      name: 'Poultry Feed',
+      category: {
+        id: 5,
+        name: 'Poultry Feed',
+        slug: 'poultry-feed',
+      },
+      variants: [
+        {
+          ...mockProduct.variants[0],
+          id: 7,
+          sku: 'DEMO-LISHA-007',
+        },
+      ],
+    }
+
+    vi.mocked(apiRequest)
+      .mockResolvedValueOnce(mockPage([mockProduct], 1, 2))
+      .mockResolvedValueOnce(mockPage([secondProduct], 2, 2))
+
+    const products = await getProducts()
+
+    expect(apiRequest).toHaveBeenNthCalledWith(
+      1,
+      '/products?page=1&per_page=100'
+    )
+    expect(apiRequest).toHaveBeenNthCalledWith(
+      2,
+      '/products?page=2&per_page=100'
+    )
+    expect(products).toHaveLength(2)
+    expect(products.map((product) => product.id)).toEqual([6, 7])
+  })
+
   it('uses a placeholder image and empty optional fields when absent', async () => {
     const product = {
       ...mockProduct,
@@ -87,11 +135,8 @@ describe('productService', () => {
       image_url: null,
     }
 
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        mockResponse({ data: [product] })
-      )
+    vi.mocked(apiRequest).mockResolvedValue(
+      mockPage([product])
     )
 
     const [normalized] = await getProducts()
@@ -104,35 +149,27 @@ describe('productService', () => {
   })
 
   it('fetches and normalizes a single product using a numeric ID', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      mockResponse({ data: mockProduct })
-    )
-    vi.stubGlobal('fetch', fetchMock)
+    vi.mocked(apiRequest).mockResolvedValue({
+      data: mockProduct,
+    })
 
     const product = await getProductById(6)
 
-    expect(fetchMock).toHaveBeenCalledWith(
-      'http://127.0.0.1:5000/api/products/6',
-      { headers: { Accept: 'application/json' } }
-    )
+    expect(apiRequest).toHaveBeenCalledWith('/products/6')
     expect(product.id).toBe(6)
     expect(product.name).toBe('Beef Cattle Feed')
     expect(product.variants[0].priceCents).toBe(280000)
   })
 
   it('accepts a numeric string from React Router parameters', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      mockResponse({ data: mockProduct })
-    )
-    vi.stubGlobal('fetch', fetchMock)
+    vi.mocked(apiRequest).mockResolvedValue({
+      data: mockProduct,
+    })
 
     const product = await getProductById('6')
 
     expect(product.id).toBe(6)
-    expect(fetchMock).toHaveBeenCalledWith(
-      'http://127.0.0.1:5000/api/products/6',
-      { headers: { Accept: 'application/json' } }
-    )
+    expect(apiRequest).toHaveBeenCalledWith('/products/6')
   })
 
   it.each([
@@ -147,42 +184,32 @@ describe('productService', () => {
     undefined,
     {},
   ])('rejects an invalid product ID: %s without making a request', async (id) => {
-    const fetchMock = vi.fn()
-    vi.stubGlobal('fetch', fetchMock)
-
     await expect(getProductById(id)).rejects.toThrow(
       'A valid product ID is required.'
     )
 
-    expect(fetchMock).not.toHaveBeenCalled()
+    expect(apiRequest).not.toHaveBeenCalled()
   })
 
   it('returns null when a product does not exist', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        mockResponse({ data: null })
-      )
-    )
+    vi.mocked(apiRequest).mockResolvedValue({
+      data: null,
+    })
 
     await expect(getProductById(999)).resolves.toBeNull()
   })
 
   it('fetches categories and includes All as the first option', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        mockResponse({
-          data: [
-            { id: 8, name: 'Animal Health', slug: 'animal-health' },
-            { id: 4, name: 'Beef Feed', slug: 'beef-feed' },
-          ],
-        })
-      )
-    )
+    vi.mocked(apiRequest).mockResolvedValue({
+      data: [
+        { id: 8, name: 'Animal Health', slug: 'animal-health' },
+        { id: 4, name: 'Beef Feed', slug: 'beef-feed' },
+      ],
+    })
 
     const categories = await getCategories()
 
+    expect(apiRequest).toHaveBeenCalledWith('/categories')
     expect(categories).toEqual([
       'All',
       'Animal Health',
@@ -190,10 +217,9 @@ describe('productService', () => {
     ])
   })
 
-  it('throws a useful error when the backend is unreachable', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockRejectedValue(new Error('Connection refused'))
+  it('propagates a backend connection error', async () => {
+    vi.mocked(apiRequest).mockRejectedValue(
+      new Error('Could not connect to the server.')
     )
 
     await expect(getProducts()).rejects.toThrow(
@@ -201,15 +227,9 @@ describe('productService', () => {
     )
   })
 
-  it('uses the backend error message for failed HTTP responses', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        mockResponse(
-          { message: 'Product catalogue unavailable.' },
-          { ok: false, status: 503 }
-        )
-      )
+  it('propagates backend error messages', async () => {
+    vi.mocked(apiRequest).mockRejectedValue(
+      new Error('Product catalogue unavailable.')
     )
 
     await expect(getProducts()).rejects.toThrow(
@@ -218,29 +238,40 @@ describe('productService', () => {
   })
 
   it('rejects an invalid product catalogue response', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        mockResponse({ data: 'not-an-array' })
-      )
-    )
+    vi.mocked(apiRequest).mockResolvedValue({
+      data: 'not-an-array',
+    })
 
     await expect(getProducts()).rejects.toThrow(
       'The server returned an invalid product catalogue.'
     )
   })
 
-  it('rejects a malformed product record', async () => {
-    const invalidProduct = {
-      ...mockProduct,
-      name: '',
-    }
+  it('returns an empty catalogue when the server has no products', async () => {
+    vi.mocked(apiRequest).mockResolvedValue(
+      mockPage([], 1, 0)
+    )
 
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        mockResponse({ data: [invalidProduct] })
-      )
+    await expect(getProducts()).resolves.toEqual([])
+    expect(apiRequest).toHaveBeenCalledOnce()
+  })
+
+  it('rejects negative pagination metadata', async () => {
+    vi.mocked(apiRequest).mockResolvedValue({
+      data: [mockProduct],
+      pagination: {
+        total_pages: -1,
+      },
+    })
+
+    await expect(getProducts()).rejects.toThrow(
+      'The server returned invalid product pagination.'
+    )
+  })
+
+  it('rejects a malformed product record', async () => {
+    vi.mocked(apiRequest).mockResolvedValue(
+      mockPage([{ ...mockProduct, name: '' }])
     )
 
     await expect(getProducts()).rejects.toThrow(
@@ -258,11 +289,8 @@ describe('productService', () => {
       },
     }
 
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        mockResponse({ data: [invalidProduct] })
-      )
+    vi.mocked(apiRequest).mockResolvedValue(
+      mockPage([invalidProduct])
     )
 
     await expect(getProducts()).rejects.toThrow(
@@ -281,11 +309,8 @@ describe('productService', () => {
       ],
     }
 
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        mockResponse({ data: [invalidProduct] })
-      )
+    vi.mocked(apiRequest).mockResolvedValue(
+      mockPage([invalidProduct])
     )
 
     await expect(getProducts()).rejects.toThrow(
@@ -304,11 +329,8 @@ describe('productService', () => {
       ],
     }
 
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        mockResponse({ data: [invalidProduct] })
-      )
+    vi.mocked(apiRequest).mockResolvedValue(
+      mockPage([invalidProduct])
     )
 
     await expect(getProducts()).rejects.toThrow(
@@ -327,11 +349,8 @@ describe('productService', () => {
       ],
     }
 
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        mockResponse({ data: [invalidProduct] })
-      )
+    vi.mocked(apiRequest).mockResolvedValue(
+      mockPage([invalidProduct])
     )
 
     await expect(getProducts()).rejects.toThrow(
@@ -350,11 +369,8 @@ describe('productService', () => {
       ],
     }
 
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        mockResponse({ data: [invalidProduct] })
-      )
+    vi.mocked(apiRequest).mockResolvedValue(
+      mockPage([invalidProduct])
     )
 
     await expect(getProducts()).rejects.toThrow(
@@ -373,11 +389,8 @@ describe('productService', () => {
       ],
     }
 
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        mockResponse({ data: [invalidProduct] })
-      )
+    vi.mocked(apiRequest).mockResolvedValue(
+      mockPage([invalidProduct])
     )
 
     await expect(getProducts()).rejects.toThrow(
@@ -386,12 +399,9 @@ describe('productService', () => {
   })
 
   it('rejects an invalid categories response', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        mockResponse({ data: null })
-      )
-    )
+    vi.mocked(apiRequest).mockResolvedValue({
+      data: null,
+    })
 
     await expect(getCategories()).rejects.toThrow(
       'The server returned invalid product categories.'
@@ -399,35 +409,15 @@ describe('productService', () => {
   })
 
   it('rejects malformed category entries', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        mockResponse({
-          data: [
-            { id: 1, name: 'Animal Health' },
-            { id: 2, name: '' },
-          ],
-        })
-      )
-    )
+    vi.mocked(apiRequest).mockResolvedValue({
+      data: [
+        { id: 1, name: 'Animal Health' },
+        { id: 2, name: '' },
+      ],
+    })
 
     await expect(getCategories()).rejects.toThrow(
       'The server returned invalid product categories.'
-    )
-  })
-
-  it('handles invalid JSON returned by the backend', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        status: 200,
-        json: vi.fn().mockRejectedValue(new Error('Invalid JSON')),
-      })
-    )
-
-    await expect(getProducts()).rejects.toThrow(
-      'The server returned an invalid response.'
     )
   })
 })

@@ -160,14 +160,9 @@ export default function Cart() {
               order total.
             </p>
 
-            <button
-              type="button"
-              className="checkout-button"
-              disabled
-              title="Checkout will be available when ordering is implemented."
-            >
-              Checkout coming soon
-            </button>
+            <Link to="/checkout" className="checkout-button">
+              Proceed to checkout
+            </Link>
 
             <Link to="/shop" className="cart-back-link">
               Continue shopping
