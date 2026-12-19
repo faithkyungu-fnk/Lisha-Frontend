@@ -146,7 +146,12 @@ export default function Login() {
       </section>
 
       <aside className="auth-side">
-        <div>
+        <img
+          className="auth-side-image"
+          src="/images/services/farm-visits.jpg"
+          alt="A farmer checking maize plants in a field"
+        />
+        <div className="auth-side-content">
           <span className="auth-side-label">LISHA AGROVET</span>
           <h2>Growing stronger farms, together.</h2>
           <p>

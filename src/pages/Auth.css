@@ -149,22 +149,43 @@
 
 .auth-side {
   min-height: 100%;
-  padding: 70px;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
   color: #fff;
-  background-color: #123d2b;
-  background-image:
-    linear-gradient(0deg, rgba(15, 43, 25, 0.9), rgba(15, 43, 25, 0.12)),
-    url('/images/services/farm-visits.jpg');
-  background-position: center, center;
-  background-size: cover, cover;
-  background-repeat: no-repeat, no-repeat;
+  background: linear-gradient(180deg, #123d2b 0%, #0f2b19 100%);
+  overflow: hidden;
 }
 
-.auth-side > div {
-  max-width: 450px;
-  padding-bottom: 25px;
+.auth-side-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 46vh;
+  object-fit: cover;
+  object-position: 68% center;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 10%,
+    #000 80%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 10%,
+    #000 80%,
+    transparent 100%
+  );
+}
+
+.auth-side-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 70px 60px;
+  background: linear-gradient(180deg, #123d2b 0%, #0f2b19 100%);
 }
 
 .auth-side-label {
@@ -201,12 +222,17 @@
   }
 
   .auth-side {
-    min-height: 280px;
-    padding: 45px 7%;
+    min-height: 0;
   }
 
-  .auth-side > div {
-    padding-bottom: 0;
+  .auth-side-image {
+    aspect-ratio: 16 / 9;
+    max-height: 240px;
+    object-position: 68% 40%;
+  }
+
+  .auth-side-content {
+    padding: 24px 7% 40px;
   }
 }
 
@@ -219,7 +245,11 @@
     margin-bottom: 32px;
   }
 
-  .auth-side {
-    min-height: 240px;
+  .auth-side-image {
+    max-height: 200px;
+  }
+
+  .auth-side-content {
+    padding: 20px 6% 32px;
   }
 }
