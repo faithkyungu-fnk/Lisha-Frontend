@@ -15,6 +15,7 @@ vi.mock('./apiClient', () => ({
 const validOrder = {
   order_number: 'LIS-ABC123DEF456',
   status: 'PENDING_PAYMENT',
+  payment_method: 'MPESA',
   currency: 'KES',
   subtotal: '1300.00',
   fulfillment_method: 'PICKUP',
@@ -66,6 +67,7 @@ describe('checkoutService', () => {
       },
       body: {
         fulfillment_method: 'PICKUP',
+        payment_method: 'MPESA',
         phone: '+254712345678',
         items: [{ variant_id: 1, quantity: 2 }],
       },

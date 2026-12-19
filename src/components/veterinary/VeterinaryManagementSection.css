@@ -1,0 +1,584 @@
+.vet-management {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  color: var(--text-primary, #1f2937);
+}
+
+.vet-page-heading,
+.vet-detail__header,
+.vet-section-heading,
+.vet-form-footer,
+.vet-pagination,
+.vet-booking-card__top,
+.vet-booking-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vet-page-heading h2 {
+  margin: 4px 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.vet-page-heading p,
+.vet-section-heading p {
+  margin: 4px 0 0;
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.88rem;
+}
+
+.vet-eyebrow {
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.vet-button,
+.vet-icon-button,
+.vet-pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 8px;
+  background: var(--surface, #fff);
+  color: var(--text-primary, #1f2937);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.vet-button:disabled,
+.vet-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.vet-button--primary {
+  border-color: #176b45;
+  background: #176b45;
+  color: #fff;
+}
+
+.vet-button--primary:hover:not(:disabled) {
+  background: #125638;
+}
+
+.vet-button--secondary:hover:not(:disabled),
+.vet-pagination button:hover:not(:disabled) {
+  background: var(--surface-hover, #f3f4f6);
+}
+
+.vet-button--danger {
+  border-color: #efcaca;
+  color: #b42318;
+  background: #fff;
+}
+
+.vet-button--danger:hover:not(:disabled) {
+  background: #fff1f0;
+}
+
+.vet-icon-button {
+  width: 36px;
+  min-width: 36px;
+  padding: 0;
+}
+
+.vet-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vet-summary > div,
+.vet-list-panel,
+.vet-detail,
+.vet-info-card {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 11px;
+  background: var(--surface, #fff);
+}
+
+.vet-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px 17px;
+}
+
+.vet-summary span,
+.vet-info-card span {
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.76rem;
+}
+
+.vet-summary strong {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vet-toolbar {
+  display: flex;
+  gap: 10px;
+}
+
+.vet-search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 8px;
+  background: var(--surface, #fff);
+  color: var(--text-secondary, #6b7280);
+}
+
+.vet-search input {
+  width: 100%;
+  min-height: 42px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary, #1f2937);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.vet-status-filter,
+.vet-form input,
+.vet-form select,
+.vet-form textarea {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 7px;
+  background: var(--surface, #fff);
+  color: var(--text-primary, #1f2937);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.vet-status-filter {
+  min-width: 155px;
+}
+
+.vet-workspace {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.8fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.vet-list-panel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.vet-booking-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.vet-booking-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vet-booking-card:last-child {
+  border-bottom: 0;
+}
+
+.vet-booking-card:hover,
+.vet-booking-card.is-selected {
+  background: var(--surface-hover, #f8faf9);
+}
+
+.vet-booking-card.is-selected {
+  box-shadow: inset 3px 0 #176b45;
+}
+
+.vet-booking-card > strong {
+  font-size: 0.9rem;
+}
+
+.vet-booking-card > span:not(.vet-status) {
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.8rem;
+}
+
+.vet-booking-id,
+.vet-booking-card__meta {
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.72rem;
+}
+
+.vet-booking-card__meta {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px 14px;
+}
+
+.vet-booking-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vet-status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.vet-status--requested {
+  background: #fff5df;
+  color: #946200;
+}
+
+.vet-status--confirmed {
+  background: #e8f2ff;
+  color: #1757a6;
+}
+
+.vet-status--in_progress {
+  background: #e9e8ff;
+  color: #5145a5;
+}
+
+.vet-status--completed {
+  background: #e7f5ec;
+  color: #176b45;
+}
+
+.vet-status--cancelled,
+.vet-status--rejected {
+  background: #fcebea;
+  color: #a52a24;
+}
+
+.vet-pagination {
+  padding: 11px 13px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.75rem;
+}
+
+.vet-pagination > div {
+  display: flex;
+  gap: 6px;
+}
+
+.vet-pagination button {
+  min-height: 31px;
+  width: 34px;
+  padding: 4px;
+}
+
+.vet-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 18px;
+}
+
+.vet-detail__header {
+  align-items: flex-start;
+}
+
+.vet-detail__header h3 {
+  margin: 5px 0 9px;
+  font-size: 1.12rem;
+}
+
+.vet-detail__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.vet-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  background: var(--surface-subtle, #fafafa);
+}
+
+.vet-info-card strong {
+  font-size: 0.84rem;
+  overflow-wrap: anywhere;
+}
+
+.vet-info-card small,
+.vet-muted,
+.vet-help-text {
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.75rem;
+}
+
+.vet-detail__section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.vet-detail__section h4 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.vet-section-heading {
+  align-items: flex-start;
+  color: var(--text-secondary, #6b7280);
+}
+
+.vet-section-heading h4 {
+  color: var(--text-primary, #1f2937);
+}
+
+.vet-description-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.vet-description-list > div {
+  display: grid;
+  grid-template-columns: minmax(115px, 0.7fr) minmax(0, 1.3fr);
+  gap: 12px;
+}
+
+.vet-description-list dt {
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.77rem;
+}
+
+.vet-description-list dd {
+  margin: 0;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.vet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vet-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.vet-form input,
+.vet-form select,
+.vet-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.vet-form textarea {
+  resize: vertical;
+}
+
+.vet-form-footer {
+  justify-content: flex-end;
+}
+
+.vet-form-footer small {
+  margin-right: auto;
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.72rem;
+}
+
+.vet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vet-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vet-timeline li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.vet-timeline__dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #176b45;
+}
+
+.vet-timeline strong {
+  font-size: 0.78rem;
+}
+
+.vet-timeline p {
+  margin: 4px 0;
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.76rem;
+}
+
+.vet-timeline small {
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.69rem;
+}
+
+.vet-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 13px;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+.vet-message--error {
+  border-color: #f0c7c4;
+  background: #fff4f3;
+  color: #a52a24;
+}
+
+.vet-message--success {
+  border-color: #c8e7d3;
+  background: #effaf3;
+  color: #176b45;
+}
+
+.vet-loading,
+.vet-empty,
+.vet-detail--placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 220px;
+  padding: 24px;
+  color: var(--text-secondary, #6b7280);
+  text-align: center;
+}
+
+.vet-empty h3,
+.vet-detail--placeholder h3 {
+  margin: 0;
+  color: var(--text-primary, #1f2937);
+  font-size: 0.95rem;
+}
+
+.vet-empty p,
+.vet-detail--placeholder p {
+  max-width: 290px;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.vet-detail--placeholder {
+  border-style: dashed;
+}
+
+.vet-spin {
+  animation: vet-rotate 1s linear infinite;
+}
+
+@keyframes vet-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1050px) {
+  .vet-workspace {
+    grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .vet-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .vet-detail {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .vet-page-heading,
+  .vet-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .vet-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .vet-summary > div {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .vet-status-filter {
+    width: 100%;
+  }
+
+  .vet-detail__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vet-description-list > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}

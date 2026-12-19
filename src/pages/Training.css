@@ -407,3 +407,345 @@
     padding: 60px 22px;
   }
 }
+
+/* Published farmer learning resources */
+
+.training-resources-section {
+  width: min(1160px, 92%);
+  margin: 0 auto;
+  padding: 75px 0 85px;
+}
+
+.training-resource-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0 0 25px;
+}
+
+.training-resource-toolbar label {
+  color: #68756a;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.training-resource-toolbar select {
+  min-width: 230px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dce4d5;
+  border-radius: 7px;
+  color: #304734;
+  background: white;
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.training-resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.training-resource-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #e8ecdf;
+  border-radius: 13px;
+  background: white;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.training-resource-card:hover {
+  transform: translateY(-3px);
+  border-color: #b7c9a3;
+  box-shadow: 0 12px 30px rgba(37, 67, 42, 0.06);
+}
+
+.training-resource-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.training-resource-category {
+  color: #547644;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.training-resource-type {
+  padding: 5px 8px;
+  border-radius: 5px;
+  color: #657465;
+  background: #f1f4e9;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.training-resource-card h3 {
+  margin: 0 0 11px;
+  color: #304734;
+  font-size: 1.18rem;
+  line-height: 1.4;
+}
+
+.training-resource-summary {
+  flex: 1;
+  margin: 0 0 22px;
+  color: #718075;
+  font-size: 0.91rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.training-resource-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 15px;
+  border-top: 1px solid #edf0e9;
+}
+
+.training-resource-footer time {
+  color: #879187;
+  font-size: 0.78rem;
+}
+
+.training-resource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  color: #315d39;
+  background: transparent;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.training-resource-link:hover {
+  color: #24492c;
+  text-decoration: underline;
+}
+
+.training-resource-link:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.training-resource-state {
+  padding: 45px 25px;
+  border: 1px solid #e8ecdf;
+  border-radius: 12px;
+  background: white;
+  text-align: center;
+}
+
+.training-resource-state h3 {
+  margin: 0 0 10px;
+  color: #304734;
+}
+
+.training-resource-state p {
+  max-width: 560px;
+  margin: 0 auto 18px;
+  color: #718075;
+  line-height: 1.7;
+}
+
+.training-resource-error {
+  border-color: #ead7d2;
+}
+
+.training-resource-error p {
+  color: #8b3c32;
+}
+
+.training-resource-retry,
+.training-article-error button {
+  padding: 9px 15px;
+  border: 1px solid #315d39;
+  border-radius: 6px;
+  color: #315d39;
+  background: white;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.training-resource-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.training-resource-pagination span {
+  color: #68756a;
+  font-size: 0.88rem;
+}
+
+.training-resource-pagination button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid #dce4d5;
+  border-radius: 6px;
+  color: #315d39;
+  background: white;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.training-resource-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.training-article-overlay {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 25, 18, 0.65);
+}
+
+.training-article-dialog {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: min(85vh, 850px);
+  overflow-y: auto;
+  padding: 35px;
+  border-radius: 13px;
+  background: #fffdf8;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+}
+
+.training-article-close {
+  position: absolute;
+  top: 13px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e1e7dc;
+  border-radius: 50%;
+  color: #304734;
+  background: white;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.training-article-dialog h2 {
+  margin: 0 40px 12px 0;
+  color: #263b2c;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  line-height: 1.25;
+}
+
+.training-article-summary {
+  margin: 0 0 12px;
+  color: #68756a;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.training-article-dialog > time {
+  color: #879187;
+  font-size: 0.82rem;
+}
+
+.training-article-content {
+  margin-top: 25px;
+  padding-top: 22px;
+  border-top: 1px solid #e8ecdf;
+  color: #405244;
+  font-size: 0.96rem;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.training-article-error {
+  position: fixed;
+  z-index: 1201;
+  right: 20px;
+  bottom: 20px;
+  max-width: min(420px, calc(100% - 40px));
+  padding: 16px;
+  border: 1px solid #ead7d2;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.training-article-error p {
+  margin: 0 0 12px;
+  color: #8b3c32;
+  line-height: 1.5;
+}
+
+@media (max-width: 850px) {
+  .training-resources-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .training-resources-section {
+    padding: 55px 0;
+  }
+
+  .training-resource-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .training-resource-toolbar select {
+    width: 100%;
+  }
+
+  .training-resources-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .training-resource-card {
+    padding: 20px;
+  }
+
+  .training-resource-pagination {
+    gap: 10px;
+  }
+
+  .training-resource-pagination button {
+    padding: 0 10px;
+  }
+
+  .training-article-overlay {
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  .training-article-dialog {
+    max-height: calc(100vh - 20px);
+    padding: 25px 20px;
+  }
+}

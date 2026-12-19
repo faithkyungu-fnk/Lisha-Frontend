@@ -54,6 +54,17 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar-actions">
+          {isAuthenticated && user?.role === 'customer' && (
+            <NavLink
+              to="/my-bookings"
+              className={({ isActive }) =>
+                isActive ? 'settings-link active' : 'settings-link'
+              }
+            >
+              My Bookings
+            </NavLink>
+          )}
+
           <NavLink
             to="/settings"
             className={({ isActive }) =>

@@ -48,6 +48,7 @@ export async function createCheckout({ items, phone }, idempotencyKey) {
 
   const payload = {
     fulfillment_method: 'PICKUP',
+    payment_method: 'MPESA',
     phone: phone.trim(),
     items: items.map(({ variantId, quantity }) => ({
       variant_id: variantId,
@@ -71,6 +72,7 @@ export async function createCheckout({ items, phone }, idempotencyKey) {
     typeof order.order_number !== 'string' ||
     !order.order_number ||
     order.status !== 'PENDING_PAYMENT' ||
+    order.payment_method !== 'MPESA' ||
     order.currency !== 'KES' ||
     typeof order.subtotal !== 'string' ||
     !Array.isArray(order.items) ||
