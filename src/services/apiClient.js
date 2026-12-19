@@ -12,6 +12,15 @@ const API_BASE_URL = (
 
 const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE'])
 
+const CACHE_TTL_MS = 60 * 1000
+const responseCache = new Map()
+const pendingGets = new Map()
+
+export function clearApiCache() {
+  responseCache.clear()
+  pendingGets.clear()
+}
+
 async function parseResponse(response) {
   if (response.status === 204) {
     return null
@@ -97,12 +106,45 @@ export async function apiRequest(path, options = {}) {
     requestOptions.body = JSON.stringify(options.body)
   }
 
+  if (method === 'GET') {
+    const cacheKey = `${API_BASE_URL}${path}`
+    const cached = responseCache.get(cacheKey)
+
+    if (cached && cached.expiresAt > Date.now()) {
+      return cached.data
+    }
+
+    const pending = pendingGets.get(cacheKey)
+
+    if (pending) {
+      return pending
+    }
+
+    const request = fetchResponse(cacheKey, requestOptions)
+      .then(parseResponse)
+      .then((data) => {
+        responseCache.set(cacheKey, {
+          data,
+          expiresAt: Date.now() + CACHE_TTL_MS,
+        })
+        return data
+      })
+      .finally(() => {
+        pendingGets.delete(cacheKey)
+      })
+
+    pendingGets.set(cacheKey, request)
+    return request
+  }
+
   const response = await fetchResponse(
     `${API_BASE_URL}${path}`,
     requestOptions
   )
 
-  return parseResponse(response)
+  const payload = await parseResponse(response)
+  clearApiCache()
+  return payload
 }
 
 export function unwrapData(payload) {
