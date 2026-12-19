@@ -127,8 +127,10 @@ export async function getAdminSalesReports(params = {}) {
   return apiRequest(`/admin/sales/reports${buildQuery(params)}`)
 }
 
-export async function getAdminStaff() {
-  return normalizeList(await apiRequest('/admin/staff'))
+export async function getAdminStaff(params = {}) {
+  return normalizeList(
+    await apiRequest(`/admin/staff${buildQuery(params)}`)
+  )
 }
 
 export async function createAdminStaff(payload) {

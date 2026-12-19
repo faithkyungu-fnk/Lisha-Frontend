@@ -5,12 +5,13 @@ import AdminOrdersSection from '../components/admin/AdminOrdersSection'
 import AdminPosSection from '../components/admin/AdminPosSection'
 import AdminCustomersSection from '../components/admin/AdminCustomersSection'
 import AdminTrainingSection from '../components/admin/AdminTrainingSection'
+import AdminStaffSection from '../components/admin/AdminStaffSection'
 import { getAdminSalesReports } from '../services/adminService'
 import VeterinaryManagementSection from '../components/veterinary/VeterinaryManagementSection'
 import { useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, ShoppingCart, Package, Warehouse, ClipboardList,
-  Users, Stethoscope, GraduationCap, ChartNoAxesCombined,
+  Users, UserCog, Stethoscope, GraduationCap, ChartNoAxesCombined,
   Settings as SettingsIcon, AlertTriangle, Menu, LogOut,
   Download, CalendarDays, ChevronRight,
   CircleDollarSign, Boxes, TrendingUp, Activity,
@@ -25,6 +26,7 @@ const navigation = [
   { id: 'inventory', icon: Warehouse, label: 'Inventory' },
   { id: 'orders', icon: ClipboardList, label: 'Orders' },
   { id: 'customers', icon: Users, label: 'Customers' },
+  { id: 'staff', icon: UserCog, label: 'Staff' },
   { id: 'vet', icon: Stethoscope, label: 'Vet Bookings' },
   { id: 'training', icon: GraduationCap, label: 'Farmer Training' },
   { id: 'reports', icon: ChartNoAxesCombined, label: 'Reports' },
@@ -162,6 +164,7 @@ function Overview({ onNavigate }) {
     { label: 'Manage inventory', icon: Warehouse, target: 'inventory' },
     { label: 'View orders', icon: ClipboardList, target: 'orders' },
     { label: 'Manage customers', icon: Users, target: 'customers' },
+    { label: 'Manage staff', icon: UserCog, target: 'staff' },
   ]
 
   return (
@@ -1009,6 +1012,8 @@ export default function AdminDashboard() {
         return <OrdersSection />
       case 'customers':
         return <AdminCustomersSection />
+      case 'staff':
+        return <AdminStaffSection />
       case 'vet':
         return <VeterinaryManagementSection />
       case 'training':
