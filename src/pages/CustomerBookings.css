@@ -134,6 +134,7 @@
 .customer-form-grid input,
 .customer-form-grid select,
 .customer-form-grid textarea {
+  box-sizing: border-box;
   width: 100%;
   min-width: 0;
   min-height: 44px;
