@@ -378,9 +378,9 @@ function exportReportCsv(report) {
 }
 
 function ReportsSection() {
-  const initialRange = getPresetRange('This Month')
+  const initialRange = getPresetRange('Today')
 
-  const [period, setPeriod] = useState('This Month')
+  const [period, setPeriod] = useState('Today')
   const [appliedRange, setAppliedRange] = useState(initialRange)
   const [customFrom, setCustomFrom] = useState(initialRange.from)
   const [customTo, setCustomTo] = useState(initialRange.to)
