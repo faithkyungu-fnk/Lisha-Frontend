@@ -159,6 +159,8 @@ export default function Home() {
                 <img
                   src={solution.image}
                   alt={solution.name}
+                  width="600"
+                  height="375"
                   loading="lazy"
                   decoding="async"
                 />
