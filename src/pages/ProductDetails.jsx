@@ -159,7 +159,12 @@ export default function ProductDetails() {
 
       <section className="product-details-container">
         <div className="product-details-image">
-          <img src={product.image} alt={product.name} />
+          <img
+            src={product.image}
+            alt={product.name}
+            decoding="async"
+            fetchPriority="high"
+          />
         </div>
 
         <div className="product-details-information">

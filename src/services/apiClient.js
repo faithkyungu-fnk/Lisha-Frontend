@@ -15,8 +15,57 @@ const API_BASE_URL = (
 const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE'])
 
 const CACHE_TTL_MS = 60 * 1000
+const OFFLINE_CACHE_PREFIX = 'lisha-api-cache:'
+const OFFLINE_CACHE_TTL_MS = 5 * 60 * 1000
+const OFFLINE_CACHE_PATHS = ['/products', '/categories']
 const responseCache = new Map()
 const pendingGets = new Map()
+
+function isOfflineCacheable(path) {
+  return OFFLINE_CACHE_PATHS.some(
+    (prefix) =>
+      path === prefix ||
+      path.startsWith(`${prefix}?`) ||
+      path.startsWith(`${prefix}/`)
+  )
+}
+
+function readOfflineEntry(cacheKey) {
+  try {
+    const raw = localStorage.getItem(`${OFFLINE_CACHE_PREFIX}${cacheKey}`)
+    if (!raw) return null
+
+    const entry = JSON.parse(raw)
+
+    if (
+      entry &&
+      typeof entry === 'object' &&
+      typeof entry.savedAt === 'number' &&
+      entry.data !== undefined
+    ) {
+      return entry
+    }
+  } catch {
+    // Storage can be unavailable or full. Fall back to network only.
+  }
+
+  return null
+}
+
+function saveOfflineEntry(cacheKey, data) {
+  try {
+    localStorage.setItem(
+      `${OFFLINE_CACHE_PREFIX}${cacheKey}`,
+      JSON.stringify({ data, savedAt: Date.now() })
+    )
+  } catch {
+    // Ignore storage quota errors.
+  }
+}
+
+function isBrowserOffline() {
+  return typeof navigator !== 'undefined' && navigator.onLine === false
+}
 
 export function clearApiCache() {
   responseCache.clear()
@@ -153,6 +202,24 @@ export async function apiRequest(path, options = {}) {
       return pending
     }
 
+    const cacheable = isOfflineCacheable(path)
+    const savedEntry = cacheable ? readOfflineEntry(cacheKey) : null
+
+    if (savedEntry) {
+      const isFresh =
+        Date.now() - savedEntry.savedAt < OFFLINE_CACHE_TTL_MS
+
+      if (isFresh || isBrowserOffline()) {
+        responseCache.set(cacheKey, {
+          data: savedEntry.data,
+          expiresAt: isFresh
+            ? savedEntry.savedAt + OFFLINE_CACHE_TTL_MS
+            : Date.now() + CACHE_TTL_MS,
+        })
+        return savedEntry.data
+      }
+    }
+
     const request = fetchResponse(cacheKey, requestOptions)
       .then(parseResponse)
       .then((data) => {
@@ -160,7 +227,20 @@ export async function apiRequest(path, options = {}) {
           data,
           expiresAt: Date.now() + CACHE_TTL_MS,
         })
+
+        if (cacheable) {
+          saveOfflineEntry(cacheKey, data)
+        }
+
         return data
+      })
+      .catch((error) => {
+        // Show the last saved copy when the connection is down.
+        if (savedEntry) {
+          return savedEntry.data
+        }
+
+        throw error
       })
       .finally(() => {
         pendingGets.delete(cacheKey)

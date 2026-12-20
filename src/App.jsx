@@ -31,6 +31,19 @@ const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
 const StaffDashboard = lazy(() => import('./pages/StaffDashboard'))
 const CustomerBookings = lazy(() => import('./pages/CustomerBookings'))
 
+const prefetchedPages = [
+  () => import('./pages/Shop'),
+  () => import('./pages/ProductDetails'),
+  () => import('./pages/Cart'),
+  () => import('./pages/Services'),
+  () => import('./pages/Training'),
+  () => import('./pages/About'),
+  () => import('./pages/FAQ'),
+  () => import('./pages/Contact'),
+  () => import('./pages/Login'),
+  () => import('./pages/Signup'),
+]
+
 function Placeholder({ title }) {
   return (
     <main className="placeholder-page">
@@ -128,6 +141,37 @@ function App() {
     document.documentElement.setAttribute('data-theme', theme)
     localStorage.setItem('lisha-theme', theme)
   }, [theme])
+
+  // Load the other public pages when the browser is idle so clicks are instant.
+  useEffect(() => {
+    let cancelled = false
+
+    function prefetchPages() {
+      if (cancelled) return
+
+      prefetchedPages.forEach((loadPage) => {
+        loadPage().catch(() => {})
+      })
+    }
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const idleId = window.requestIdleCallback(prefetchPages, {
+        timeout: 3000,
+      })
+
+      return () => {
+        cancelled = true
+        window.cancelIdleCallback(idleId)
+      }
+    }
+
+    const timerId = window.setTimeout(prefetchPages, 1500)
+
+    return () => {
+      cancelled = true
+      window.clearTimeout(timerId)
+    }
+  }, [])
 
   const toggleTheme = () => {
     setTheme((currentTheme) =>

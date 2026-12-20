@@ -107,6 +107,8 @@ export default function Home() {
             className="hero-main-image"
             src="/images/company/image2.jpeg"
             alt="Agricultural landscape representing the farming community"
+            fetchPriority="high"
+            decoding="async"
           />
           <div className="hero-image-overlay"></div>
         </div>
@@ -158,6 +160,7 @@ export default function Home() {
                   src={solution.image}
                   alt={solution.name}
                   loading="lazy"
+                  decoding="async"
                 />
                 <span className="category-arrow">↗</span>
               </div>

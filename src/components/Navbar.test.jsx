@@ -85,4 +85,28 @@ describe('Navbar authentication state', () => {
     expect(screen.getByRole('link', { name: 'Login' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Sign Up' })).toBeInTheDocument()
   })
+
+  it('opens the mobile menu and closes it with Escape', async () => {
+    const user = userEvent.setup()
+
+    renderNavbar()
+
+    const openButton = screen.getByRole('button', {
+      name: 'Open navigation menu',
+    })
+
+    expect(openButton).toHaveAttribute('aria-expanded', 'false')
+
+    await user.click(openButton)
+
+    expect(
+      screen.getByRole('button', { name: 'Close navigation menu' })
+    ).toHaveAttribute('aria-expanded', 'true')
+
+    await user.keyboard('{Escape}')
+
+    expect(
+      screen.getByRole('button', { name: 'Open navigation menu' })
+    ).toHaveAttribute('aria-expanded', 'false')
+  })
 })
