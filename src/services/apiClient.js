@@ -6,8 +6,10 @@ export class ApiError extends Error {
   }
 }
 
+// Use the same origin as the site. Vercel rewrites /api to the backend in
+// production, and the Vite dev server proxies /api to the local backend.
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000/api'
+  import.meta.env.VITE_API_BASE_URL || '/api'
 ).replace(/\/+$/, '')
 
 const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE'])
@@ -63,6 +65,7 @@ async function getCsrfToken() {
   const response = await fetchResponse(`${API_BASE_URL}/auth/csrf`, {
     method: 'GET',
     credentials: 'include',
+    cache: 'no-store',
     headers: {
       Accept: 'application/json',
     },
@@ -81,6 +84,41 @@ async function getCsrfToken() {
   return payload.csrf_token
 }
 
+function isCsrfFailure(response, payload) {
+  return (
+    response.status === 400 &&
+    payload &&
+    typeof payload === 'object' &&
+    typeof payload.error === 'string' &&
+    payload.error.toLowerCase().includes('csrf')
+  )
+}
+
+async function sendUnsafeRequest(url, requestOptions, headers) {
+  const attempt = async () => {
+    const csrfToken = await getCsrfToken()
+    headers.set('X-CSRFToken', csrfToken)
+    return fetchResponse(url, requestOptions)
+  }
+
+  let response = await attempt()
+
+  if (response.status === 400) {
+    const payload = await response
+      .clone()
+      .json()
+      .catch(() => null)
+
+    // The session may have rotated since the token was issued (for example
+    // after login in another tab). Fetch a fresh token and try again once.
+    if (isCsrfFailure(response, payload)) {
+      response = await attempt()
+    }
+  }
+
+  return response
+}
+
 export async function apiRequest(path, options = {}) {
   const method = (options.method || 'GET').toUpperCase()
   const headers = new Headers(options.headers || {})
@@ -95,11 +133,6 @@ export async function apiRequest(path, options = {}) {
   }
 
   delete requestOptions.body
-
-  if (UNSAFE_METHODS.has(method)) {
-    const csrfToken = await getCsrfToken()
-    headers.set('X-CSRFToken', csrfToken)
-  }
 
   if (options.body !== undefined) {
     headers.set('Content-Type', 'application/json')
@@ -137,10 +170,11 @@ export async function apiRequest(path, options = {}) {
     return request
   }
 
-  const response = await fetchResponse(
-    `${API_BASE_URL}${path}`,
-    requestOptions
-  )
+  const url = `${API_BASE_URL}${path}`
+
+  const response = UNSAFE_METHODS.has(method)
+    ? await sendUnsafeRequest(url, requestOptions, headers)
+    : await fetchResponse(url, requestOptions)
 
   const payload = await parseResponse(response)
   clearApiCache()

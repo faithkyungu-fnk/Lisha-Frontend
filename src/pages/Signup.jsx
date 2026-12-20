@@ -195,8 +195,8 @@ export default function Signup() {
       <aside className="auth-side">
         <img
           className="auth-side-image"
-          src="/images/services/farm-visits.jpg"
-          alt="A farmer checking maize plants in a field"
+          src="/images/services/crop-management.jpg"
+          alt="A smiling farmer checking leafy crops on her farm"
         />
         <div className="auth-side-content">
           <span className="auth-side-label">LISHA AGROVET</span>
