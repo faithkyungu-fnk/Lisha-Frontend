@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/useCart'
 import './Cart.css'
@@ -10,7 +11,34 @@ function formatPrice(cents, currency = 'KES') {
   }).format(cents / 100)
 }
 
+const RECENT_ADDED_STORAGE_KEY = 'lisha-cart-recent-add'
+
+function loadRecentAdded() {
+  try {
+    const saved = localStorage.getItem(RECENT_ADDED_STORAGE_KEY)
+    if (!saved) return null
+
+    const parsed = JSON.parse(saved)
+    if (parsed && typeof parsed === 'object' && Array.isArray(parsed.items)) {
+      return parsed
+    }
+
+    return null
+  } catch {
+    return null
+  }
+}
+
+function saveRecentAdded(data) {
+  try {
+    localStorage.setItem(RECENT_ADDED_STORAGE_KEY, JSON.stringify(data))
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
 export default function Cart() {
+  const [recentAdded, setRecentAdded] = useState(() => loadRecentAdded())
   const {
     cartItems,
     cartCount,
@@ -31,6 +59,42 @@ export default function Cart() {
           {cartCount} {itemLabel} in your cart
         </p>
       </div>
+
+      {recentAdded && (
+        <div className="cart-recent-add" aria-live="polite" role="status">
+          <div>
+            <strong>Just added</strong>
+            <span>
+              {recentAdded.items.length} {recentAdded.items.length === 1 ? 'item' : 'items'}
+              {recentAdded.message ? ` — ${recentAdded.message}` : ''}
+            </span>
+          </div>
+
+          {recentAdded.items.length > 0 && (
+            <ul className="cart-recent-list" aria-label="Recently added items">
+              {recentAdded.items.map(item => (
+                <li key={item.variantId} className="cart-recent-item">
+                  <span>{item.name}</span>
+                  <span className="cart-recent-quantity">
+                    × {item.quantity}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <button
+            type="button"
+            className="cart-recent-dismiss"
+            onClick={() => {
+              setRecentAdded(null)
+              saveRecentAdded(null)
+            }}
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {cartItems.length === 0 ? (
         <div className="empty-cart">

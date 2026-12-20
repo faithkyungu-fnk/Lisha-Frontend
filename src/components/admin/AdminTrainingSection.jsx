@@ -500,7 +500,7 @@ export default function AdminTrainingSection() {
           <button
             type="button"
             className="admin-filter-button"
-            onClick={() => setRefreshKey(value => value + 1)}
+            onClick={handleRefresh}
             disabled={loading}
           >
             <RefreshCw size={15} />

@@ -365,13 +365,14 @@ export default function AdminInventorySection() {
           <p>Monitor stock by product variant, maintain reorder levels and record traceable stock movements.</p>
         </div>
         <div className="admin-heading-actions">
-          <button
+                    <button
             type="button"
             className="admin-secondary-button"
-            onClick={() => setRefreshKey(value => value + 1)}
+            onClick={handleRefresh}
             disabled={loading}
           >
-            <RefreshCw size={16} /> Refresh
+            <RefreshCw size={16} />
+            Refresh
           </button>
         </div>
       </div>

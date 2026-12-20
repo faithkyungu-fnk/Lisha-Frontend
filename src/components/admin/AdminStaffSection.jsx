@@ -280,6 +280,31 @@ export default function AdminStaffSection() {
     }
   }, [search, page])
 
+  // Refresh reuses any in-flight GET for the current filters so a rapid
+  // refresh click does not start a second duplicate request.
+  const handleRefresh = useCallback(() => {
+    return getMemoizedGetCall('/admin/staff', {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+    })().then(response => {
+      const items = Array.isArray(response?.data)
+        ? response.data
+        : Array.isArray(response)
+          ? response
+          : []
+
+      const pagination = response?.pagination || null
+
+      setStaff(items)
+      setPagination(pagination)
+      setError('')
+      setLoading(false)
+    }).catch(loadError => {
+      setError(loadError.message || 'Could not load staff accounts.')
+      setLoading(false)
+    })
+  }, [])
+
   useEffect(() => {
     const timer = window.setTimeout(loadStaff, search ? 300 : 0)
     return () => window.clearTimeout(timer)
@@ -332,7 +357,7 @@ export default function AdminStaffSection() {
           <button
             type="button"
             className="admin-secondary-button"
-            onClick={() => setRefreshKey(key => key + 1)}
+            onClick={handleRefresh}
             disabled={loading}
           >
             <RefreshCw size={16} />

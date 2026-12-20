@@ -124,7 +124,8 @@ export async function getAdminSales(params = {}) {
 }
 
 export async function getAdminSalesReports(params = {}) {
-  return apiRequest(`/admin/sales/reports${buildQuery(params)}`)
+  const path = `/admin/sales/reports${buildQuery(params)}`
+  return apiRequest(path, { method: 'GET', headers: { 'Accept': 'application/json' } })
 }
 
 export async function getAdminStaff(params = {}) {

@@ -347,6 +347,7 @@ body:has(.admin-layout) {
 
 .admin-metric {
   min-width: 0;
+  overflow: hidden;
   padding: 21px;
   border: 1px solid var(--admin-border);
   border-radius: 11px;
@@ -356,7 +357,7 @@ body:has(.admin-layout) {
 
 .metric-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
   color: var(--admin-muted);
@@ -380,18 +381,22 @@ body:has(.admin-layout) {
 
 .admin-metric strong {
   display: block;
-  margin: 17px 0 8px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  margin: 14px 0 8px;
   color: var(--admin-text);
-  font-size: 26px;
+  font-size: clamp(18px, 1.7vw, 24px);
 }
 
 .admin-metric small {
+  display: block;
   color: var(--admin-muted);
   font-size: 11px;
 }
 
 /* Panels and section layouts */
-
 .admin-content-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1105,6 +1110,10 @@ body:has(.admin-layout) {
 /* Responsive layouts */
 
 @media (max-width: 1200px) {
+  .admin-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .admin-quick-actions {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1115,6 +1124,7 @@ body:has(.admin-layout) {
 }
 
 @media (max-width: 1050px) {
+
   .admin-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

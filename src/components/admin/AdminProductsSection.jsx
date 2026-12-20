@@ -113,6 +113,31 @@ export default function AdminProductsSection() {
     }
   }, [search, categoryId, status, refreshKey])
 
+  // Refresh reuses any in-flight GET for the current filters so a rapid
+  // refresh click does not start a second duplicate request.
+  const handleRefresh = useCallback(() => {
+    return getMemoizedGetCall('/admin/products', {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+    })().then(response => {
+      const items = Array.isArray(response?.data)
+        ? response.data
+        : Array.isArray(response)
+          ? response
+          : []
+
+      const pagination = response?.pagination || null
+
+      setProducts(items)
+      setPagination(pagination)
+      setError('')
+      setLoading(false)
+    }).catch(loadError => {
+      setError(loadError.message || 'Could not load the product catalogue.')
+      setLoading(false)
+    })
+  }, [])
+
   async function handleStatusChange(product) {
     const nextStatus = !product.is_active
     setUpdatingId(product.id)
@@ -272,7 +297,7 @@ export default function AdminProductsSection() {
           <button
             type="button"
             className="admin-secondary-button"
-            onClick={() => setRefreshKey(value => value + 1)}
+            onClick={handleRefresh}
             disabled={loading}
           >
             <RefreshCw size={16} /> Refresh

@@ -190,6 +190,33 @@ export default function CustomerBookings() {
     }
   }, [])
 
+  const handleRefresh = useCallback(() => {
+    return getMemoizedGetCall(`/veterinary/bookings?page=${page}&per_page=10`, {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+    })().then(response => {
+      const bookings = Array.isArray(response?.data)
+        ? response.data
+        : Array.isArray(response)
+          ? response
+          : []
+
+      const pagination = response?.pagination || {
+        page: 1,
+        pages: 1,
+        total: 0,
+      }
+
+      setBookings(bookings)
+      setPagination(pagination)
+      setError('')
+      setLoading(false)
+    }).catch(loadError => {
+      setError(loadError.message || 'Could not load your bookings.')
+      setLoading(false)
+    })
+  }, [page])
+
   useEffect(() => {
     let cancelled = false
 
@@ -489,7 +516,7 @@ export default function CustomerBookings() {
             <button
               type="button"
               className="customer-booking-refresh"
-              onClick={() => loadBookings(page)}
+              onClick={handleRefresh}
               disabled={loading}
             >
               <RefreshCw size={16} />

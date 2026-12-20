@@ -13,11 +13,15 @@
   margin: 0 auto;
 }
 
+.navbar.container {
+  width: min(1280px, 94%);
+}
+
 .navbar {
   min-height: 82px;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
   position: relative;
 }
 
@@ -26,6 +30,7 @@
   align-items: center;
   text-decoration: none;
   flex-shrink: 0;
+  margin-right: 4px;
 }
 
 .brand-logo {
@@ -40,8 +45,8 @@
 .navbar-menu {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 24px;
+  justify-content: space-between;
+  gap: 18px;
   flex: 1;
   min-width: 0;
 }
@@ -50,6 +55,7 @@
   display: flex;
   align-items: center;
   gap: 2px;
+  flex-shrink: 0;
 }
 
 .nav-links a {
@@ -57,7 +63,7 @@
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
-  padding: 8px 11px;
+  padding: 8px 9px;
   border-radius: 999px;
   white-space: nowrap;
   transition: color 0.2s ease, background 0.2s ease;
@@ -250,7 +256,7 @@
 }
 
 /* Mobile dropdown */
-@media (max-width: 920px) {
+@media (max-width: 1120px) {
   .navbar {
     min-height: 72px;
     gap: 12px;

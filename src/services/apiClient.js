@@ -73,6 +73,33 @@ export function clearApiCache() {
   pendingGets.clear()
 }
 
+// Memoized GET results are reused across rapid re-renders, for example
+// when a route component remounts on refresh. Keep them keyed by path
+// and request options so the same in-flight request is not duplicated.
+const memoizedGets = new Map()
+
+export function getMemoizedGetCall(path, options = {}) {
+  const cacheKey = `${API_BASE_URL}${path}`
+  const existing = memoizedGets.get(cacheKey)
+
+  if (existing && (options.headers == null || Object.entries(options.headers).every(([k, v]) => existing.headers?.get(k) === v))) {
+    return existing.call
+  }
+
+  let request
+  const call = async () => {
+    if (!request) {
+      request = apiRequest(path, options)
+      memoizedGets.set(cacheKey, { call, headers: new Headers(options.headers || {}) })
+    }
+
+    return request
+  }
+
+  memoizedGets.set(cacheKey, { call, headers: new Headers(options.headers || {}) })
+  return call
+}
+
 async function parseResponse(response) {
   if (response.status === 204) {
     return null

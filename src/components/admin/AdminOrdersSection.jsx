@@ -305,13 +305,14 @@ export default function AdminOrdersSection() {
           <p>Review customer orders, payment records and collection progress.</p>
         </div>
         <div className="admin-heading-actions">
-          <button
+                    <button
             type="button"
             className="admin-secondary-button"
-            onClick={() => setRefreshKey(value => value + 1)}
+            onClick={handleRefresh}
             disabled={loading}
           >
-            <RefreshCw size={16} /> Refresh
+            <RefreshCw size={16} />
+            Refresh
           </button>
         </div>
       </div>

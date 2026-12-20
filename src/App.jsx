@@ -35,6 +35,7 @@ const prefetchedPages = [
   () => import('./pages/Shop'),
   () => import('./pages/ProductDetails'),
   () => import('./pages/Cart'),
+  () => import('./pages/Checkout'),
   () => import('./pages/Services'),
   () => import('./pages/Training'),
   () => import('./pages/About'),
@@ -42,6 +43,8 @@ const prefetchedPages = [
   () => import('./pages/Contact'),
   () => import('./pages/Login'),
   () => import('./pages/Signup'),
+  () => import('./pages/Settings'),
+  () => import('./pages/CustomerBookings'),
 ]
 
 function Placeholder({ title }) {

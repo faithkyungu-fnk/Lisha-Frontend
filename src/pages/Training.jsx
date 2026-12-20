@@ -135,6 +135,28 @@ function Training() {
   const [refreshKey, setRefreshKey] = useState(0)
   const [loadingResources, setLoadingResources] = useState(true)
   const [resourceError, setResourceError] = useState('')
+
+  const handleRefresh = useCallback(() => {
+    const params = new URLSearchParams()
+    if (resourceCategory) params.set('category', resourceCategory)
+    params.set('page', String(page))
+    params.set('per_page', String(RESOURCES_PER_PAGE))
+
+    return getMemoizedGetCall(`/training/resources?${params.toString()}`, {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+    })().then(response => {
+      setResources((response?.items || []))
+      setPagination((response?.pagination || null))
+      setResourceError('')
+      setLoadingResources(false)
+    }).catch(error => {
+      setResourceError(
+        error.message || 'Learning resources could not be loaded right now.'
+      )
+      setLoadingResources(false)
+    })
+  }, [page, resourceCategory])
   const [loadingArticle, setLoadingArticle] = useState(null)
   const [selectedArticle, setSelectedArticle] = useState(null)
   const [articleError, setArticleError] = useState('')
@@ -352,7 +374,7 @@ function Training() {
             <button
               type="button"
               className="training-resource-retry"
-              onClick={() => setRefreshKey(value => value + 1)}
+              onClick={handleRefresh}
             >
               Try again
             </button>
