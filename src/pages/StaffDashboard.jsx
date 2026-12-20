@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import {
   ClipboardList,
   LayoutDashboard,
@@ -99,8 +99,16 @@ function Overview({ user, onNavigate }) {
 export default function StaffDashboard() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
-  const [activeSection, setActiveSection] = useState('overview')
+  const location = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
+
+  // Keep the open section in the address bar so a page refresh stays on it.
+  const requestedSection = location.pathname
+    .replace(/^\/staff\/?/, '')
+    .split('/')[0]
+  const activeSection = NAVIGATION.some((item) => item.id === requestedSection)
+    ? requestedSection
+    : 'overview'
   const [logoutError, setLogoutError] = useState('')
   const [loggingOut, setLoggingOut] = useState(false)
 
@@ -122,9 +130,9 @@ export default function StaffDashboard() {
   }
 
   const navigateTo = (section) => {
-    setActiveSection(section)
     setSidebarOpen(false)
     setLogoutError('')
+    navigate(section === 'overview' ? '/staff' : `/staff/${section}`)
   }
 
   return (

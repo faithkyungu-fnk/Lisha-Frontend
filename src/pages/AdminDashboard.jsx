@@ -8,7 +8,7 @@ import AdminTrainingSection from '../components/admin/AdminTrainingSection'
 import AdminStaffSection from '../components/admin/AdminStaffSection'
 import { getAdminSalesReports } from '../services/adminService'
 import VeterinaryManagementSection from '../components/veterinary/VeterinaryManagementSection'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, ShoppingCart, Package, Warehouse, ClipboardList,
   Users, UserCog, Stethoscope, GraduationCap, ChartNoAxesCombined,
@@ -993,15 +993,29 @@ function Settings() {
 
 export default function AdminDashboard() {
   const { user } = useAuth()
-  const [activeSection, setActiveSection] = useState('overview')
+  const navigate = useNavigate()
+  const location = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
+  // Keep the open section in the address bar so a page refresh stays on it.
+  const requestedSection = location.pathname
+    .replace(/^\/admin\/?/, '')
+    .split('/')[0]
+  const activeSection = navigation.some(item => item.id === requestedSection)
+    ? requestedSection
+    : 'overview'
+
   const activeItem = navigation.find(item => item.id === activeSection)
+
+  function navigateTo(section) {
+    setSidebarOpen(false)
+    navigate(section === 'overview' ? '/admin' : `/admin/${section}`)
+  }
 
   function renderSection() {
     switch (activeSection) {
       case 'overview':
-        return <Overview onNavigate={setActiveSection} />
+        return <Overview onNavigate={navigateTo} />
       case 'pos':
         return <AdminPosSection />
       case 'products':
@@ -1023,7 +1037,7 @@ export default function AdminDashboard() {
       case 'settings':
         return <Settings />
       default:
-        return <Overview onNavigate={setActiveSection} />
+        return <Overview onNavigate={navigateTo} />
     }
   }
 
@@ -1059,10 +1073,7 @@ export default function AdminDashboard() {
                 type="button"
                 className={`admin-nav-item ${activeSection === item.id ? 'active' : ''}`}
                 aria-current={activeSection === item.id ? 'page' : undefined}
-                onClick={() => {
-                  setActiveSection(item.id)
-                  setSidebarOpen(false)
-                }}
+                onClick={() => navigateTo(item.id)}
               >
                 <span className="nav-icon"><Icon size={18} strokeWidth={1.9} /></span>
                 <span>{item.label}</span>
