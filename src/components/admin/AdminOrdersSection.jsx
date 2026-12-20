@@ -308,7 +308,7 @@ export default function AdminOrdersSection() {
                     <button
             type="button"
             className="admin-secondary-button"
-            onClick={handleRefresh}
+            onClick={() => setRefreshKey(value => value + 1)}
             disabled={loading}
           >
             <RefreshCw size={16} />

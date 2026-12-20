@@ -13,6 +13,7 @@ import {
   createCustomerBooking,
   getCustomerBookings,
 } from '../services/veterinaryService'
+import { getMemoizedGetCall } from '../services/apiClient'
 import './CustomerBookings.css'
 
 const INITIAL_FORM = {

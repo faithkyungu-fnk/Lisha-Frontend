@@ -368,7 +368,7 @@ export default function AdminInventorySection() {
                     <button
             type="button"
             className="admin-secondary-button"
-            onClick={handleRefresh}
+            onClick={() => setRefreshKey(current => current + 1)}
             disabled={loading}
           >
             <RefreshCw size={16} />

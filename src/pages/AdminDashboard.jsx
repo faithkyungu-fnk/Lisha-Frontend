@@ -397,12 +397,10 @@ function ReportsSection() {
       setError('')
 
       try {
-        const call = getMemoizedGetCall('/admin/sales/reports', {
-          method: 'GET',
-          headers: { 'Accept': 'application/json' },
+        const response = await getAdminSalesReports({
+          from: appliedRange.from,
+          to: appliedRange.to,
         })
-
-        const response = await call()
         const payload = response?.data ?? response
 
         if (active) setReport(payload)

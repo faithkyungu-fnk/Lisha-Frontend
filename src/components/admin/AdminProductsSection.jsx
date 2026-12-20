@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
   AlertCircle,
   Boxes,
@@ -20,6 +20,7 @@ import {
   updateAdminCategory,
   updateAdminProductStatus,
 } from '../../services/adminService'
+import { getMemoizedGetCall } from '../../services/apiClient'
 
 function formatMoney(value, currency = 'KES') {
   const amount = Number(value)

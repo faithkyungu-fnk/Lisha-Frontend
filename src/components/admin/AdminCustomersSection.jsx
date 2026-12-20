@@ -14,7 +14,8 @@ import {
   getAdminCustomerOrders,
   getAdminCustomers,
   updateAdminCustomerStatus,
-} from '../../services/adminService'
+} from '../../services/adminService'
+import { getMemoizedGetCall } from '../../services/apiClient'
 
 function formatDate(value) {
   if (!value) return '—'
