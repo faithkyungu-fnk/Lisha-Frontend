@@ -348,11 +348,13 @@ body:has(.admin-layout) {
 .admin-metric {
   min-width: 0;
   overflow: hidden;
-  padding: 21px;
+  container-type: inline-size;
+  padding: 18px 20px;
   border: 1px solid var(--admin-border);
   border-radius: 11px;
   background: var(--admin-white);
   box-shadow: 0 2px 8px #173d2906;
+  text-align: left;
 }
 
 .metric-top {
@@ -382,12 +384,14 @@ body:has(.admin-layout) {
 .admin-metric strong {
   display: block;
   max-width: 100%;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-variant-numeric: tabular-nums;
-  line-height: 1.2;
+  line-height: 1.25;
   margin: 14px 0 8px;
   color: var(--admin-text);
-  font-size: clamp(18px, 1.7vw, 24px);
+  font-size: clamp(14px, 10.5cqi, 22px);
 }
 
 .admin-metric small {
