@@ -410,39 +410,41 @@ export default function CustomerBookings() {
                 />
               </label>
 
-              <label>
-                Existing veterinarian
-                <input
-                  name="existing_vet"
-                  value={form.existing_vet}
-                  onChange={updateField}
-                  maxLength={150}
-                  placeholder="Name, if applicable"
-                />
-              </label>
+              <div className="customer-form-subgrid customer-form-full">
+                <label>
+                  Existing veterinarian
+                  <input
+                    name="existing_vet"
+                    value={form.existing_vet}
+                    onChange={updateField}
+                    maxLength={150}
+                    placeholder="Name, if applicable"
+                  />
+                </label>
 
-              <label>
-                Date of last veterinary visit
-                <input
-                  name="last_vet_visit"
-                  type="date"
-                  value={form.last_vet_visit}
-                  onChange={updateField}
-                />
-              </label>
+                <label>
+                  Date of last veterinary visit
+                  <input
+                    name="last_vet_visit"
+                    type="date"
+                    value={form.last_vet_visit}
+                    onChange={updateField}
+                  />
+                </label>
 
-              <label>
-                Grazing method
-                <input
-                  name="grazing_method"
-                  value={form.grazing_method}
-                  onChange={updateField}
-                  maxLength={80}
-                  placeholder="e.g. Zero grazing, open grazing"
-                />
-              </label>
+                <label>
+                  Grazing method
+                  <input
+                    name="grazing_method"
+                    value={form.grazing_method}
+                    onChange={updateField}
+                    maxLength={80}
+                    placeholder="e.g. Zero grazing, open grazing"
+                  />
+                </label>
+              </div>
 
-              <label>
+              <label className="customer-form-full">
                 Previous treatment
                 <textarea
                   name="previous_treatment"
