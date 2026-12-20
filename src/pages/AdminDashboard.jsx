@@ -6,7 +6,12 @@ import AdminPosSection from '../components/admin/AdminPosSection'
 import AdminCustomersSection from '../components/admin/AdminCustomersSection'
 import AdminTrainingSection from '../components/admin/AdminTrainingSection'
 import AdminStaffSection from '../components/admin/AdminStaffSection'
-import { getAdminSalesReports } from '../services/adminService'
+import {
+  getAdminInventory,
+  getAdminOrders,
+  getAdminProducts,
+  getAdminSalesReports,
+} from '../services/adminService'
 import VeterinaryManagementSection from '../components/veterinary/VeterinaryManagementSection'
 import { useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -150,6 +155,23 @@ function QuickAction({ label, icon: Icon, target, onNavigate }) {
 
 /* OVERVIEW */
 
+function formatOverviewDate(value) {
+  if (!value) return '—'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '—'
+  return new Intl.DateTimeFormat('en-KE', {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(date)
+}
+
+function formatOverviewStatus(value) {
+  if (!value) return '—'
+  return String(value).replaceAll('_', ' ')
+}
+
 function Overview({ onNavigate }) {
   const today = new Date().toLocaleDateString('en-KE', {
     weekday: 'long',
@@ -157,6 +179,91 @@ function Overview({ onNavigate }) {
     month: 'long',
     year: 'numeric',
   })
+
+  const [loading, setLoading] = useState(true)
+  const [todaySales, setTodaySales] = useState(0)
+  const [todayOrders, setTodayOrders] = useState(0)
+  const [productCount, setProductCount] = useState(0)
+  const [recentOrders, setRecentOrders] = useState([])
+  const [inventoryAlerts, setInventoryAlerts] = useState([])
+
+  useEffect(() => {
+    let active = true
+    const todayIso = getNairobiDate()
+
+    async function loadOverview() {
+      setLoading(true)
+
+      const [reportRes, ordersRes, productsRes, inventoryRes] =
+        await Promise.allSettled([
+          getAdminSalesReports({ from: todayIso, to: todayIso }),
+          getAdminOrders({ perPage: 20 }),
+          getAdminProducts({ isActive: 'true', perPage: 1 }),
+          getAdminInventory({ perPage: 100 }),
+        ])
+
+      if (!active) return
+
+      let completedSalesCount = null
+
+      if (reportRes.status === 'fulfilled') {
+        const payload = reportRes.value?.data ?? reportRes.value
+        const daily = payload?.daily || []
+        const paymentMethods = payload?.payment_methods || []
+        const revenue = daily.reduce(
+          (total, item) => total + Number(item.revenue || 0),
+          0,
+        )
+        completedSalesCount = paymentMethods.reduce(
+          (total, item) => total + Number(item.completed_sales || 0),
+          0,
+        )
+        setTodaySales(revenue)
+      }
+
+      if (ordersRes.status === 'fulfilled') {
+        const orders = ordersRes.value?.items || []
+        setRecentOrders(orders.slice(0, 6))
+        const ordersToday = orders.filter(order => {
+          if (!order.created_at) return false
+          return getNairobiDate(new Date(order.created_at)) === todayIso
+        }).length
+        setTodayOrders(
+          ordersToday > 0 || completedSalesCount === null
+            ? ordersToday
+            : completedSalesCount,
+        )
+      } else if (completedSalesCount !== null) {
+        setTodayOrders(completedSalesCount)
+      }
+
+      if (productsRes.status === 'fulfilled') {
+        const count =
+          productsRes.value?.pagination?.total ??
+          productsRes.value?.items?.length ??
+          0
+        setProductCount(count)
+      }
+
+      if (inventoryRes.status === 'fulfilled') {
+        const items = inventoryRes.value?.items || []
+        const alerts = items.filter(
+          item =>
+            item.stock_status === 'low_stock' ||
+            item.stock_status === 'out_of_stock',
+        )
+        setInventoryAlerts(alerts)
+      }
+
+      setLoading(false)
+    }
+
+    loadOverview()
+
+    return () => {
+      active = false
+    }
+  }, [])
 
   const quickActions = [
     { label: 'Record a POS sale', icon: ShoppingCart, target: 'pos' },
@@ -179,10 +286,30 @@ function Overview({ onNavigate }) {
       </div>
 
       <div className="admin-metrics">
-        <MetricCard label="Today's Sales" note="Sales recorded today" icon={CircleDollarSign} />
-        <MetricCard label="Orders" note="Orders received today" icon={ClipboardList} />
-        <MetricCard label="Products" note="Active catalogue products" icon={Package} />
-        <MetricCard label="Low Stock Items" note="Products requiring attention" icon={AlertTriangle} />
+        <MetricCard
+          label="Today's Sales"
+          value={loading ? 'Loading…' : formatKes(todaySales)}
+          note="Sales recorded today"
+          icon={CircleDollarSign}
+        />
+        <MetricCard
+          label="Orders"
+          value={loading ? 'Loading…' : todayOrders.toLocaleString('en-KE')}
+          note="Orders received today"
+          icon={ClipboardList}
+        />
+        <MetricCard
+          label="Products"
+          value={loading ? 'Loading…' : productCount.toLocaleString('en-KE')}
+          note="Active catalogue products"
+          icon={Package}
+        />
+        <MetricCard
+          label="Low Stock Items"
+          value={loading ? 'Loading…' : inventoryAlerts.length.toLocaleString('en-KE')}
+          note="Products requiring attention"
+          icon={AlertTriangle}
+        />
       </div>
 
       <Panel title="Quick Actions" description="Common tasks for managing your business">
@@ -194,20 +321,103 @@ function Overview({ onNavigate }) {
       </Panel>
 
       <SectionGrid>
-        <Panel title="Recent Business Activity" description="Your latest sales, orders and operational activity">
-          <EmptyState
-            icon={Activity}
-            title="No recent activity"
-            description="Recorded business transactions and updates will appear here."
-          />
+        <Panel
+          title="Recent Business Activity"
+          description="Your latest sales, orders and operational activity"
+          action={
+            <button
+              type="button"
+              className="admin-secondary-button"
+              onClick={() => onNavigate('orders')}
+            >
+              View orders
+            </button>
+          }
+        >
+          {loading ? (
+            <EmptyState
+              icon={Activity}
+              title="Loading recent activity"
+              description="Fetching your latest orders and sales."
+            />
+          ) : recentOrders.length ? (
+            <div className="admin-overview-list">
+              {recentOrders.map(order => (
+                <div className="admin-overview-row" key={order.id || order.order_number}>
+                  <div className="admin-overview-row-main">
+                    <strong>{order.order_number}</strong>
+                    <span>
+                      {order.customer?.full_name || (order.channel === 'POS' ? 'Walk-in customer' : 'Customer')}
+                      {' · '}
+                      {formatOverviewDate(order.created_at)}
+                    </span>
+                  </div>
+                  <div className="admin-overview-row-meta">
+                    <strong>{formatKes(order.subtotal || 0)}</strong>
+                    <span className="admin-overview-badge">{formatOverviewStatus(order.status)}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <EmptyState
+              icon={Activity}
+              title="No recent activity"
+              description="Recorded business transactions and updates will appear here."
+            />
+          )}
         </Panel>
 
-        <Panel title="Inventory Alerts" description="Products that may need restocking or review">
-          <EmptyState
-            icon={Warehouse}
-            title="No inventory alerts"
-            description="Low-stock and out-of-stock notifications will appear here."
-          />
+        <Panel
+          title="Inventory Alerts"
+          description="Products that may need restocking or review"
+          action={
+            <button
+              type="button"
+              className="admin-secondary-button"
+              onClick={() => onNavigate('inventory')}
+            >
+              Manage stock
+            </button>
+          }
+        >
+          {loading ? (
+            <EmptyState
+              icon={Warehouse}
+              title="Checking inventory"
+              description="Looking for low-stock and out-of-stock products."
+            />
+          ) : inventoryAlerts.length ? (
+            <div className="admin-overview-list">
+              {inventoryAlerts.slice(0, 6).map(item => (
+                <div className="admin-overview-row" key={item.variant_id || item.sku}>
+                  <div className="admin-overview-row-main">
+                    <strong>{item.product?.name || item.sku}</strong>
+                    <span>
+                      {item.sku}
+                      {item.pack_size ? ` · ${item.pack_size} ${item.unit || ''}` : ''}
+                    </span>
+                  </div>
+                  <div className="admin-overview-row-meta">
+                    <strong>{Number(item.quantity_on_hand ?? 0)} left</strong>
+                    <span
+                      className={`admin-overview-badge ${
+                        item.stock_status === 'out_of_stock' ? 'is-danger' : 'is-warning'
+                      }`}
+                    >
+                      {item.stock_status === 'out_of_stock' ? 'Out of stock' : 'Low stock'}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <EmptyState
+              icon={Warehouse}
+              title="No inventory alerts"
+              description="Low-stock and out-of-stock notifications will appear here."
+            />
+          )}
         </Panel>
       </SectionGrid>
     </>
