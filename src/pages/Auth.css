@@ -227,6 +227,77 @@
   font-size: 0.95rem;
 }
 
+/* The signup side panel: let the photo fill the whole panel. */
+.signup-card + .auth-side {
+  position: relative;
+  padding: 0;
+  isolation: isolate;
+}
+
+.signup-card + .auth-side::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 40, 25, 0.12) 0%,
+    rgba(11, 40, 25, 0.45) 50%,
+    rgba(11, 40, 25, 0.9) 100%
+  );
+  pointer-events: none;
+}
+
+.signup-card + .auth-side .auth-side-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.signup-card + .auth-side .auth-side-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+  padding: 48px 28px;
+}
+
+@media (max-width: 850px) {
+  .signup-card + .auth-side {
+    min-height: 360px;
+    padding: 0;
+  }
+
+  .signup-card + .auth-side .auth-side-image {
+    aspect-ratio: auto;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .signup-card + .auth-side .auth-side-content {
+    padding: 32px 7% 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .signup-card + .auth-side {
+    min-height: 320px;
+    padding: 0;
+  }
+
+  .signup-card + .auth-side .auth-side-content {
+    padding: 26px 6% 30px;
+  }
+}
+
 @media (max-width: 850px) {
   .auth-page {
     grid-template-columns: 1fr;
