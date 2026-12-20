@@ -46,6 +46,7 @@
   margin: 9px 0;
   font-size: clamp(30px, 5vw, 42px);
   line-height: 1.15;
+  color: #17221b;
 }
 
 .customer-bookings-heading p,
@@ -124,6 +125,7 @@
 .customer-booking-section-heading h2 {
   margin: 6px 0 5px;
   font-size: 23px;
+  color: #17221b;
 }
 
 .customer-booking-section-heading p {
@@ -171,7 +173,7 @@
 
 .customer-form-grid input::placeholder,
 .customer-form-grid textarea::placeholder {
-  color: #9aa89c;
+  color: #55665a;
 }
 
 .customer-form-grid input:hover,
