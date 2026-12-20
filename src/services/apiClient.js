@@ -6,11 +6,12 @@ export class ApiError extends Error {
   }
 }
 
-// Use the same origin as the site. Vercel rewrites /api to the backend in
-// production, and the Vite dev server proxies /api to the local backend.
-const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || '/api'
-).replace(/\/+$/, '')
+// Always call the same origin as the site. Vercel rewrites /api to the backend
+// in production, and the Vite dev server proxies /api to the local backend.
+// Do not read VITE_API_BASE_URL here: a backend URL set in the hosting
+// environment makes the browser call the backend cross-site, and private
+// windows block the session cookie, which breaks the CSRF check.
+const API_BASE_URL = '/api'
 
 const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE'])
 
