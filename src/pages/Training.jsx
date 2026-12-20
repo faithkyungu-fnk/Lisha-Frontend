@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getPublicTrainingResource, getPublicTrainingResources } from '../services/trainingService'
+import { getMemoizedGetCall } from '../services/apiClient'
 import './Training.css'
 
 const WHATSAPP_NUMBER = '254704158848'
