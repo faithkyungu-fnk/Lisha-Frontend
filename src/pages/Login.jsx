@@ -50,6 +50,8 @@ export default function Login() {
   })
   const [message, setMessage] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const wasSentFromSettings =
+    location.state?.from?.pathname === '/settings'
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -95,6 +97,12 @@ export default function Login() {
           <h1>Good to see you again.</h1>
           <p>Sign in to access your Lisha Agrovet account.</p>
         </div>
+
+        {wasSentFromSettings && (
+          <p className="auth-message auth-notice" role="status">
+            Please sign in to open Settings.
+          </p>
+        )}
 
         <form className="auth-form" onSubmit={handleSubmit}>
           <label htmlFor="login-identifier">Email address or phone number</label>

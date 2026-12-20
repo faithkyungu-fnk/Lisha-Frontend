@@ -188,6 +188,25 @@ describe('Login role-based redirects', () => {
       .toHaveTextContent('/staff')
   })
 
+  it('asks the user to sign in when they come from the settings page', async () => {
+    renderLogin({ from: { pathname: '/settings' } })
+
+    expect(
+      screen.getByText('Please sign in to open Settings.')
+    ).toBeInTheDocument()
+  })
+
+  it('returns customers to the settings page after sign in', async () => {
+    const { login } = renderLogin({
+      from: { pathname: '/settings' },
+    })
+
+    await submitLogin(login, { role: 'customer' })
+
+    expect(await screen.findByTestId('destination'))
+      .toHaveTextContent('/settings')
+  })
+
   it('does not return customers to login or signup pages', async () => {
     const { login } = renderLogin({
       from: { pathname: '/signup' },
