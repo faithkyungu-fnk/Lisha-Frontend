@@ -69,6 +69,7 @@ export async function createCheckout({ items, phone }, idempotencyKey) {
   if (
     !order ||
     typeof order !== 'object' ||
+    !isPositiveInteger(order.id) ||
     typeof order.order_number !== 'string' ||
     !order.order_number ||
     order.status !== 'PENDING_PAYMENT' ||

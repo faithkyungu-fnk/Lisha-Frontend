@@ -16,6 +16,7 @@ import Checkout from './Checkout'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/useCart'
 import { createCheckout } from '../services/checkoutService'
+import { initiateCustomerMpesaPayment } from '../services/paymentService'
 
 vi.mock('../context/AuthContext', () => ({
   useAuth: vi.fn(),
@@ -27,6 +28,10 @@ vi.mock('../context/useCart', () => ({
 
 vi.mock('../services/checkoutService', () => ({
   createCheckout: vi.fn(),
+}))
+
+vi.mock('../services/paymentService', () => ({
+  initiateCustomerMpesaPayment: vi.fn(),
 }))
 
 const customer = {
@@ -51,6 +56,7 @@ const cartItem = {
 }
 
 const order = {
+  id: 1,
   order_number: 'LIS-2026-0001',
   status: 'PENDING_PAYMENT',
   currency: 'KES',
@@ -61,6 +67,15 @@ const order = {
   items: [],
   reservations: [],
   created_at: '2026-12-18T08:00:00Z',
+}
+
+const payment = {
+  id: 10,
+  order_id: 1,
+  method: 'MPESA',
+  provider: 'MPESA',
+  status: 'PENDING',
+  amount: '1700.00',
 }
 
 const clearCart = vi.fn()
@@ -124,6 +139,7 @@ describe('Checkout page', () => {
     vi.clearAllMocks()
     sessionStorage.clear()
     createCheckout.mockResolvedValue(order)
+    initiateCustomerMpesaPayment.mockResolvedValue(payment)
   })
 
   it('shows a loading state while restoring the session', () => {
@@ -254,7 +270,7 @@ describe('Checkout page', () => {
     )
 
     expect(await screen.findByRole('heading', {
-      name: 'Thank you for your order!',
+      name: 'Your order has been received!',
     })).toBeInTheDocument()
 
     expect(createCheckout).toHaveBeenCalledWith(
@@ -268,6 +284,18 @@ describe('Checkout page', () => {
     const idempotencyKey = createCheckout.mock.calls[0][1]
 
     expect(idempotencyKey.length).toBeGreaterThanOrEqual(16)
+
+    expect(initiateCustomerMpesaPayment).toHaveBeenCalledWith(
+      1,
+      '+254712345678',
+      expect.any(String)
+    )
+
+    const paymentKey = initiateCustomerMpesaPayment.mock.calls[0][2]
+
+    expect(paymentKey.length).toBeGreaterThanOrEqual(16)
+    expect(paymentKey).not.toBe(idempotencyKey)
+
     expect(clearCart).toHaveBeenCalledOnce()
 
     expect(screen.getByText('LIS-2026-0001')).toBeInTheDocument()
@@ -291,6 +319,32 @@ describe('Checkout page', () => {
     ).toHaveTextContent('Could not connect to the server.')
 
     expect(clearCart).not.toHaveBeenCalled()
+    expect(
+      screen.getByRole('button', { name: 'Place order' })
+    ).toBeEnabled()
+  })
+
+  it('does not clear the cart when payment initiation fails', async () => {
+    const user = userEvent.setup()
+
+    initiateCustomerMpesaPayment.mockRejectedValueOnce(
+      new Error('Could not initiate M-Pesa payment.')
+    )
+
+    renderCheckout()
+
+    await user.click(
+      screen.getByRole('button', { name: 'Place order' })
+    )
+
+    expect(
+      await screen.findByRole('alert')
+    ).toHaveTextContent('Could not initiate M-Pesa payment.')
+
+    expect(createCheckout).toHaveBeenCalledOnce()
+    expect(initiateCustomerMpesaPayment).toHaveBeenCalledOnce()
+    expect(clearCart).not.toHaveBeenCalled()
+
     expect(
       screen.getByRole('button', { name: 'Place order' })
     ).toBeEnabled()
@@ -321,7 +375,7 @@ describe('Checkout page', () => {
 
     expect(
       await screen.findByRole('heading', {
-        name: 'Thank you for your order!',
+        name: 'Your order has been received!',
       })
     ).toBeInTheDocument()
 

@@ -4,10 +4,12 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/useCart'
 import { createCheckout } from '../services/checkoutService'
+import { initiateCustomerMpesaPayment } from '../services/paymentService'
 
 import './Checkout.css'
 
 const IDEMPOTENCY_STORAGE_KEY = 'lisha-checkout-attempt'
+const PAYMENT_IDEMPOTENCY_STORAGE_KEY = 'lisha-payment-attempt'
 const PRODUCT_PLACEHOLDER = '/images/product-placeholder.svg'
 
 function formatPrice(amount, currency = 'KES') {
@@ -122,6 +124,73 @@ function clearCheckoutAttempt(fingerprint) {
   }
 }
 
+
+function getPaymentIdempotencyKey(fingerprint, fallbackRef) {
+  try {
+    const storedValue = sessionStorage.getItem(
+      PAYMENT_IDEMPOTENCY_STORAGE_KEY
+    )
+
+    if (storedValue) {
+      const storedAttempt = JSON.parse(storedValue)
+
+      if (
+        storedAttempt.fingerprint === fingerprint &&
+        typeof storedAttempt.key === 'string' &&
+        storedAttempt.key.length >= 16
+      ) {
+        fallbackRef.current = storedAttempt
+        return storedAttempt.key
+      }
+    }
+
+    const attempt = {
+      fingerprint,
+      key: createIdempotencyKey(),
+    }
+
+    sessionStorage.setItem(
+      PAYMENT_IDEMPOTENCY_STORAGE_KEY,
+      JSON.stringify(attempt)
+    )
+
+    fallbackRef.current = attempt
+    return attempt.key
+  } catch {
+    if (fallbackRef.current?.fingerprint === fingerprint) {
+      return fallbackRef.current.key
+    }
+
+    const attempt = {
+      fingerprint,
+      key: createIdempotencyKey(),
+    }
+
+    fallbackRef.current = attempt
+    return attempt.key
+  }
+}
+
+function clearPaymentAttempt(fingerprint) {
+  try {
+    const storedValue = sessionStorage.getItem(
+      PAYMENT_IDEMPOTENCY_STORAGE_KEY
+    )
+
+    if (!storedValue) {
+      return
+    }
+
+    const storedAttempt = JSON.parse(storedValue)
+
+    if (storedAttempt.fingerprint === fingerprint) {
+      sessionStorage.removeItem(PAYMENT_IDEMPOTENCY_STORAGE_KEY)
+    }
+  } catch {
+    // A stale key is harmless: a different cart or phone gets a new key.
+  }
+}
+
 function getRoleHomePath(role) {
   switch (role) {
     case 'admin':
@@ -135,6 +204,28 @@ function getRoleHomePath(role) {
 }
 
 function OrderConfirmation({ order }) {
+  const paymentStatus = order.payment?.status
+
+  let heading = 'Your order has been received!'
+  let message = 'Your order is awaiting payment confirmation.'
+  let eyebrow = 'ORDER RECEIVED'
+
+  if (paymentStatus === 'SUCCESS') {
+    heading = 'Payment confirmed!'
+    message = 'Your payment was successful. Your order will be prepared for collection.'
+    eyebrow = 'PAYMENT SUCCESSFUL'
+  } else if (paymentStatus === 'PENDING') {
+    message = 'An M-Pesa payment request has been initiated. Check your phone and enter your M-Pesa PIN to complete payment.'
+    eyebrow = 'PAYMENT PENDING'
+  } else if (paymentStatus === 'PROCESSING') {
+    message = 'Your payment request is being processed. Please check your phone and wait for confirmation.'
+    eyebrow = 'PAYMENT PROCESSING'
+  } else if (paymentStatus === 'FAILED') {
+    heading = 'Payment was not completed'
+    message = 'Your order was received, but the payment was not successful. Please contact support for assistance.'
+    eyebrow = 'PAYMENT FAILED'
+  }
+
   return (
     <main className="checkout-page">
       <section
@@ -153,20 +244,23 @@ function OrderConfirmation({ order }) {
           </svg>
         </div>
 
-        <span className="checkout-eyebrow">ORDER RECEIVED</span>
+        <span className="checkout-eyebrow">{eyebrow}</span>
 
         <h1 id="checkout-confirmation-title">
-          Thank you for your order!
+          {heading}
         </h1>
 
-        <p>
-          We've received your order. We'll have it ready for collection.
-        </p>
+        <p>{message}</p>
 
         <div className="checkout-confirmation-details">
           <div>
             <span>Order number</span>
             <strong>{order.order_number}</strong>
+          </div>
+
+          <div>
+            <span>Payment status</span>
+            <strong>{paymentStatus || 'Unknown'}</strong>
           </div>
 
           <div>
@@ -290,6 +384,7 @@ export default function Checkout() {
 
   const location = useLocation()
   const fallbackAttemptRef = useRef(null)
+  const fallbackPaymentAttemptRef = useRef(null)
 
   const [phoneOverride, setPhoneOverride] = useState(null)
   const phone =
@@ -381,7 +476,7 @@ export default function Checkout() {
     setError('')
 
     try {
-      const idempotencyKey = getIdempotencyKey(
+      const checkoutKey = getIdempotencyKey(
         fingerprint,
         fallbackAttemptRef
       )
@@ -391,18 +486,36 @@ export default function Checkout() {
           items,
           phone: normalizedPhone,
         },
-        idempotencyKey
+        checkoutKey
+      )
+
+      const paymentKey = getPaymentIdempotencyKey(
+        fingerprint,
+        fallbackPaymentAttemptRef
+      )
+
+      const payment = await initiateCustomerMpesaPayment(
+        createdOrder.id,
+        normalizedPhone,
+        paymentKey
       )
 
       clearCart()
       clearCheckoutAttempt(fingerprint)
+      clearPaymentAttempt(fingerprint)
+
       fallbackAttemptRef.current = null
-      setOrder(createdOrder)
+      fallbackPaymentAttemptRef.current = null
+
+      setOrder({
+        ...createdOrder,
+        payment,
+      })
     } catch (checkoutError) {
       setError(
         checkoutError instanceof Error
           ? checkoutError.message
-          : 'We could not create your order. Please try again.'
+          : 'We could not complete your checkout. Please try again.'
       )
     } finally {
       setSubmitting(false)

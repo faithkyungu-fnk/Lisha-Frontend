@@ -13,6 +13,7 @@ vi.mock('./apiClient', () => ({
 }))
 
 const validOrder = {
+  id: 1,
   order_number: 'LIS-ABC123DEF456',
   status: 'PENDING_PAYMENT',
   payment_method: 'MPESA',
@@ -153,6 +154,24 @@ describe('checkoutService', () => {
       'The server returned an invalid checkout confirmation.'
     )
   })
+
+  it.each([undefined, null, 0, -1, 1.5, '1'])(
+    'rejects a checkout response with an invalid order ID: %s',
+    async (id) => {
+      apiRequest.mockResolvedValue({
+        data: {
+          ...validOrder,
+          id,
+        },
+      })
+
+      await expect(
+        createCheckout(validCheckout, idempotencyKey)
+      ).rejects.toThrow(
+        'The server returned an invalid checkout confirmation.'
+      )
+    }
+  )
 
   it('rejects a checkout response with an unexpected status', async () => {
     apiRequest.mockResolvedValue({
