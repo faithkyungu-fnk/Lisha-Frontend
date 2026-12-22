@@ -191,10 +191,12 @@ export default function AdminPosSection() {
     !checkoutLoading &&
     !pendingAttempt
 
+  const normalizedPhoneDigits = phoneNumber.replace(/\D/g, '')
+
   const canCompleteMpesaSale =
     cart.length > 0 &&
     paymentMethod === 'MPESA' &&
-    phoneNumber.trim().length >= 9 &&
+    normalizedPhoneDigits.length >= 9 &&
     !checkoutLoading &&
     !pendingAttempt
 
@@ -1037,16 +1039,23 @@ export default function AdminPosSection() {
                   )}
               </>
             ) : (
-              <label className="admin-form-field">
-                Customer M-Pesa phone number
-                <input
-                  type="tel"
-                  value={phoneNumber}
-                  disabled={Boolean(pendingAttempt)}
-                  onChange={event => setPhoneNumber(event.target.value)}
-                  placeholder="07XX XXX XXX or 2547XXXXXXXX"
-                />
-              </label>
+              <>
+                <label className="admin-form-field">
+                  Customer M-Pesa phone number
+                  <input
+                    type="tel"
+                    value={phoneNumber}
+                    disabled={Boolean(pendingAttempt)}
+                    onChange={event => setPhoneNumber(event.target.value)}
+                    placeholder="07XX XXX XXX or 2547XXXXXXXX"
+                  />
+                </label>
+                {cart.length === 0 && (
+                  <p className="admin-pos-validation">
+                    Add at least one product to the sale before sending an STK Push.
+                  </p>
+                )}
+              </>
             )}
           </div>
 
