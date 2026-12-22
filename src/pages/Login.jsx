@@ -90,14 +90,14 @@ export default function Login() {
     <main className="auth-page">
       <section className="auth-card">
         <div className="auth-brand">
-          <img src="/lisha-logo.png" alt="Lisha Agrovet" />
-          <span>Grow • Protect • Thrive</span>
+          <img src="/lisha-logo.png" alt="Lisha Agrovita Agrovet" />
+          <span>Nourish. Grow. Thrive.</span>
         </div>
 
         <div className="auth-heading">
           <span className="auth-eyebrow">WELCOME BACK</span>
           <h1>Good to see you again.</h1>
-          <p>Sign in to access your Lisha Agrovet account.</p>
+          <p>Sign in to access your Lisha Agrovita Agrovet account.</p>
         </div>
 
         {wasSentFromSettings && (
@@ -139,6 +139,12 @@ export default function Login() {
             {isSubmitting ? 'Signing in...' : 'Sign In'}
           </button>
 
+          <p style={{ marginTop: '4px', textAlign: 'right', fontSize: '0.86rem' }}>
+            <Link to="/forgot-password" style={{ color: '#245b38', fontWeight: 600 }}>
+              Forgot password?
+            </Link>
+          </p>
+
           {message && (
             <p className="auth-message" role="alert">
               {message}
@@ -162,7 +168,7 @@ export default function Login() {
           alt="A smiling farmer checking leafy crops on her farm"
         />
         <div className="auth-side-content">
-          <span className="auth-side-label">LISHA AGROVET</span>
+          <span className="auth-side-label">LISHA AGROVITA AGROVET</span>
           <h2>Growing stronger farms, together.</h2>
           <p>
             Quality agricultural products, professional expertise

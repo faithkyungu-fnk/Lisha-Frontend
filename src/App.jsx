@@ -26,26 +26,12 @@ const Training = lazy(() => import('./pages/Training'))
 const FAQ = lazy(() => import('./pages/FAQ'))
 const Login = lazy(() => import('./pages/Login'))
 const Signup = lazy(() => import('./pages/Signup'))
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
+const ResetPassword = lazy(() => import('./pages/ResetPassword'))
 const Settings = lazy(() => import('./pages/Settings'))
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
 const StaffDashboard = lazy(() => import('./pages/StaffDashboard'))
 const CustomerBookings = lazy(() => import('./pages/CustomerBookings'))
-
-const prefetchedPages = [
-  () => import('./pages/Shop'),
-  () => import('./pages/ProductDetails'),
-  () => import('./pages/Cart'),
-  () => import('./pages/Checkout'),
-  () => import('./pages/Services'),
-  () => import('./pages/Training'),
-  () => import('./pages/About'),
-  () => import('./pages/FAQ'),
-  () => import('./pages/Contact'),
-  () => import('./pages/Login'),
-  () => import('./pages/Signup'),
-  () => import('./pages/Settings'),
-  () => import('./pages/CustomerBookings'),
-]
 
 function Placeholder({ title }) {
   return (
@@ -88,6 +74,8 @@ function AppContent({ theme, toggleTheme }) {
           <Route path="/contact" element={<Contact />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
 
           <Route
             path="/settings"
@@ -144,37 +132,6 @@ function App() {
     document.documentElement.setAttribute('data-theme', theme)
     localStorage.setItem('lisha-theme', theme)
   }, [theme])
-
-  // Load the other public pages when the browser is idle so clicks are instant.
-  useEffect(() => {
-    let cancelled = false
-
-    function prefetchPages() {
-      if (cancelled) return
-
-      prefetchedPages.forEach((loadPage) => {
-        loadPage().catch(() => {})
-      })
-    }
-
-    if (typeof window.requestIdleCallback === 'function') {
-      const idleId = window.requestIdleCallback(prefetchPages, {
-        timeout: 3000,
-      })
-
-      return () => {
-        cancelled = true
-        window.cancelIdleCallback(idleId)
-      }
-    }
-
-    const timerId = window.setTimeout(prefetchPages, 1500)
-
-    return () => {
-      cancelled = true
-      window.clearTimeout(timerId)
-    }
-  }, [])
 
   const toggleTheme = () => {
     setTheme((currentTheme) =>

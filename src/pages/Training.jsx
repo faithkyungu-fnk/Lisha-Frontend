@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getPublicTrainingResource, getPublicTrainingResources } from '../services/trainingService'
-import { getMemoizedGetCall } from '../services/apiClient'
 import './Training.css'
 
 const WHATSAPP_NUMBER = '254704158848'
@@ -266,7 +265,7 @@ function Training() {
           />
           <div className="training-image-caption">
             <strong>Knowledge that grows with you.</strong>
-            <span>Grow • Protect • Thrive</span>
+            <span>Nourish. Grow. Thrive.</span>
           </div>
         </div>
       </section>

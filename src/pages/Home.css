@@ -40,15 +40,15 @@
 
 .hero {
   width: min(1200px, 92%);
-  margin: 55px auto 75px;
+  margin: 28px auto 60px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   align-items: center;
-  gap: 50px;
 }
 
 .hero-content {
-  padding: 20px 0;
+  padding: 12px 0;
+  max-width: 780px;
 }
 
 .hero-label {

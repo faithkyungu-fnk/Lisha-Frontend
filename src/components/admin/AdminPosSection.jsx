@@ -435,7 +435,7 @@ export default function AdminPosSection() {
           <div className="admin-pos-receipt-brand">
             <div className="admin-pos-receipt-mark">LA</div>
             <h2>Lisha Agrovita Agrovet</h2>
-            <p>Grow. Protect. Thrive.</p>
+            <p>Nourish. Grow. Thrive.</p>
           </div>
 
           <div className="admin-pos-receipt-status">

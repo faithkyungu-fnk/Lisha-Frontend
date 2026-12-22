@@ -203,3 +203,15 @@ export async function updateAdminCustomerStatus(customerId, isActive) {
 
   return payload?.data ?? payload
 }
+
+export async function resetAdminCustomerPassword(customerId, payload = {}) {
+  const response = await apiRequest(
+    `/admin/customers/${customerId}/reset-password`,
+    {
+      method: 'POST',
+      body: payload,
+    }
+  )
+
+  return response?.data ?? response
+}

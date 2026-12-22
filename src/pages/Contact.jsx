@@ -5,7 +5,9 @@ import './Contact.css'
 const WHATSAPP_NUMBER = '254704158848'
 
 const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=Broadways+Hotel%2C+Tala%2C+Machakos+County%2C+Kenya'
+  'https://www.google.com/maps/search/?api=1&query=P8P9%2B48R%2C+Tala%2C+Machakos+County%2C+Kenya'
+const MAPS_EMBED_URL =
+  'https://maps.google.com/maps?q=P8P9%2B48R%2C+Tala%2C+Machakos+County%2C+Kenya&t=&z=16&ie=UTF8&iwloc=&output=embed'
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -24,7 +26,7 @@ export default function Contact() {
     event.preventDefault()
 
     const message = [
-      'Hello Lisha Agrivita,',
+      'Hello Lisha Agrovita Agrovet,',
       '',
       `My name is ${form.name}.`,
       `My phone number is ${form.phone}.`,
@@ -48,7 +50,7 @@ export default function Contact() {
           <h1>Let's talk about your farm.</h1>
           <p>
             Have a question about a product, need farming advice or want to
-            learn more about our services? Reach out to the Lisha Agrivita team.
+            learn more about our services? Reach out to the Lisha Agrovita Agrovet team.
           </p>
           <a href="#contact-details" className="contact-primary-button">
             Get in touch <span aria-hidden="true">↓</span>
@@ -57,7 +59,7 @@ export default function Contact() {
 
         <div className="contact-hero-decoration" aria-hidden="true">
           <div className="contact-decoration-circle">LA</div>
-          <span>Grow • Protect • Thrive</span>
+          <span>Nourish. Grow. Thrive.</span>
         </div>
       </section>
 
@@ -95,8 +97,7 @@ export default function Contact() {
             <div>
               <h3>Visit our shop</h3>
               <p>
-                Tala, Machakos County, along Thika–Kilimbogo Road,
-                past Broadways Hotel.
+                P8P9+48R, Tala, Machakos County, Kenya, along Kisukioni Road.
               </p>
               <a
                 className="contact-directions"
@@ -104,12 +105,30 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Find Broadways Hotel on Google Maps ↗
+                Open location in Google Maps ↗
               </a>
               <span>
-                Use Broadways Hotel as a nearby landmark. The shop is past
-                the hotel.
+                Find us along Kisukioni Road in Tala, Machakos County.
               </span>
+              <div
+                style={{
+                  marginTop: '14px',
+                  borderRadius: '12px',
+                  overflow: 'hidden',
+                  border: '1px solid #d9e4da',
+                }}
+              >
+                <iframe
+                  title="Lisha Agrovita Agrovet location map"
+                  src={MAPS_EMBED_URL}
+                  width="100%"
+                  height="240"
+                  style={{ border: 0, display: 'block' }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
             </div>
           </div>
 
@@ -128,7 +147,7 @@ export default function Contact() {
           <a
             className="contact-whatsapp-button"
             href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-              'Hello Lisha Agrivita, I would like to make an enquiry.'
+              'Hello Lisha Agrovita Agrovet, I would like to make an enquiry.'
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -209,7 +228,7 @@ export default function Contact() {
       </section>
 
       <section className="contact-bottom">
-        <span className="contact-eyebrow">LISHA AGRIVITA</span>
+        <span className="contact-eyebrow">LISHA AGROVITA AGROVET</span>
         <h2>Your farming journey matters to us.</h2>
         <p>Quality Products. Professional Expertise. Practical Support.</p>
       </section>

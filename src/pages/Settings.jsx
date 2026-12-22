@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { requestPasswordReset } from '../services/authService'
 import './Settings.css'
 
 export default function Settings({ theme, toggleTheme }) {
@@ -8,6 +9,9 @@ export default function Settings({ theme, toggleTheme }) {
   const navigate = useNavigate()
   const [loggingOut, setLoggingOut] = useState(false)
   const [error, setError] = useState('')
+  const [resetSending, setResetSending] = useState(false)
+  const [resetMessage, setResetMessage] = useState('')
+  const [resetError, setResetError] = useState('')
 
   const isDark = theme === 'dark'
 
@@ -26,13 +30,40 @@ export default function Settings({ theme, toggleTheme }) {
     }
   }
 
+  async function handleSendPasswordReset() {
+    if (resetSending) return
+
+    if (!user?.email) {
+      navigate('/forgot-password')
+      return
+    }
+
+    setResetSending(true)
+    setResetMessage('')
+    setResetError('')
+
+    try {
+      await requestPasswordReset(user.email)
+      setResetMessage(
+        `If an account exists for ${user.email}, a password reset link has been sent.`
+      )
+    } catch (requestError) {
+      setResetError(
+        requestError?.message ||
+          'Could not send the password reset link right now.'
+      )
+    } finally {
+      setResetSending(false)
+    }
+  }
+
   return (
     <main className="settings-page">
       <div className="settings-container">
         <header className="settings-heading">
           <span>ACCOUNT PREFERENCES</span>
           <h1>Settings</h1>
-          <p>Manage your Lisha Agrovet account and application preferences.</p>
+          <p>Manage your Lisha Agrovita Agrovet account and application preferences.</p>
         </header>
 
         <section className="settings-panel">
@@ -49,7 +80,7 @@ export default function Settings({ theme, toggleTheme }) {
               {(user?.full_name || user?.email || 'U').charAt(0).toUpperCase()}
             </div>
             <div className="settings-account-details">
-              <strong>{user?.full_name || 'Lisha Agrovet user'}</strong>
+              <strong>{user?.full_name || 'Lisha Agrovita Agrovet user'}</strong>
               <span>{user?.email || user?.phone || 'Account contact not available'}</span>
               <span className="settings-role">
                 {user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : 'User'} account
@@ -101,9 +132,42 @@ export default function Settings({ theme, toggleTheme }) {
             </div>
           </div>
 
+          <div className="settings-logout-row" style={{ marginBottom: '18px', paddingBottom: '18px', borderBottom: '1px solid #e7ece7' }}>
+            <div>
+              <strong>Password reset</strong>
+              <p>
+                {user?.email
+                  ? `Send a single-use password reset link to ${user.email}.`
+                  : 'Request a password reset link using your account email.'}
+              </p>
+            </div>
+            {user?.email ? (
+              <button
+                type="button"
+                className="settings-logout-button"
+                style={{ background: '#245b38', borderColor: '#245b38' }}
+                onClick={handleSendPasswordReset}
+                disabled={resetSending}
+              >
+                {resetSending ? 'Sending...' : 'Send reset link'}
+              </button>
+            ) : (
+              <Link
+                to="/forgot-password"
+                className="settings-logout-button"
+                style={{ background: '#245b38', borderColor: '#245b38', textDecoration: 'none' }}
+              >
+                Reset password
+              </Link>
+            )}
+          </div>
+
+          {resetMessage && <p className="settings-footnote" role="status" style={{ color: '#1f5c35', fontWeight: 600 }}>{resetMessage}</p>}
+          {resetError && <p className="settings-error" role="alert">{resetError}</p>}
+
           <div className="settings-logout-row">
             <div>
-              <strong>Sign out of Lisha Agrovet</strong>
+              <strong>Sign out of Lisha Agrovita Agrovet</strong>
               <p>You will need to sign in again to access your account.</p>
             </div>
             <button

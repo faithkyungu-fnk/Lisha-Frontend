@@ -12,6 +12,7 @@ import {
   getAdminProducts,
   getAdminSalesReports,
 } from '../services/adminService'
+import { requestPasswordReset } from '../services/authService'
 import VeterinaryManagementSection from '../components/veterinary/VeterinaryManagementSection'
 import { useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -41,14 +42,14 @@ const navigation = [
 const initialBusiness = {
   name: 'Lisha Agrovita Agrovet',
   activity: 'Agricultural and veterinary supplies',
-  location: '',
-  address: '',
-  phone: '',
-  email: '',
+  location: 'Tala, Machakos County, Kenya',
+  address: 'P8P9+48R, Tala, Machakos County, Kenya, along Kisukioni Road',
+  phone: '+254 704 158848',
+  email: 'lishaagrivita@gmail.com',
   startDate: '2026-10-01',
   openingTime: '07:30',
   closingTime: '19:00',
-  description: 'Grow. Protect. Thrive.',
+  description: 'Nourish. Grow. Thrive.',
 }
 
 function readBusiness() {
@@ -1023,6 +1024,9 @@ function Settings() {
   const [message, setMessage] = useState('')
   const [loggingOut, setLoggingOut] = useState(false)
   const [logoutError, setLogoutError] = useState('')
+  const [resetSending, setResetSending] = useState(false)
+  const [resetStatus, setResetStatus] = useState('')
+  const [resetError, setResetError] = useState('')
   const { user, logout } = useAuth()
   const navigate = useNavigate()
 
@@ -1045,6 +1049,31 @@ function Settings() {
     const { name, value } = event.target
     setBusiness(current => ({ ...current, [name]: value }))
     setMessage('')
+  }
+
+  async function handleAdminPasswordReset() {
+    if (resetSending) return
+
+    if (!user?.email) {
+      navigate('/forgot-password')
+      return
+    }
+
+    setResetSending(true)
+    setResetStatus('')
+    setResetError('')
+
+    try {
+      await requestPasswordReset(user.email)
+      setResetStatus(`Password reset link sent to ${user.email}.`)
+    } catch (requestError) {
+      setResetError(
+        requestError?.message ||
+          'Could not send password reset email right now.'
+      )
+    } finally {
+      setResetSending(false)
+    }
   }
 
   function saveSettings(event) {
@@ -1183,16 +1212,29 @@ function Settings() {
         </div>
 
         {logoutError && <p className="admin-error" role="alert">{logoutError}</p>}
+        {resetStatus && <p className="admin-success" role="status">{resetStatus}</p>}
+        {resetError && <p className="admin-error" role="alert">{resetError}</p>}
 
-        <button
-          type="button"
-          className="admin-logout-button"
-          onClick={handleLogout}
-          disabled={loggingOut}
-        >
-          <LogOut size={16} />
-          {loggingOut ? 'Signing out…' : 'Log out'}
-        </button>
+        <div className="settings-actions" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="admin-secondary-button"
+            onClick={handleAdminPasswordReset}
+            disabled={resetSending}
+          >
+            {resetSending ? 'Sending reset link…' : 'Send password reset link'}
+          </button>
+
+          <button
+            type="button"
+            className="admin-logout-button"
+            onClick={handleLogout}
+            disabled={loggingOut}
+          >
+            <LogOut size={16} />
+            {loggingOut ? 'Signing out…' : 'Log out'}
+          </button>
+        </div>
       </Panel>
     </>
   )

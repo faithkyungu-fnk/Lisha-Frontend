@@ -331,3 +331,29 @@
   text-align: center;
   padding: 30px;
 }
+
+.shop-cart-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background: #edf7ee;
+  border: 1px solid #b9d9bf;
+  color: #173d29;
+  font-size: 0.92rem;
+}
+
+.shop-cart-feedback-link {
+  color: #1d6a39;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.shop-cart-feedback-link:hover {
+  text-decoration: underline;
+}

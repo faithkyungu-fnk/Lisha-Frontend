@@ -6,14 +6,14 @@ import './FAQ.css'
 const WHATSAPP_NUMBER = '254704158848'
 
 const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=Broadways+Hotel%2C+Tala%2C+Machakos+County%2C+Kenya'
+  'https://www.google.com/maps/search/?api=1&query=P8P9%2B48R%2C+Tala%2C+Machakos+County%2C+Kenya'
 
 const faqGroups = [
   {
     category: 'Products',
     questions: [
       {
-        question: 'What products does Lisha Agrivita sell?',
+        question: 'What products does Lisha Agrovita Agrovet sell?',
         answer:
           'We provide agricultural inputs and farm supplies, including seeds, fertilizers, crop protection products, animal feeds, livestock health products and farm equipment.',
       },
@@ -93,9 +93,9 @@ const faqGroups = [
     category: 'Location & Opening Hours',
     questions: [
       {
-        question: 'Where is Lisha Agrivita located?',
+        question: 'Where is Lisha Agrovita Agrovet located?',
         answer:
-          'We are located in Tala, Machakos County, along Thika–Kilimbogo Road, past Broadways Hotel. You can use Broadways Hotel as a nearby landmark on Google Maps.',
+          'We are located at P8P9+48R, Tala, Machakos County, Kenya, along Kisukioni Road.',
       },
       {
         question: 'What are your opening hours?',
@@ -105,7 +105,7 @@ const faqGroups = [
       {
         question: 'How can I get directions?',
         answer:
-          'Open Google Maps and search for Broadways Hotel, Tala. Our shop is along Thika–Kilimbogo Road, past the hotel.',
+          'Open Google Maps and search for P8P9+48R, Tala, Machakos County, Kenya. Our shop is along Kisukioni Road.',
       },
     ],
   },
@@ -252,7 +252,7 @@ export default function FAQ() {
 
         <a
           href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-            'Hello Lisha Agrivita, I have a question.'
+            'Hello Lisha Agrovita Agrovet, I have a question.'
           )}`}
           target="_blank"
           rel="noopener noreferrer"

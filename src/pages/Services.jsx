@@ -96,7 +96,7 @@ export default function Services() {
     <main className="services-page">
       <section className="services-hero">
         <div className="services-hero-content">
-          <span className="services-eyebrow">GROW • PROTECT • THRIVE</span>
+          <span className="services-eyebrow">NOURISH. GROW. THRIVE.</span>
           <h1>Practical support for every step of your farming journey.</h1>
           <p>
             From animal health to crop production, we help farmers make
@@ -149,12 +149,12 @@ export default function Services() {
           <span className="services-eyebrow">LET'S TALK ABOUT YOUR FARM</span>
           <h2>Have a farming challenge? Let's work through it together.</h2>
           <p>
-            Get in touch with Lisha Agrivita and tell us what kind of support
+            Get in touch with Lisha Agrovita Agrovet and tell us what kind of support
             you need.
           </p>
         </div>
         <Link to="/contact" className="services-button cta-button">
-          Contact Lisha Agrivita <span aria-hidden="true">→</span>
+          Contact Lisha Agrovita Agrovet <span aria-hidden="true">→</span>
         </Link>
       </section>
     </main>

@@ -68,7 +68,7 @@ export default function Navbar() {
         <Link to="/" className="brand" onClick={closeMenu}>
           <img
             src="/lisha-logo.png"
-            alt="Lisha Agrovet"
+            alt="Lisha Agrovita Agrovet"
             className="brand-logo"
             width="440"
             height="181"

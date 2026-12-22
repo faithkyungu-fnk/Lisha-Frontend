@@ -36,3 +36,22 @@ export async function logoutUser() {
     method: 'POST',
   })
 }
+
+export async function requestPasswordReset(email) {
+  return apiRequest('/auth/forgot-password', {
+    method: 'POST',
+    body: {
+      email: String(email || '').trim().toLowerCase(),
+    },
+  })
+}
+
+export async function resetPassword({ token, password }) {
+  return apiRequest('/auth/reset-password', {
+    method: 'POST',
+    body: {
+      token: String(token || '').trim(),
+      password,
+    },
+  })
+}

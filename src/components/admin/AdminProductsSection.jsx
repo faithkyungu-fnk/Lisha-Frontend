@@ -64,7 +64,7 @@ export default function AdminProductsSection() {
   const [error, setError] = useState('')
   const [actionError, setActionError] = useState('')
   const [updatingId, setUpdatingId] = useState(null)
-  const [refreshKey, setRefreshKey] = useState(0)
+  const [refreshKey] = useState(0)
 
   const [categoryForm, setCategoryForm] = useState(emptyCategoryForm)
   const [editingCategory, setEditingCategory] = useState(null)
