@@ -436,6 +436,7 @@ export default function AdminPosSection() {
             <div className="admin-pos-receipt-mark">LA</div>
             <h2>Lisha Agrovita Agrovet</h2>
             <p>Nourish. Grow. Thrive.</p>
+            <small>P8P9+48R, Kisukioni Road, Tala, Machakos County, Kenya</small>
           </div>
 
           <div className="admin-pos-receipt-status">

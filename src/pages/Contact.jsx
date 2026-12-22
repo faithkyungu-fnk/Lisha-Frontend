@@ -5,9 +5,9 @@ import './Contact.css'
 const WHATSAPP_NUMBER = '254704158848'
 
 const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=P8P9%2B48R%2C+Tala%2C+Machakos+County%2C+Kenya'
+  'https://www.google.com/maps/search/?api=1&query=-1.264638%2C37.318266'
 const MAPS_EMBED_URL =
-  'https://maps.google.com/maps?q=P8P9%2B48R%2C+Tala%2C+Machakos+County%2C+Kenya&t=&z=16&ie=UTF8&iwloc=&output=embed'
+  'https://www.google.com/maps?q=-1.264638,37.318266&z=17&output=embed'
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -97,7 +97,7 @@ export default function Contact() {
             <div>
               <h3>Visit our shop</h3>
               <p>
-                P8P9+48R, Tala, Machakos County, Kenya, along Kisukioni Road.
+                P8P9+48R, Kisukioni Road, Tala, Machakos County, Kenya
               </p>
               <a
                 className="contact-directions"
@@ -108,22 +108,12 @@ export default function Contact() {
                 Open location in Google Maps ↗
               </a>
               <span>
-                Find us along Kisukioni Road in Tala, Machakos County.
+                Find us at P8P9+48R, Kisukioni Road, Tala, Machakos County, Kenya.
               </span>
-              <div
-                style={{
-                  marginTop: '14px',
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                  border: '1px solid #d9e4da',
-                }}
-              >
+              <div className="contact-map-embed">
                 <iframe
                   title="Lisha Agrovita Agrovet location map"
                   src={MAPS_EMBED_URL}
-                  width="100%"
-                  height="240"
-                  style={{ border: 0, display: 'block' }}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen

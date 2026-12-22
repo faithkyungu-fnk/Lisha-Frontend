@@ -6,7 +6,7 @@ import './FAQ.css'
 const WHATSAPP_NUMBER = '254704158848'
 
 const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=P8P9%2B48R%2C+Tala%2C+Machakos+County%2C+Kenya'
+  'https://www.google.com/maps/search/?api=1&query=-1.264638%2C37.318266'
 
 const faqGroups = [
   {
@@ -95,7 +95,7 @@ const faqGroups = [
       {
         question: 'Where is Lisha Agrovita Agrovet located?',
         answer:
-          'We are located at P8P9+48R, Tala, Machakos County, Kenya, along Kisukioni Road.',
+          'We are located at P8P9+48R, Kisukioni Road, Tala, Machakos County, Kenya.',
       },
       {
         question: 'What are your opening hours?',
@@ -105,7 +105,7 @@ const faqGroups = [
       {
         question: 'How can I get directions?',
         answer:
-          'Open Google Maps and search for P8P9+48R, Tala, Machakos County, Kenya. Our shop is along Kisukioni Road.',
+          'Open Google Maps and navigate to P8P9+48R, Kisukioni Road, Tala, Machakos County, Kenya (coordinates -1.264638, 37.318266).',
       },
     ],
   },

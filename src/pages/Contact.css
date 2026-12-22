@@ -351,4 +351,27 @@
   .hours-row {
     font-size: 0.82rem;
   }
+
+  .contact-map-embed {
+    aspect-ratio: 4 / 3;
+    min-height: 210px;
+  }
+}
+
+.contact-map-embed {
+  margin-top: 14px;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #d9e4da;
+  background: #edf3ec;
+}
+
+.contact-map-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }

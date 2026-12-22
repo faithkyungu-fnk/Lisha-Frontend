@@ -288,7 +288,7 @@ function OrderConfirmation({ order, onPaymentUpdate, onRetryPayment, retrying, r
 
           <div>
             <span>Collection</span>
-            <strong>Pick up at our shop</strong>
+            <strong>Pick up at P8P9+48R, Kisukioni Road, Tala, Machakos County, Kenya</strong>
           </div>
 
           <div>
@@ -785,7 +785,7 @@ export default function Checkout() {
 
                 <span className="checkout-pickup-copy">
                   <strong>Pick up at our shop</strong>
-                  <small>We'll have your order ready for collection.</small>
+                  <small>We'll have your order ready for collection at P8P9+48R, Kisukioni Road, Tala, Machakos County, Kenya.</small>
                 </span>
 
                 <span className="checkout-pickup-check" aria-hidden="true">
