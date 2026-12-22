@@ -29,6 +29,10 @@ export default function ForgotPassword() {
     } catch (requestError) {
       if (requestError?.status === 429) {
         setError('Too many reset requests. Please wait a few minutes and try again.')
+      } else if (requestError?.status === 404) {
+        setError(
+          'Password reset is not yet available on the backend server. Please deploy the /api/auth/forgot-password endpoint in Lisha-Backend.'
+        )
       } else {
         setError(
           requestError?.message ||

@@ -131,7 +131,9 @@ function CustomerDetails({ customerId, onClose, onStatusChanged }) {
       setActionSuccess(`Password reset link sent to ${customer.email}.`)
     } catch (resetError) {
       setActionError(
-        resetError.message || 'Could not send a password reset link for this customer.',
+        resetError?.status === 404
+          ? 'Customer password reset is not yet available on the backend server. Please deploy /api/admin/customers/:id/reset-password in Lisha-Backend.'
+          : resetError.message || 'Could not send a password reset link for this customer.',
       )
     } finally {
       setResettingPassword(false)

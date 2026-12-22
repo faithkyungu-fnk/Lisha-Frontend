@@ -111,6 +111,13 @@ async function parseResponse(response) {
   try {
     payload = await response.json()
   } catch {
+    if (!response.ok) {
+      throw new ApiError(
+        `Request failed with status ${response.status}.`,
+        { status: response.status }
+      )
+    }
+
     throw new Error('The server returned an invalid response.')
   }
 

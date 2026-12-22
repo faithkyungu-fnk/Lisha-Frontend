@@ -49,8 +49,10 @@ export default function Settings({ theme, toggleTheme }) {
       )
     } catch (requestError) {
       setResetError(
-        requestError?.message ||
-          'Could not send the password reset link right now.'
+        requestError?.status === 404
+          ? 'Password reset is not yet available on the backend server. Please deploy /api/auth/forgot-password in Lisha-Backend.'
+          : requestError?.message ||
+            'Could not send the password reset link right now.'
       )
     } finally {
       setResetSending(false)

@@ -110,6 +110,20 @@ function normalizeVariant(variant) {
   }
 }
 
+const LOCAL_PRODUCT_IMAGE_FALLBACKS = {
+  8: '/images/products/product-8.webp',
+}
+
+function resolveProductImage(product) {
+  const url = isNonEmptyString(product.image_url) ? product.image_url.trim() : ''
+
+  if (!url || url.includes('nitrocdn.com')) {
+    return LOCAL_PRODUCT_IMAGE_FALLBACKS[product.id] || '/images/product-placeholder.svg'
+  }
+
+  return url
+}
+
 function normalizeProduct(product) {
   if (
     !isRecord(product) ||
@@ -132,9 +146,7 @@ function normalizeProduct(product) {
     description: isNonEmptyString(product.description)
       ? product.description
       : '',
-    image: isNonEmptyString(product.image_url)
-      ? product.image_url
-      : '/images/product-placeholder.svg',
+    image: resolveProductImage(product),
     variants: product.variants.map(normalizeVariant),
   }
 }
