@@ -84,3 +84,15 @@ export async function recordStaffPosCashPayment(
 
   return unwrap(payload)
 }
+
+export async function getPosPaymentStatus(orderId, paymentId) {
+  const payload = await apiRequest(
+    `/orders/${orderId}/payments/${paymentId}`,
+    {
+      method: 'GET',
+      cache: 'no-store',
+    }
+  )
+
+  return unwrap(payload)
+}

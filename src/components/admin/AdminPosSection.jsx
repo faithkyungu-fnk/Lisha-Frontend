@@ -21,6 +21,7 @@ import { useAuth } from '../../context/AuthContext'
 import {
   createPosOrder,
   getPosCatalogue,
+  getPosPaymentStatus,
   recordPosPayment,
   recordStaffPosCashPayment,
 } from '../../services/posService'
@@ -125,6 +126,7 @@ export default function AdminPosSection() {
   const [checkoutLoading, setCheckoutLoading] = useState(false)
   const [checkoutError, setCheckoutError] = useState('')
   const [pendingAttempt, setPendingAttempt] = useState(readPendingCheckout)
+  const [pendingMpesa, setPendingMpesa] = useState(null)
   const [receipt, setReceipt] = useState(null)
   const [notice, setNotice] = useState('')
 
@@ -189,6 +191,92 @@ export default function AdminPosSection() {
     !checkoutLoading &&
     !pendingAttempt
 
+  const canCompleteMpesaSale =
+    cart.length > 0 &&
+    paymentMethod === 'MPESA' &&
+    phoneNumber.trim().length >= 9 &&
+    !checkoutLoading &&
+    !pendingAttempt
+
+  const canCompleteSale = canCompleteCashSale || canCompleteMpesaSale
+
+  useEffect(() => {
+    const orderId = pendingMpesa?.orderId
+    const paymentId = pendingMpesa?.payment?.id
+    const status = pendingMpesa?.payment?.status
+
+    if (!orderId || !paymentId || (status !== 'PENDING' && status !== 'PROCESSING')) {
+      return undefined
+    }
+
+    let cancelled = false
+    let polls = 0
+
+    const intervalId = window.setInterval(async () => {
+      if (cancelled) return
+      polls += 1
+      if (polls > 30) {
+        window.clearInterval(intervalId)
+        return
+      }
+
+      try {
+        const latest = await getPosPaymentStatus(orderId, paymentId)
+        if (cancelled) return
+
+        if (latest?.status === 'SUCCESS') {
+          window.clearInterval(intervalId)
+          const attempt = pendingAttempt
+          setPendingMpesa(null)
+          setReceipt({
+            order: {
+              orderNumber: latest.order_number || `POS-${orderId}`,
+              id: orderId,
+              items: attempt?.cartSnapshot || cart,
+              subtotal: attempt?.subtotal ?? subtotal,
+              createdAt: attempt?.createdAt || new Date().toISOString(),
+            },
+            payment: latest,
+            cashierName: attempt?.cashierName || getCashierName(user),
+            amountReceived: Number(latest.amount ?? attempt?.subtotal ?? subtotal),
+            change: 0,
+          })
+          clearPendingCheckout()
+          setPendingAttempt(null)
+          setCart([])
+          setAmountReceived('')
+          setPhoneNumber('')
+          setNotice('M-Pesa payment confirmed and sale completed.')
+          loadCatalogue()
+        } else if (
+          latest?.status === 'FAILED' ||
+          latest?.status === 'CANCELLED' ||
+          latest?.status === 'EXPIRED'
+        ) {
+          window.clearInterval(intervalId)
+          setPendingMpesa(null)
+          setCheckoutError(
+            `M-Pesa payment ${latest.status.toLowerCase()}. Enter a phone number and retry or discard.`
+          )
+          if (pendingAttempt) {
+            const refreshed = { ...pendingAttempt, paymentKey: createIdempotencyKey() }
+            savePendingCheckout(refreshed)
+            setPendingAttempt(refreshed)
+          }
+        } else if (latest) {
+          setPendingMpesa(current => (current ? { ...current, payment: latest } : current))
+        }
+      } catch {
+        // Keep polling on transient network errors.
+      }
+    }, 3000)
+
+    return () => {
+      cancelled = true
+      window.clearInterval(intervalId)
+    }
+  }, [pendingMpesa, pendingAttempt, cart, subtotal, user, loadCatalogue])
+
   function addToCart(product, variant) {
     const available = getAvailableUnits(variant)
 
@@ -250,10 +338,19 @@ export default function AdminPosSection() {
   }
 
   function startCheckoutAttempt() {
-    if (!cart.length || paymentMethod !== 'CASH') return null
+    if (!cart.length) return null
 
-    if (!Number.isFinite(received) || received < subtotal) {
-      setCheckoutError('The amount received must be equal to or greater than the sale total.')
+    if (paymentMethod === 'CASH') {
+      if (!Number.isFinite(received) || received < subtotal) {
+        setCheckoutError('The amount received must be equal to or greater than the sale total.')
+        return null
+      }
+    } else if (paymentMethod === 'MPESA') {
+      if (!phoneNumber.trim()) {
+        setCheckoutError('Please enter the customer M-Pesa phone number.')
+        return null
+      }
+    } else {
       return null
     }
 
@@ -265,10 +362,16 @@ export default function AdminPosSection() {
         variant_id: item.variantId,
         quantity: item.quantity,
       })),
-      payment: {
-        method: 'CASH',
-        amount_received: received.toFixed(2),
-      },
+      payment:
+        paymentMethod === 'CASH'
+          ? {
+              method: 'CASH',
+              amount_received: received.toFixed(2),
+            }
+          : {
+              method: 'MPESA',
+              phone_number: phoneNumber.trim(),
+            },
       cartSnapshot: cart,
       subtotal,
       cashierName: getCashierName(user),
@@ -318,17 +421,30 @@ export default function AdminPosSection() {
         setPendingAttempt(attempt)
       }
 
-      const paymentResponse = await (
-        user?.role === 'staff'
-          ? recordStaffPosCashPayment
-          : recordPosPayment
-      )(
-        orderId,
-        attempt.payment,
-        attempt.paymentKey
-      )
+      let payment
+      try {
+        const useStaffCashEndpoint =
+          user?.role === 'staff' && attempt.payment?.method === 'CASH'
+        const paymentResponse = await (
+          useStaffCashEndpoint ? recordStaffPosCashPayment : recordPosPayment
+        )(orderId, attempt.payment, attempt.paymentKey)
+        payment = getPaymentFromResponse(paymentResponse)
+      } catch (paymentError) {
+        if (paymentError?.status === 409 && paymentError?.data?.id) {
+          payment = paymentError.data
+        } else {
+          throw paymentError
+        }
+      }
 
-      const payment = getPaymentFromResponse(paymentResponse)
+      if (
+        attempt.payment?.method === 'MPESA' &&
+        (payment?.status === 'PENDING' || payment?.status === 'PROCESSING')
+      ) {
+        setPendingMpesa({ orderId, payment })
+        setNotice('M-Pesa STK Push sent. Ask the customer to enter their PIN on their phone.')
+        return
+      }
 
       if (payment?.status !== 'SUCCESS') {
         throw new Error(
@@ -346,18 +462,29 @@ export default function AdminPosSection() {
         },
         payment,
         cashierName: attempt.cashierName,
-        amountReceived: Number(attempt.payment.amount_received),
-        change: Number(payment.change_given ?? (
-          Number(attempt.payment.amount_received) - attempt.subtotal
-        )),
+        amountReceived:
+          attempt.payment?.method === 'CASH'
+            ? Number(attempt.payment.amount_received)
+            : Number(payment.amount ?? attempt.subtotal),
+        change:
+          attempt.payment?.method === 'CASH'
+            ? Number(payment.change_given ?? (
+                Number(attempt.payment.amount_received) - attempt.subtotal
+              ))
+            : 0,
       })
 
       clearPendingCheckout()
       setPendingAttempt(null)
+      setPendingMpesa(null)
       setCart([])
       setAmountReceived('')
       setPhoneNumber('')
-      setNotice('Cash payment recorded and sale completed.')
+      setNotice(
+        attempt.payment?.method === 'MPESA'
+          ? 'M-Pesa payment confirmed and sale completed.'
+          : 'Cash payment recorded and sale completed.'
+      )
       loadCatalogue()
     } catch (error) {
       // Keep the same keys and payload. A retry replays the same order/payment.
@@ -381,6 +508,7 @@ export default function AdminPosSection() {
 
     clearPendingCheckout()
     setPendingAttempt(null)
+    setPendingMpesa(null)
     setCheckoutError('')
   }
 
@@ -461,8 +589,14 @@ export default function AdminPosSection() {
             </div>
             <div>
               <span>Payment method</span>
-              <strong>Cash</strong>
+              <strong>{receipt.payment?.method === 'MPESA' ? 'M-Pesa' : 'Cash'}</strong>
             </div>
+            {receipt.payment?.mpesa_receipt_number && (
+              <div>
+                <span>M-Pesa receipt</span>
+                <strong>{receipt.payment.mpesa_receipt_number}</strong>
+              </div>
+            )}
           </div>
 
           <div className="admin-pos-receipt-items">
@@ -523,7 +657,7 @@ export default function AdminPosSection() {
         <div>
           <span className="admin-pos-eyebrow">IN-PERSON SALES</span>
           <h2>Point of Sale</h2>
-          <p>Build a walk-in sale, collect cash and issue a receipt.</p>
+          <p>Build a walk-in sale, collect cash or M-Pesa and issue a receipt.</p>
         </div>
         <div className="admin-pos-cashier">
           <span>Signed in as</span>
@@ -869,12 +1003,11 @@ export default function AdminPosSection() {
               <button
                 type="button"
                 className={paymentMethod === 'MPESA' ? 'active' : ''}
-                disabled
-                title="M-Pesa collection will be enabled after Daraja integration."
+                disabled={Boolean(pendingAttempt)}
+                onClick={() => setPaymentMethod('MPESA')}
               >
                 <CreditCard size={18} />
                 M-Pesa
-                <span className="admin-pos-coming-soon">Not connected</span>
               </button>
             </div>
 
@@ -909,23 +1042,36 @@ export default function AdminPosSection() {
                 <input
                   type="tel"
                   value={phoneNumber}
+                  disabled={Boolean(pendingAttempt)}
                   onChange={event => setPhoneNumber(event.target.value)}
-                  placeholder="07XX XXX XXX"
+                  placeholder="07XX XXX XXX or 2547XXXXXXXX"
                 />
               </label>
             )}
           </div>
 
+          {pendingMpesa && (
+            <p className="admin-pos-validation" role="status" style={{ color: '#1f5c35' }}>
+              Waiting for customer M-Pesa PIN confirmation ({pendingMpesa.payment?.status})...
+            </p>
+          )}
+
           <button
             type="button"
             className="admin-primary-button admin-pos-complete"
-            disabled={!canCompleteCashSale || Boolean(pendingAttempt)}
+            disabled={!canCompleteSale || Boolean(pendingMpesa)}
             onClick={completeSale}
           >
             {checkoutLoading
               ? <LoaderCircle size={17} className="admin-pos-spin" />
               : <CheckCircle2 size={17} />}
-            {checkoutLoading ? 'Processing sale...' : 'Complete cash sale'}
+            {checkoutLoading
+              ? 'Processing sale...'
+              : pendingMpesa
+                ? 'Awaiting M-Pesa PIN...'
+                : paymentMethod === 'MPESA'
+                  ? 'Send M-Pesa STK Push'
+                  : 'Complete cash sale'}
           </button>
 
         </aside>
