@@ -3,7 +3,7 @@ import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 function getRoleHomePath(role) {
-  switch (role) {
+  switch (String(role || '').toLowerCase()) {
     case 'admin':
       return '/admin'
     case 'staff':
@@ -54,10 +54,15 @@ export default function ProtectedRoute({ allowedRoles, children }) {
     )
   }
 
-  if (!allowedRoles.includes(user.role)) {
+  const normalizedRole = String(user.role || '').toLowerCase()
+  const normalizedAllowedRoles = allowedRoles.map((role) =>
+    String(role || '').toLowerCase()
+  )
+
+  if (!normalizedAllowedRoles.includes(normalizedRole)) {
     return (
       <Navigate
-        to={getRoleHomePath(user.role)}
+        to={getRoleHomePath(normalizedRole)}
         replace
       />
     )

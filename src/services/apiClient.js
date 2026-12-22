@@ -71,6 +71,7 @@ function isBrowserOffline() {
 export function clearApiCache() {
   responseCache.clear()
   pendingGets.clear()
+  memoizedGets.clear()
 }
 
 // Memoized GET results are reused across rapid re-renders, for example

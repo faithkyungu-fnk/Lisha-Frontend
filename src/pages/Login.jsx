@@ -16,7 +16,9 @@ function getPostLoginPath(user, requestedLocation) {
   const isAdminPath = isPathWithin(requestedPath, '/admin')
   const isStaffPath = isPathWithin(requestedPath, '/staff')
 
-  switch (user?.role) {
+  const normalizedRole = String(user?.role || '').toLowerCase()
+
+  switch (normalizedRole) {
     case 'admin':
       return isAdminPath || isStaffPath
         ? requestedDestination

@@ -12,7 +12,7 @@ import {
   logoutUser,
   registerUser,
 } from '../services/authService'
-import { ApiError } from '../services/apiClient'
+import { ApiError, clearApiCache } from '../services/apiClient'
 import { AuthContext } from './auth-context.js'
 
 function isUnauthenticatedError(error) {
@@ -124,6 +124,7 @@ export function AuthProvider({ children }) {
 
     // A successful login supersedes pending session verification.
     requestSequence.current += 1
+    clearApiCache()
 
     setUser(authenticatedUser)
     setSessionError('')
@@ -142,6 +143,7 @@ export function AuthProvider({ children }) {
 
     // A failed logout must not invalidate a pending session check.
     requestSequence.current += 1
+    clearApiCache()
 
     setUser(null)
     setSessionError('')

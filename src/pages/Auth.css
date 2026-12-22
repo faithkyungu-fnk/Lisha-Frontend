@@ -122,6 +122,13 @@
   line-height: 1.6;
 }
 
+.auth-message[role='alert'] {
+  background: #fdecec;
+  border: 1px solid #f5c2c7;
+  color: #9e2a2b;
+  font-weight: 600;
+}
+
 .auth-notice {
   margin: 0 0 16px;
   text-align: center;
