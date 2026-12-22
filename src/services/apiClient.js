@@ -1,8 +1,9 @@
 export class ApiError extends Error {
-  constructor(message, { status } = {}) {
+  constructor(message, { status, data } = {}) {
     super(message)
     this.name = 'ApiError'
     this.status = status
+    this.data = data
   }
 }
 
@@ -129,7 +130,11 @@ async function parseResponse(response) {
 
     throw new ApiError(
       message || `Request failed with status ${response.status}.`,
-      { status: response.status }
+      {
+        status: response.status,
+        data:
+          payload && typeof payload === 'object' ? payload.data : undefined,
+      }
     )
   }
 

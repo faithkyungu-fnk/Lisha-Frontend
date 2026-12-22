@@ -16,7 +16,11 @@ import Checkout from './Checkout'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/useCart'
 import { createCheckout } from '../services/checkoutService'
-import { initiateCustomerMpesaPayment } from '../services/paymentService'
+import {
+  getCustomerPaymentStatus,
+  initiateCustomerMpesaPayment,
+} from '../services/paymentService'
+import { ApiError } from '../services/apiClient'
 
 vi.mock('../context/AuthContext', () => ({
   useAuth: vi.fn(),
@@ -32,6 +36,7 @@ vi.mock('../services/checkoutService', () => ({
 
 vi.mock('../services/paymentService', () => ({
   initiateCustomerMpesaPayment: vi.fn(),
+  getCustomerPaymentStatus: vi.fn(),
 }))
 
 const customer = {
@@ -137,6 +142,7 @@ function renderCheckout({
 describe('Checkout page', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    localStorage.clear()
     sessionStorage.clear()
     createCheckout.mockResolvedValue(order)
     initiateCustomerMpesaPayment.mockResolvedValue(payment)
@@ -414,5 +420,66 @@ describe('Checkout page', () => {
     await user.type(phoneInput, '+254700000000')
 
     expect(phoneInput).toHaveValue('+254700000000')
+  })
+
+  it('resumes the active payment when a 409 conflict returns existing payment data', async () => {
+    const user = userEvent.setup()
+    createCheckout.mockResolvedValueOnce(order)
+    initiateCustomerMpesaPayment.mockRejectedValueOnce(
+      new ApiError('An active payment attempt is already in progress.', {
+        status: 409,
+        data: { ...payment, status: 'PROCESSING' },
+      })
+    )
+
+    renderCheckout()
+
+    await user.click(screen.getByRole('button', { name: 'Place order' }))
+
+    expect(
+      await screen.findByText(/Check your phone and wait for confirmation/i)
+    ).toBeInTheDocument()
+    expect(screen.getByText('PROCESSING')).toBeInTheDocument()
+  })
+
+  it('resumes a pending payment confirmation after browser refresh', () => {
+    localStorage.setItem(
+      'lisha-active-checkout-order',
+      JSON.stringify({ ...order, payment: { ...payment, status: 'PENDING' } })
+    )
+
+    renderCheckout({ cartItems: [] })
+
+    expect(
+      screen.getByText(/Check your phone and enter your M-Pesa PIN/i)
+    ).toBeInTheDocument()
+    expect(screen.getByText('LIS-2026-0001')).toBeInTheDocument()
+  })
+
+  it('allows retrying payment after a cancelled or failed attempt', async () => {
+    const user = userEvent.setup()
+    createCheckout.mockResolvedValueOnce(order)
+    initiateCustomerMpesaPayment
+      .mockResolvedValueOnce({ ...payment, status: 'CANCELLED' })
+      .mockResolvedValueOnce({ ...payment, id: 11, status: 'PENDING' })
+    getCustomerPaymentStatus.mockResolvedValue({ ...payment, status: 'SUCCESS' })
+
+    renderCheckout()
+
+    await user.click(screen.getByRole('button', { name: 'Place order' }))
+
+    expect(
+      await screen.findByRole('heading', { name: 'Payment was cancelled' })
+    ).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Try payment again' }))
+
+    expect(
+      await screen.findByText(/Check your phone and enter your M-Pesa PIN/i)
+    ).toBeInTheDocument()
+    expect(initiateCustomerMpesaPayment).toHaveBeenCalledTimes(2)
+    expect(initiateCustomerMpesaPayment.mock.calls[0][2]).not.toBe(
+      initiateCustomerMpesaPayment.mock.calls[1][2]
+    )
   })
 })

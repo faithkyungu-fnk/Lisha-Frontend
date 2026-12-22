@@ -1,16 +1,22 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/useCart'
 import { createCheckout } from '../services/checkoutService'
-import { initiateCustomerMpesaPayment } from '../services/paymentService'
+import {
+  getCustomerPaymentStatus,
+  initiateCustomerMpesaPayment,
+} from '../services/paymentService'
 
 import './Checkout.css'
 
 const IDEMPOTENCY_STORAGE_KEY = 'lisha-checkout-attempt'
-const PAYMENT_IDEMPOTENCY_STORAGE_KEY = 'lisha-payment-attempt'
+const PAYMENT_KEY_PREFIX = 'lisha-payment-key:order:'
+const ACTIVE_CHECKOUT_STORAGE_KEY = 'lisha-active-checkout-order'
 const PRODUCT_PLACEHOLDER = '/images/product-placeholder.svg'
+const PAYMENT_POLL_INTERVAL_MS = 3000
+const MAX_PAYMENT_POLLS = 25
 
 function formatPrice(amount, currency = 'KES') {
   const numericAmount = Number(amount)
@@ -125,69 +131,67 @@ function clearCheckoutAttempt(fingerprint) {
 }
 
 
-function getPaymentIdempotencyKey(fingerprint, fallbackRef) {
+function getOrderPaymentIdempotencyKey(orderId, fallbackRef) {
+  const storageKey = `${PAYMENT_KEY_PREFIX}${orderId}`
+
   try {
-    const storedValue = sessionStorage.getItem(
-      PAYMENT_IDEMPOTENCY_STORAGE_KEY
-    )
+    const storedKey = localStorage.getItem(storageKey)
 
-    if (storedValue) {
-      const storedAttempt = JSON.parse(storedValue)
-
-      if (
-        storedAttempt.fingerprint === fingerprint &&
-        typeof storedAttempt.key === 'string' &&
-        storedAttempt.key.length >= 16
-      ) {
-        fallbackRef.current = storedAttempt
-        return storedAttempt.key
-      }
+    if (typeof storedKey === 'string' && storedKey.length >= 16) {
+      fallbackRef.current = { orderId, key: storedKey }
+      return storedKey
     }
 
-    const attempt = {
-      fingerprint,
-      key: createIdempotencyKey(),
-    }
-
-    sessionStorage.setItem(
-      PAYMENT_IDEMPOTENCY_STORAGE_KEY,
-      JSON.stringify(attempt)
-    )
-
-    fallbackRef.current = attempt
-    return attempt.key
+    const newKey = createIdempotencyKey()
+    localStorage.setItem(storageKey, newKey)
+    fallbackRef.current = { orderId, key: newKey }
+    return newKey
   } catch {
-    if (fallbackRef.current?.fingerprint === fingerprint) {
+    if (fallbackRef.current?.orderId === orderId) {
       return fallbackRef.current.key
     }
 
-    const attempt = {
-      fingerprint,
-      key: createIdempotencyKey(),
-    }
-
-    fallbackRef.current = attempt
-    return attempt.key
+    const newKey = createIdempotencyKey()
+    fallbackRef.current = { orderId, key: newKey }
+    return newKey
   }
 }
 
-function clearPaymentAttempt(fingerprint) {
+function clearOrderPaymentIdempotencyKey(orderId) {
   try {
-    const storedValue = sessionStorage.getItem(
-      PAYMENT_IDEMPOTENCY_STORAGE_KEY
-    )
-
-    if (!storedValue) {
-      return
-    }
-
-    const storedAttempt = JSON.parse(storedValue)
-
-    if (storedAttempt.fingerprint === fingerprint) {
-      sessionStorage.removeItem(PAYMENT_IDEMPOTENCY_STORAGE_KEY)
-    }
+    localStorage.removeItem(`${PAYMENT_KEY_PREFIX}${orderId}`)
   } catch {
-    // A stale key is harmless: a different cart or phone gets a new key.
+    // Ignore storage errors.
+  }
+}
+
+function saveActiveCheckoutOrder(orderData) {
+  try {
+    localStorage.setItem(ACTIVE_CHECKOUT_STORAGE_KEY, JSON.stringify(orderData))
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
+function loadActiveCheckoutOrder() {
+  try {
+    const raw = localStorage.getItem(ACTIVE_CHECKOUT_STORAGE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (parsed && typeof parsed === 'object' && parsed.id && parsed.payment?.id) {
+      return parsed
+    }
+    return null
+  } catch {
+    return null
+  }
+}
+
+function clearActiveCheckoutOrder() {
+  try {
+    localStorage.removeItem(ACTIVE_CHECKOUT_STORAGE_KEY)
+  } catch {
+    // Ignore storage errors.
   }
 }
 
@@ -203,7 +207,7 @@ function getRoleHomePath(role) {
   }
 }
 
-function OrderConfirmation({ order }) {
+function OrderConfirmation({ order, onPaymentUpdate, onRetryPayment, retrying, retryError }) {
   const paymentStatus = order.payment?.status
 
   let heading = 'Your order has been received!'
@@ -215,16 +219,29 @@ function OrderConfirmation({ order }) {
     message = 'Your payment was successful. Your order will be prepared for collection.'
     eyebrow = 'PAYMENT SUCCESSFUL'
   } else if (paymentStatus === 'PENDING') {
-    message = 'An M-Pesa payment request has been initiated. Check your phone and enter your M-Pesa PIN to complete payment.'
+    message = 'Check your phone and enter your M-Pesa PIN to complete payment.'
     eyebrow = 'PAYMENT PENDING'
   } else if (paymentStatus === 'PROCESSING') {
-    message = 'Your payment request is being processed. Please check your phone and wait for confirmation.'
+    message = 'Your payment request is being processed. Check your phone and wait for confirmation.'
     eyebrow = 'PAYMENT PROCESSING'
+  } else if (paymentStatus === 'CANCELLED') {
+    heading = 'Payment was cancelled'
+    message = 'You cancelled the M-Pesa prompt on your phone. You can retry payment below.'
+    eyebrow = 'PAYMENT CANCELLED'
+  } else if (paymentStatus === 'EXPIRED') {
+    heading = 'Payment request expired'
+    message = 'The M-Pesa prompt timed out before confirmation. You can retry payment below.'
+    eyebrow = 'PAYMENT EXPIRED'
   } else if (paymentStatus === 'FAILED') {
     heading = 'Payment was not completed'
-    message = 'Your order was received, but the payment was not successful. Please contact support for assistance.'
+    message = 'Your order was received, but the payment was not successful. You can retry payment below or contact support.'
     eyebrow = 'PAYMENT FAILED'
   }
+
+  const canRetry =
+    paymentStatus === 'FAILED' ||
+    paymentStatus === 'CANCELLED' ||
+    paymentStatus === 'EXPIRED'
 
   return (
     <main className="checkout-page">
@@ -252,6 +269,12 @@ function OrderConfirmation({ order }) {
 
         <p>{message}</p>
 
+        {retryError && (
+          <p className="checkout-error" role="alert">
+            {retryError}
+          </p>
+        )}
+
         <div className="checkout-confirmation-details">
           <div>
             <span>Order number</span>
@@ -277,7 +300,26 @@ function OrderConfirmation({ order }) {
         </div>
 
         <div className="checkout-confirmation-actions">
-          <Link to="/shop" className="checkout-primary-link">
+          {canRetry && (
+            <button
+              type="button"
+              className="checkout-submit"
+              onClick={onRetryPayment}
+              disabled={retrying}
+            >
+              {retrying ? 'Retrying M-Pesa prompt...' : 'Try payment again'}
+            </button>
+          )}
+          <Link
+            to="/shop"
+            className="checkout-primary-link"
+            onClick={() => {
+              if (!['PENDING', 'PROCESSING'].includes(paymentStatus)) {
+                clearActiveCheckoutOrder()
+                onPaymentUpdate(null)
+              }
+            }}
+          >
             Continue shopping
           </Link>
         </div>
@@ -393,7 +435,68 @@ export default function Checkout() {
 
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
-  const [order, setOrder] = useState(null)
+  const [retryingPayment, setRetryingPayment] = useState(false)
+  const [retryPaymentError, setRetryPaymentError] = useState('')
+  const [order, setOrder] = useState(() => loadActiveCheckoutOrder())
+
+  useEffect(() => {
+    const orderId = order?.id
+    const paymentId = order?.payment?.id
+    const status = order?.payment?.status
+
+    if (
+      !orderId ||
+      !paymentId ||
+      (status !== 'PENDING' && status !== 'PROCESSING') ||
+      typeof getCustomerPaymentStatus !== 'function'
+    ) {
+      return undefined
+    }
+
+    let cancelled = false
+    let polls = 0
+
+    const intervalId = window.setInterval(async () => {
+      if (cancelled) return
+      polls += 1
+
+      if (polls > MAX_PAYMENT_POLLS) {
+        window.clearInterval(intervalId)
+        return
+      }
+
+      try {
+        const latestPayment = await getCustomerPaymentStatus(orderId, paymentId)
+        if (cancelled) return
+
+        setOrder((current) => {
+          if (!current || current.id !== orderId) return current
+          const next = { ...current, payment: latestPayment }
+          if (latestPayment.status === 'SUCCESS') {
+            clearOrderPaymentIdempotencyKey(orderId)
+            clearActiveCheckoutOrder()
+          } else {
+            saveActiveCheckoutOrder(next)
+          }
+          return next
+        })
+
+        if (
+          latestPayment.status !== 'PENDING' &&
+          latestPayment.status !== 'PROCESSING'
+        ) {
+          window.clearInterval(intervalId)
+        }
+      } catch {
+        // Keep polling on transient network errors.
+      }
+    }, PAYMENT_POLL_INTERVAL_MS)
+
+    return () => {
+      cancelled = true
+      window.clearInterval(intervalId)
+    }
+  }, [order?.id, order?.payment?.id, order?.payment?.status])
 
   if (loading) {
     return (
@@ -445,7 +548,54 @@ export default function Checkout() {
   }
 
   if (order) {
-    return <OrderConfirmation order={order} />
+    async function handleRetryPayment() {
+      if (retryingPayment || !order?.id) return
+
+      setRetryingPayment(true)
+      setRetryPaymentError('')
+      clearOrderPaymentIdempotencyKey(order.id)
+      fallbackPaymentAttemptRef.current = null
+
+      try {
+        const targetPhone = (order.phone || phone || '').trim()
+        const newKey = getOrderPaymentIdempotencyKey(
+          order.id,
+          fallbackPaymentAttemptRef
+        )
+        const nextPayment = await initiateCustomerMpesaPayment(
+          order.id,
+          targetPhone,
+          newKey
+        )
+        const updatedOrder = { ...order, payment: nextPayment }
+        saveActiveCheckoutOrder(updatedOrder)
+        setOrder(updatedOrder)
+      } catch (err) {
+        if (err?.status === 409 && err?.data?.id) {
+          const updatedOrder = { ...order, payment: err.data }
+          saveActiveCheckoutOrder(updatedOrder)
+          setOrder(updatedOrder)
+        } else {
+          setRetryPaymentError(
+            err instanceof Error
+              ? err.message
+              : 'Could not retry M-Pesa payment right now.'
+          )
+        }
+      } finally {
+        setRetryingPayment(false)
+      }
+    }
+
+    return (
+      <OrderConfirmation
+        order={order}
+        onPaymentUpdate={setOrder}
+        onRetryPayment={handleRetryPayment}
+        retrying={retryingPayment}
+        retryError={retryPaymentError}
+      />
+    )
   }
 
   if (cartItems.length === 0) {
@@ -489,28 +639,46 @@ export default function Checkout() {
         checkoutKey
       )
 
-      const paymentKey = getPaymentIdempotencyKey(
-        fingerprint,
+      const paymentKey = getOrderPaymentIdempotencyKey(
+        createdOrder.id,
         fallbackPaymentAttemptRef
       )
 
-      const payment = await initiateCustomerMpesaPayment(
-        createdOrder.id,
-        normalizedPhone,
-        paymentKey
-      )
+      let payment
+
+      try {
+        payment = await initiateCustomerMpesaPayment(
+          createdOrder.id,
+          normalizedPhone,
+          paymentKey
+        )
+      } catch (paymentError) {
+        if (paymentError?.status === 409 && paymentError?.data?.id) {
+          payment = paymentError.data
+        } else {
+          throw paymentError
+        }
+      }
+
+      const confirmedOrder = {
+        ...createdOrder,
+        payment,
+      }
 
       clearCart()
       clearCheckoutAttempt(fingerprint)
-      clearPaymentAttempt(fingerprint)
+
+      if (payment.status === 'SUCCESS') {
+        clearOrderPaymentIdempotencyKey(createdOrder.id)
+        clearActiveCheckoutOrder()
+      } else {
+        saveActiveCheckoutOrder(confirmedOrder)
+      }
 
       fallbackAttemptRef.current = null
       fallbackPaymentAttemptRef.current = null
 
-      setOrder({
-        ...createdOrder,
-        payment,
-      })
+      setOrder(confirmedOrder)
     } catch (checkoutError) {
       setError(
         checkoutError instanceof Error
