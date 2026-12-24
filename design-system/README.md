@@ -67,4 +67,16 @@ onClick={(event) => revealTheme(toggleTheme, event.currentTarget)}
 
 `revealTheme` takes a picture of the page before and after the change, then uncovers the new one in a growing circle. As the circle reaches each thing on the page, it gives it a small push. Older browsers, and phones set to reduce motion, change at once.
 
+## Bringing new work up to date
+
+Every page already takes its colours, fonts and logo from here. If you started something before this was merged, bring `main` into your branch, then run:
+
+```bash
+npm run adapt:colours
+```
+
+It swaps the raw colours in your CSS for tokens. Read the changes with `git diff` before you commit: it picks by how light a colour is and what it is used for, so now and then it needs a correction. It lists what it left alone. Shadows and overlays on photos are fine as they are.
+
+`npm run check:colours` tells you if a change adds a raw colour.
+
 mutisokelv.com
