@@ -13,7 +13,7 @@ const faqGroups = [
     category: 'Products',
     questions: [
       {
-        question: 'What products does Lisha Agrovita Agrovet sell?',
+        question: 'What products does Lisha Agrovet sell?',
         answer:
           'We provide agricultural inputs and farm supplies, including seeds, fertilizers, crop protection products, animal feeds, livestock health products and farm equipment.',
       },
@@ -93,7 +93,7 @@ const faqGroups = [
     category: 'Location & Opening Hours',
     questions: [
       {
-        question: 'Where is Lisha Agrovita Agrovet located?',
+        question: 'Where is Lisha Agrovet located?',
         answer:
           'We are located at P8P9+48R, Kisukioni Road, Tala, Machakos County, Kenya.',
       },
@@ -252,7 +252,7 @@ export default function FAQ() {
 
         <a
           href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-            'Hello Lisha Agrovita Agrovet, I have a question.'
+            'Hello Lisha Agrovet, I have a question.'
           )}`}
           target="_blank"
           rel="noopener noreferrer"

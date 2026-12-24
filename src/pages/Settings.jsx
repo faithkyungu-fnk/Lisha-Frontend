@@ -65,7 +65,7 @@ export default function Settings({ theme, toggleTheme }) {
         <header className="settings-heading">
           <span>ACCOUNT PREFERENCES</span>
           <h1>Settings</h1>
-          <p>Manage your Lisha Agrovita Agrovet account and application preferences.</p>
+          <p>Manage your Lisha Agrovet account and application preferences.</p>
         </header>
 
         <section className="settings-panel">
@@ -82,7 +82,7 @@ export default function Settings({ theme, toggleTheme }) {
               {(user?.full_name || user?.email || 'U').charAt(0).toUpperCase()}
             </div>
             <div className="settings-account-details">
-              <strong>{user?.full_name || 'Lisha Agrovita Agrovet user'}</strong>
+              <strong>{user?.full_name || 'Lisha Agrovet user'}</strong>
               <span>{user?.email || user?.phone || 'Account contact not available'}</span>
               <span className="settings-role">
                 {user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : 'User'} account
@@ -169,7 +169,7 @@ export default function Settings({ theme, toggleTheme }) {
 
           <div className="settings-logout-row">
             <div>
-              <strong>Sign out of Lisha Agrovita Agrovet</strong>
+              <strong>Sign out of Lisha Agrovet</strong>
               <p>You will need to sign in again to access your account.</p>
             </div>
             <button

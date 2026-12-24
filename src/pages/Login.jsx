@@ -90,14 +90,14 @@ export default function Login() {
     <main className="auth-page">
       <section className="auth-card">
         <div className="auth-brand">
-          <img src="/lisha-logo.png" alt="Lisha Agrovita Agrovet" />
+          <img src="/brand/logo-on-white.svg" alt="Lisha Agrovet" />
           <span>Nourish. Grow. Thrive.</span>
         </div>
 
         <div className="auth-heading">
           <span className="auth-eyebrow">WELCOME BACK</span>
           <h1>Good to see you again.</h1>
-          <p>Sign in to access your Lisha Agrovita Agrovet account.</p>
+          <p>Sign in to access your Lisha Agrovet account.</p>
         </div>
 
         {wasSentFromSettings && (
@@ -168,7 +168,7 @@ export default function Login() {
           alt="A smiling farmer checking leafy crops on her farm"
         />
         <div className="auth-side-content">
-          <span className="auth-side-label">LISHA AGROVITA AGROVET</span>
+          <span className="auth-side-label">LISHA AGROVET</span>
           <h2>Growing stronger farms, together.</h2>
           <p>
             Quality agricultural products, professional expertise

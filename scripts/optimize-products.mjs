@@ -27,7 +27,7 @@ for (const product of products) {
 
     const response = await fetch(product.url, {
       headers: {
-        'User-Agent': 'Mozilla/5.0 LishaAgrivitaImageOptimizer',
+        'User-Agent': 'Mozilla/5.0 LishaAgrovetImageOptimizer',
       },
       signal: AbortSignal.timeout(20000),
     })
