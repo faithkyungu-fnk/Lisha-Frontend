@@ -1,0 +1,286 @@
+/* Layout for the reference page only. The site never loads this file. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ds-ground);
+  color: var(--ds-text);
+  font: 400 var(--ds-text-body) / var(--ds-leading-text) var(--ds-font-body);
+  font-variant-numeric: lining-nums;
+}
+
+.spec-container {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.spec-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  background: var(--ds-brand-green);
+  color: var(--ds-on-green);
+}
+
+.spec-header .spec-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.5rem;
+}
+
+/* The cow stands on the green band */
+.spec-hero {
+  border-bottom: 0.625rem solid var(--ds-brand-green);
+  background: var(--ds-hero);
+  color: var(--ds-on-hero);
+}
+
+[data-theme='dark'] .spec-hero {
+  border-bottom-color: var(--ds-brand-orange);
+}
+
+.spec-hero .spec-container {
+  display: grid;
+  padding-top: 2rem;
+}
+
+/* Narrow enough that the three words stack beside the cow */
+.spec-hero h1 {
+  max-width: 5.4em;
+}
+
+.spec-hero img {
+  display: block;
+  align-self: end;
+  justify-self: end;
+  width: min(70%, 34rem);
+  height: auto;
+}
+
+/* White on orange is for this one headline only. Everywhere else, use dark green */
+.spec-hero span {
+  color: var(--ds-on-green);
+}
+
+.spec-section {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 4rem;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.spec-section p {
+  margin-bottom: 0;
+}
+
+.spec-section:last-child {
+  border-bottom: 0;
+}
+
+.spec-paints,
+.spec-roles,
+.spec-sizes,
+.spec-logos {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spec-paints {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.spec-paints li {
+  display: grid;
+  align-content: end;
+  min-height: 7rem;
+  padding: 1rem;
+}
+
+.spec-section small {
+  display: block;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-small);
+}
+
+.spec-label {
+  margin: 0 0 0.75rem;
+  font: 600 var(--ds-text-body) / 1.3 var(--ds-font-display);
+}
+
+/* Light and dark, side by side */
+.spec-themes {
+  display: grid;
+  gap: 1rem;
+}
+
+.spec-theme {
+  display: grid;
+  align-content: start;
+  gap: 2rem;
+  min-width: 0;
+  padding: 1.5rem 1rem;
+  border: 1px solid var(--ds-line);
+  border-radius: 0.5rem;
+  background: var(--ds-ground);
+  color: var(--ds-text);
+}
+
+.spec-roles {
+  gap: 0.75rem;
+}
+
+.spec-roles li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.spec-roles span {
+  height: 3rem;
+  border: 1px solid var(--ds-line-control);
+  border-radius: 0.25rem;
+}
+
+.spec-roles code {
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-small);
+}
+
+.spec-sizes li {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--ds-line);
+}
+
+.spec-states {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1.5rem 1rem;
+  margin: 0;
+}
+
+.spec-states dt {
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-small);
+}
+
+.spec-states dd {
+  margin: 0;
+}
+
+.spec-disabled {
+  color: var(--ds-neutral-text);
+}
+
+/* The same rules as :hover and :focus-visible in type.css, held still */
+.ds-link.is-hover {
+  text-decoration-thickness: 3px;
+}
+
+.is-focus {
+  outline: 3px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+
+.spec-tones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.spec-tones span {
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
+  font-size: var(--ds-text-small);
+  font-weight: 700;
+}
+
+.spec-switch {
+  display: grid;
+  place-items: center;
+  height: 12rem;
+  background: var(--ds-brand-green);
+  color: var(--ds-on-green);
+}
+
+.spec-logos {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem 1rem;
+}
+
+.spec-logo {
+  display: grid;
+  place-items: center;
+  height: 12rem;
+  margin-bottom: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--ds-line);
+}
+
+.spec-logo img {
+  max-width: 100%;
+  height: 8.5rem;
+  object-fit: contain;
+}
+
+.spec-logo--white {
+  background: #ffffff;
+}
+
+.spec-logo--green {
+  background: var(--ds-brand-green);
+}
+
+.spec-logo--orange {
+  background: var(--ds-brand-orange);
+}
+
+.spec-logo--none {
+  background: var(--ds-sunken);
+}
+
+@media (min-width: 48rem) {
+  .spec-hero .spec-container {
+    grid-template-columns: 1fr auto;
+  }
+
+  .spec-hero img {
+    width: min(42vw, 34rem);
+  }
+
+  .spec-paints,
+  .spec-themes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .spec-logos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .spec-theme {
+    padding: 2rem;
+  }
+
+  .spec-sizes li {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+@media (min-width: 64rem) {
+  .spec-paints {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+}
