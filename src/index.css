@@ -1,3 +1,10 @@
+/* A width includes its padding, so nothing grows past the edge of a phone */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root {
   /* The old names now point at the design system: src/styles/tokens.css */
   --text: var(--ds-text);

@@ -137,6 +137,11 @@
   margin: 27px 0;
 }
 
+/* Lets the text and map shrink to fit a phone */
+.contact-detail > div:last-child {
+  min-width: 0;
+}
+
 .contact-icon {
   flex: 0 0 45px;
   width: 45px;
@@ -319,7 +324,7 @@
   }
 
   .contact-main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 45px;
     padding: 60px 0;
   }
