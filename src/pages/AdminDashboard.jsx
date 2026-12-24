@@ -40,7 +40,7 @@ const navigation = [
 ]
 
 const initialBusiness = {
-  name: 'Lisha Agrovita Agrovet',
+  name: 'Lisha Agrovet',
   activity: 'Agricultural and veterinary supplies',
   location: 'Tala, Machakos County, Kenya',
   address: 'P8P9+48R, Kisukioni Road, Tala, Machakos County, Kenya',
@@ -1308,7 +1308,7 @@ export default function AdminDashboard() {
           <div className="admin-brand-mark">L</div>
           <div>
             <strong>LISHA</strong>
-            <span>AGROVITA ADMIN</span>
+            <span>AGROVET ADMIN</span>
           </div>
         </div>
 

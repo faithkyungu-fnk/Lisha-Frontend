@@ -65,7 +65,7 @@ export default function Settings({ theme, toggleTheme }) {
         <header className="settings-heading">
           <span>ACCOUNT PREFERENCES</span>
           <h1>Settings</h1>
-          <p>Manage your Lisha Agrovita Agrovet account and application preferences.</p>
+          <p>Manage your Lisha Agrovet account and application preferences.</p>
         </header>
 
         <section className="settings-panel">
@@ -82,7 +82,7 @@ export default function Settings({ theme, toggleTheme }) {
               {(user?.full_name || user?.email || 'U').charAt(0).toUpperCase()}
             </div>
             <div className="settings-account-details">
-              <strong>{user?.full_name || 'Lisha Agrovita Agrovet user'}</strong>
+              <strong>{user?.full_name || 'Lisha Agrovet user'}</strong>
               <span>{user?.email || user?.phone || 'Account contact not available'}</span>
               <span className="settings-role">
                 {user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : 'User'} account
@@ -134,7 +134,7 @@ export default function Settings({ theme, toggleTheme }) {
             </div>
           </div>
 
-          <div className="settings-logout-row" style={{ marginBottom: '18px', paddingBottom: '18px', borderBottom: '1px solid #e7ece7' }}>
+          <div className="settings-logout-row" style={{ marginBottom: '18px', paddingBottom: '18px', borderBottom: '1px solid var(--ds-line)' }}>
             <div>
               <strong>Password reset</strong>
               <p>
@@ -147,7 +147,7 @@ export default function Settings({ theme, toggleTheme }) {
               <button
                 type="button"
                 className="settings-logout-button"
-                style={{ background: '#245b38', borderColor: '#245b38' }}
+                style={{ background: 'var(--ds-action)', borderColor: 'var(--ds-action)', color: 'var(--ds-on-action)' }}
                 onClick={handleSendPasswordReset}
                 disabled={resetSending}
               >
@@ -157,19 +157,19 @@ export default function Settings({ theme, toggleTheme }) {
               <Link
                 to="/forgot-password"
                 className="settings-logout-button"
-                style={{ background: '#245b38', borderColor: '#245b38', textDecoration: 'none' }}
+                style={{ background: 'var(--ds-action)', borderColor: 'var(--ds-action)', color: 'var(--ds-on-action)', textDecoration: 'none' }}
               >
                 Reset password
               </Link>
             )}
           </div>
 
-          {resetMessage && <p className="settings-footnote" role="status" style={{ color: '#1f5c35', fontWeight: 600 }}>{resetMessage}</p>}
+          {resetMessage && <p className="settings-footnote" role="status" style={{ color: 'var(--ds-success-text)', fontWeight: 600 }}>{resetMessage}</p>}
           {resetError && <p className="settings-error" role="alert">{resetError}</p>}
 
           <div className="settings-logout-row">
             <div>
-              <strong>Sign out of Lisha Agrovita Agrovet</strong>
+              <strong>Sign out of Lisha Agrovet</strong>
               <p>You will need to sign in again to access your account.</p>
             </div>
             <button

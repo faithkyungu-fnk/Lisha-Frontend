@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 20px;
   min-width: 0;
-  color: var(--text-primary, #1f2937);
+  color: var(--text-primary, var(--ds-text));
 }
 
 .vet-page-heading,
@@ -22,18 +22,18 @@
 .vet-page-heading h2 {
   margin: 4px 0;
   font-size: 1.55rem;
-  font-weight: 700;
+  font-weight: var(--ds-weight-heading);
 }
 
 .vet-page-heading p,
 .vet-section-heading p {
   margin: 4px 0 0;
-  color: var(--text-secondary, #6b7280);
+  color: var(--text-secondary, var(--ds-text-muted));
   font-size: 0.88rem;
 }
 
 .vet-eyebrow {
-  color: var(--text-secondary, #6b7280);
+  color: var(--text-secondary, var(--ds-text-muted));
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -48,10 +48,10 @@
   gap: 8px;
   min-height: 38px;
   padding: 8px 13px;
-  border: 1px solid var(--border-color, #e5e7eb);
+  border: 1px solid var(--border-color, var(--ds-line));
   border-radius: 8px;
-  background: var(--surface, #fff);
-  color: var(--text-primary, #1f2937);
+  background: var(--surface, var(--ds-surface));
+  color: var(--text-primary, var(--ds-text));
   font: inherit;
   font-size: 0.82rem;
   font-weight: 600;
@@ -66,28 +66,28 @@
 }
 
 .vet-button--primary {
-  border-color: #176b45;
-  background: #176b45;
-  color: #fff;
+  border-color: var(--ds-action);
+  background: var(--ds-action);
+  color: var(--ds-on-action);
 }
 
 .vet-button--primary:hover:not(:disabled) {
-  background: #125638;
+  background: var(--ds-action-hover);
 }
 
 .vet-button--secondary:hover:not(:disabled),
 .vet-pagination button:hover:not(:disabled) {
-  background: var(--surface-hover, #f3f4f6);
+  background: var(--surface-hover, var(--ds-neutral-bg));
 }
 
 .vet-button--danger {
-  border-color: #efcaca;
-  color: #b42318;
-  background: #fff;
+  border-color: var(--ds-line);
+  color: var(--ds-danger-text);
+  background: var(--ds-surface);
 }
 
 .vet-button--danger:hover:not(:disabled) {
-  background: #fff1f0;
+  background: var(--ds-danger-bg);
 }
 
 .vet-icon-button {
@@ -106,9 +106,9 @@
 .vet-list-panel,
 .vet-detail,
 .vet-info-card {
-  border: 1px solid var(--border-color, #e5e7eb);
+  border: 1px solid var(--border-color, var(--ds-line));
   border-radius: 11px;
-  background: var(--surface, #fff);
+  background: var(--surface, var(--ds-surface));
 }
 
 .vet-summary > div {
@@ -120,7 +120,7 @@
 
 .vet-summary span,
 .vet-info-card span {
-  color: var(--text-secondary, #6b7280);
+  color: var(--text-secondary, var(--ds-text-muted));
   font-size: 0.76rem;
 }
 
@@ -141,10 +141,10 @@
   gap: 9px;
   min-width: 0;
   padding: 0 12px;
-  border: 1px solid var(--border-color, #e5e7eb);
+  border: 1px solid var(--border-color, var(--ds-line));
   border-radius: 8px;
-  background: var(--surface, #fff);
-  color: var(--text-secondary, #6b7280);
+  background: var(--surface, var(--ds-surface));
+  color: var(--text-secondary, var(--ds-text-muted));
 }
 
 .vet-search input {
@@ -153,7 +153,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--text-primary, #1f2937);
+  color: var(--text-primary, var(--ds-text));
   font: inherit;
   font-size: 0.85rem;
 }
@@ -164,10 +164,10 @@
 .vet-form textarea {
   min-height: 40px;
   padding: 8px 10px;
-  border: 1px solid var(--border-color, #d1d5db);
+  border: 1px solid var(--border-color, var(--ds-line));
   border-radius: 7px;
-  background: var(--surface, #fff);
-  color: var(--text-primary, #1f2937);
+  background: var(--surface, var(--ds-surface));
+  color: var(--text-primary, var(--ds-text));
   font: inherit;
   font-size: 0.85rem;
 }
@@ -201,7 +201,7 @@
   width: 100%;
   padding: 14px;
   border: 0;
-  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  border-bottom: 1px solid var(--border-color, var(--ds-line));
   background: transparent;
   color: inherit;
   text-align: left;
@@ -214,7 +214,7 @@
 
 .vet-booking-card:hover,
 .vet-booking-card.is-selected {
-  background: var(--surface-hover, #f8faf9);
+  background: var(--surface-hover, var(--ds-quiet));
 }
 
 .vet-booking-card.is-selected {
@@ -226,13 +226,13 @@
 }
 
 .vet-booking-card > span:not(.vet-status) {
-  color: var(--text-secondary, #6b7280);
+  color: var(--text-secondary, var(--ds-text-muted));
   font-size: 0.8rem;
 }
 
 .vet-booking-id,
 .vet-booking-card__meta {
-  color: var(--text-secondary, #6b7280);
+  color: var(--text-secondary, var(--ds-text-muted));
   font-size: 0.72rem;
 }
 
@@ -254,43 +254,43 @@
   width: fit-content;
   padding: 4px 8px;
   border-radius: 20px;
-  background: #f3f4f6;
-  color: #4b5563;
+  background: var(--ds-neutral-bg);
+  color: var(--ds-text-muted);
   font-size: 0.68rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .vet-status--requested {
-  background: #fff5df;
-  color: #946200;
+  background: var(--ds-warning-bg);
+  color: var(--ds-warning-text);
 }
 
 .vet-status--confirmed {
-  background: #e8f2ff;
-  color: #1757a6;
+  background: var(--ds-info-bg);
+  color: var(--ds-info-text);
 }
 
 .vet-status--in_progress {
-  background: #e9e8ff;
-  color: #5145a5;
+  background: var(--ds-info-bg);
+  color: var(--ds-info-text);
 }
 
 .vet-status--completed {
-  background: #e7f5ec;
-  color: #176b45;
+  background: var(--ds-sunken);
+  color: var(--ds-link);
 }
 
 .vet-status--cancelled,
 .vet-status--rejected {
-  background: #fcebea;
-  color: #a52a24;
+  background: var(--ds-danger-bg);
+  color: var(--ds-danger-text);
 }
 
 .vet-pagination {
   padding: 11px 13px;
-  border-top: 1px solid var(--border-color, #e5e7eb);
-  color: var(--text-secondary, #6b7280);
+  border-top: 1px solid var(--border-color, var(--ds-line));
+  color: var(--text-secondary, var(--ds-text-muted));
   font-size: 0.75rem;
 }
 
@@ -333,7 +333,7 @@
   flex-direction: column;
   gap: 6px;
   padding: 12px;
-  background: var(--surface-subtle, #fafafa);
+  background: var(--surface-subtle, var(--ds-quiet));
 }
 
 .vet-info-card strong {
@@ -344,7 +344,7 @@
 .vet-info-card small,
 .vet-muted,
 .vet-help-text {
-  color: var(--text-secondary, #6b7280);
+  color: var(--text-secondary, var(--ds-text-muted));
   font-size: 0.75rem;
 }
 
@@ -353,7 +353,7 @@
   flex-direction: column;
   gap: 12px;
   padding-top: 16px;
-  border-top: 1px solid var(--border-color, #e5e7eb);
+  border-top: 1px solid var(--border-color, var(--ds-line));
 }
 
 .vet-detail__section h4 {
@@ -363,11 +363,11 @@
 
 .vet-section-heading {
   align-items: flex-start;
-  color: var(--text-secondary, #6b7280);
+  color: var(--text-secondary, var(--ds-text-muted));
 }
 
 .vet-section-heading h4 {
-  color: var(--text-primary, #1f2937);
+  color: var(--text-primary, var(--ds-text));
 }
 
 .vet-description-list {
@@ -384,7 +384,7 @@
 }
 
 .vet-description-list dt {
-  color: var(--text-secondary, #6b7280);
+  color: var(--text-secondary, var(--ds-text-muted));
   font-size: 0.77rem;
 }
 
@@ -426,7 +426,7 @@
 
 .vet-form-footer small {
   margin-right: auto;
-  color: var(--text-secondary, #6b7280);
+  color: var(--text-secondary, var(--ds-text-muted));
   font-size: 0.72rem;
 }
 
@@ -456,7 +456,7 @@
   height: 8px;
   margin-top: 5px;
   border-radius: 50%;
-  background: #176b45;
+  background: var(--ds-brand-green);
 }
 
 .vet-timeline strong {
@@ -465,12 +465,12 @@
 
 .vet-timeline p {
   margin: 4px 0;
-  color: var(--text-secondary, #6b7280);
+  color: var(--text-secondary, var(--ds-text-muted));
   font-size: 0.76rem;
 }
 
 .vet-timeline small {
-  color: var(--text-secondary, #6b7280);
+  color: var(--text-secondary, var(--ds-text-muted));
   font-size: 0.69rem;
 }
 
@@ -485,15 +485,15 @@
 }
 
 .vet-message--error {
-  border-color: #f0c7c4;
-  background: #fff4f3;
-  color: #a52a24;
+  border-color: var(--ds-line);
+  background: var(--ds-danger-bg);
+  color: var(--ds-danger-text);
 }
 
 .vet-message--success {
-  border-color: #c8e7d3;
-  background: #effaf3;
-  color: #176b45;
+  border-color: var(--ds-line);
+  background: var(--ds-quiet);
+  color: var(--ds-link);
 }
 
 .vet-loading,
@@ -506,14 +506,14 @@
   gap: 10px;
   min-height: 220px;
   padding: 24px;
-  color: var(--text-secondary, #6b7280);
+  color: var(--text-secondary, var(--ds-text-muted));
   text-align: center;
 }
 
 .vet-empty h3,
 .vet-detail--placeholder h3 {
   margin: 0;
-  color: var(--text-primary, #1f2937);
+  color: var(--text-primary, var(--ds-text));
   font-size: 0.95rem;
 }
 

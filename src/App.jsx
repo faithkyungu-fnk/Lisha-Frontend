@@ -7,6 +7,7 @@ import {
 } from 'react-router-dom'
 
 import Navbar from './components/Navbar'
+import { revealTheme } from './components/ui/revealTheme'
 
 import ProtectedRoute from './routes/ProtectedRoute'
 import { CartProvider } from './context/CartContext'
@@ -133,9 +134,13 @@ function App() {
     localStorage.setItem('lisha-theme', theme)
   }, [theme])
 
-  const toggleTheme = () => {
-    setTheme((currentTheme) =>
-      currentTheme === 'light' ? 'dark' : 'light'
+  const toggleTheme = (event) => {
+    revealTheme(
+      () =>
+        setTheme((currentTheme) =>
+          currentTheme === 'light' ? 'dark' : 'light'
+        ),
+      event?.currentTarget
     )
   }
 

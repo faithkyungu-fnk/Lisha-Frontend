@@ -1,5 +1,5 @@
 .staff-layout {
-  --staff-green: #245b3b;
+  --staff-green: var(--ds-link);
 }
 
 .staff-layout .admin-profile {
@@ -21,8 +21,8 @@
   padding: 0 11px;
   border: 1px solid var(--admin-border);
   border-radius: 7px;
-  background: white;
-  color: #526157;
+  background: var(--ds-surface);
+  color: var(--ds-text-muted);
   font: inherit;
   font-size: 11px;
   font-weight: 700;
@@ -58,7 +58,7 @@
   margin: 9px 0 7px;
   color: var(--admin-text);
   font-size: clamp(23px, 3vw, 29px);
-  font-weight: 750;
+  font-weight: var(--ds-weight-heading);
 }
 
 .staff-welcome p,
@@ -74,7 +74,7 @@
   border: 1px solid var(--admin-border);
   border-radius: 20px;
   color: var(--admin-green);
-  background: white;
+  background: var(--ds-surface);
   font-size: 11px;
   font-weight: 700;
 }
@@ -95,7 +95,7 @@
   padding: 21px;
   border: 1px solid var(--admin-border);
   border-radius: 11px;
-  background: white;
+  background: var(--ds-surface);
   box-shadow: 0 2px 8px #173d2906;
 }
 
@@ -119,10 +119,10 @@
   min-height: 34px;
   margin-top: 5px;
   padding: 0 11px;
-  border: 1px solid #cbd9cd;
+  border: 1px solid var(--ds-line);
   border-radius: 6px;
   color: var(--admin-green-dark);
-  background: #edf4ee;
+  background: var(--ds-quiet);
   font: inherit;
   font-size: 10px;
   font-weight: 700;
@@ -134,7 +134,7 @@
   padding: 21px;
   border: 1px solid var(--admin-border);
   border-radius: 11px;
-  background: white;
+  background: var(--ds-surface);
   box-shadow: 0 2px 8px #173d2906;
 }
 
@@ -219,7 +219,7 @@
 
 .staff-primary-button {
   border: 0;
-  color: white;
+  color: var(--ds-on-action);
   background: var(--admin-green);
 }
 
@@ -229,8 +229,8 @@
 
 .staff-secondary-button {
   border: 1px solid var(--admin-border);
-  color: #526157;
-  background: white;
+  color: var(--ds-text-muted);
+  background: var(--ds-surface);
 }
 
 .staff-primary-button:disabled,
@@ -272,7 +272,7 @@
   border: 1px solid var(--admin-border);
   border-radius: 7px;
   color: var(--admin-muted);
-  background: #f8faf8;
+  background: var(--ds-quiet);
 }
 
 .staff-search:focus-within {
@@ -305,8 +305,8 @@
   padding: 0 9px;
   border: 1px solid var(--admin-border);
   border-radius: 7px;
-  color: #526157;
-  background: white;
+  color: var(--ds-text-muted);
+  background: var(--ds-surface);
   font: inherit;
   font-size: 10px;
 }
@@ -327,7 +327,7 @@
   padding: 12px 10px;
   border-bottom: 1px solid var(--admin-border);
   color: var(--admin-muted);
-  background: #f8faf8;
+  background: var(--ds-quiet);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.4px;
@@ -337,7 +337,7 @@
 .staff-table td {
   padding: 13px 10px;
   border-bottom: 1px solid var(--admin-border);
-  color: #526157;
+  color: var(--ds-text-muted);
   font-size: 10px;
   vertical-align: middle;
 }
@@ -372,34 +372,34 @@
   min-height: 23px;
   padding: 0 8px;
   border-radius: 20px;
-  color: #58645b;
-  background: #eef1ee;
+  color: var(--ds-text-muted);
+  background: var(--ds-quiet);
   font-size: 9px;
   font-weight: 700;
 }
 
 .staff-status-paid,
 .staff-status-collected {
-  color: #23633b;
-  background: #e8f4eb;
+  color: var(--ds-link);
+  background: var(--ds-sunken);
 }
 
 .staff-status-ready_for_collection {
-  color: #785713;
-  background: #fff3d7;
+  color: var(--ds-warning-text);
+  background: var(--ds-warning-bg);
 }
 
 .staff-status-pending_payment,
 .staff-status-awaiting_payment {
-  color: #8a6517;
-  background: #fff4dc;
+  color: var(--ds-warning-text);
+  background: var(--ds-warning-bg);
 }
 
 .staff-status-payment_failed,
 .staff-status-cancelled,
 .staff-status-expired {
-  color: #9b3838;
-  background: #faeaea;
+  color: var(--ds-danger-text);
+  background: var(--ds-danger-bg);
 }
 
 .staff-view-button {
@@ -411,7 +411,7 @@
   border: 1px solid var(--admin-border);
   border-radius: 6px;
   color: var(--admin-green);
-  background: white;
+  background: var(--ds-surface);
   font: inherit;
   font-size: 10px;
   font-weight: 700;
@@ -465,8 +465,8 @@
 
 .staff-error,
 .staff-inline-error {
-  color: #963c3c;
-  background: #fff0f0;
+  color: var(--ds-danger-text);
+  background: var(--ds-danger-bg);
 }
 
 .staff-error button {
@@ -480,8 +480,8 @@
 }
 
 .staff-notice {
-  color: #23633b;
-  background: #e8f4eb;
+  color: var(--ds-link);
+  background: var(--ds-sunken);
 }
 
 .staff-notice button {
@@ -523,7 +523,7 @@
   flex-direction: column;
   width: min(540px, 100%);
   height: 100%;
-  background: white;
+  background: var(--ds-surface);
   box-shadow: -12px 0 35px #0002;
 }
 
@@ -550,7 +550,7 @@
   border: 1px solid var(--admin-border);
   border-radius: 7px;
   color: var(--admin-muted);
-  background: white;
+  background: var(--ds-surface);
   cursor: pointer;
 }
 
@@ -664,8 +664,8 @@
   margin: 15px 0;
   padding: 13px;
   border-radius: 8px;
-  color: #23633b;
-  background: #e8f4eb;
+  color: var(--ds-link);
+  background: var(--ds-sunken);
 }
 
 .staff-collection-audit div {
@@ -679,7 +679,7 @@
 }
 
 .staff-collection-audit span {
-  color: #52715b;
+  color: var(--ds-text-muted);
   font-size: 9px;
 }
 
@@ -740,7 +740,7 @@
     place-items: center;
     margin-left: auto;
     border: 0;
-    color: white;
+    color: var(--ds-on-green);
     background: transparent;
   }
 

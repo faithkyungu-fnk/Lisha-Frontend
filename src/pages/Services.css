@@ -1,12 +1,12 @@
 
 .services-page {
-  --services-green: #245b38;
-  --services-dark: #193c29;
-  --services-lime: #dce9bd;
-  --services-cream: #faf9f3;
-  --services-muted: #657267;
-  color: #25372b;
-  background: #fff;
+  --services-green: var(--ds-link);
+  --services-dark: var(--ds-text);
+  --services-lime: var(--ds-leaf);
+  --services-cream: var(--ds-quiet);
+  --services-muted: var(--ds-text-muted);
+  color: var(--ds-text);
+  background: var(--ds-surface);
   overflow: hidden;
 }
 
@@ -80,18 +80,18 @@
 }
 
 .services-button.primary {
-  background: var(--services-green);
-  color: #fff;
+  background: var(--ds-action);
+  color: var(--ds-on-action);
 }
 
 .services-button.primary:hover {
-  background: var(--services-dark);
+  background: var(--ds-action-hover);
 }
 
 .services-button.secondary {
-  border: 1px solid #d9e2d7;
+  border: 1px solid var(--ds-line);
   color: var(--services-green);
-  background: #fff;
+  background: var(--ds-surface);
 }
 
 .services-location {
@@ -99,7 +99,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #68776a;
+  color: var(--ds-text-muted);
   font-size: 0.87rem;
 }
 
@@ -131,7 +131,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #fff;
+  background: var(--ds-surface);
   color: var(--services-dark);
   border-radius: 6px;
   font-size: 0.85rem;
@@ -143,7 +143,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #80a64b;
+  background: var(--ds-brand-green);
 }
 
 .services-intro {
@@ -178,7 +178,7 @@
   align-items: center;
   gap: 65px;
   padding: 48px 0;
-  border-bottom: 1px solid #e9eee7;
+  border-bottom: 1px solid var(--ds-line);
 }
 
 .service-card:last-child {
@@ -222,7 +222,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #fff;
+  background: var(--ds-surface);
   color: var(--services-green);
   font-size: 0.88rem;
   font-weight: 800;
@@ -231,7 +231,7 @@
 .service-tag {
   display: inline-block;
   margin-bottom: 14px;
-  color: #718b4c;
+  color: var(--ds-link);
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 1px;
@@ -265,7 +265,7 @@
   display: flex;
   align-items: flex-start;
   gap: 11px;
-  color: #405347;
+  color: var(--ds-text-muted);
   font-size: 0.93rem;
   line-height: 1.5;
 }
@@ -277,7 +277,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #edf3e5;
+  background: var(--ds-sunken);
   color: var(--services-green);
   font-size: 0.75rem;
   font-weight: 900;
@@ -294,7 +294,7 @@
 }
 
 .service-link:hover {
-  color: #72913e;
+  color: var(--ds-link);
 }
 
 .service-link span {
@@ -311,7 +311,7 @@
   margin: 0 auto 75px;
   padding: 48px 52px;
   border-radius: 12px;
-  background: #eef3e7;
+  background: var(--ds-sunken);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -335,12 +335,12 @@
 
 .cta-button {
   flex-shrink: 0;
-  color: #fff;
-  background: var(--services-green);
+  color: var(--ds-on-action);
+  background: var(--ds-action);
 }
 
 .cta-button:hover {
-  background: var(--services-dark);
+  background: var(--ds-action-hover);
 }
 
 @media (max-width: 850px) {
