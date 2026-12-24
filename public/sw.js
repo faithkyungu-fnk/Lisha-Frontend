@@ -1,6 +1,6 @@
-const SHELL_CACHE = 'lisha-shell-v1'
+const SHELL_CACHE = 'lisha-shell-v2'
 const IMAGE_CACHE = 'lisha-images-v1'
-const SHELL_URLS = ['/', '/index.html', '/lisha-logo.png', '/favicon.svg']
+const SHELL_URLS = ['/', '/index.html', '/brand/logo-on-white.svg', '/brand/tab-icon.svg']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
