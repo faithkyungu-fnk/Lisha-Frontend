@@ -1,7 +1,7 @@
 
 .faq-page {
-  background: #fffdf8;
-  color: #293d2e;
+  background: var(--ds-ground);
+  color: var(--ds-text);
   min-height: 70vh;
   font-family: inherit;
   line-height: 1.5;
@@ -12,7 +12,7 @@
     linear-gradient(100deg, rgba(24, 54, 31, 0.92), rgba(42, 77, 44, 0.80)),
     url('/images/services/farmer-training.jpg') center 42% / cover;
   padding: 70px 5%;
-  color: white;
+  color: var(--ds-on-green);
   text-align: center;
 }
 
@@ -23,7 +23,7 @@
 
 .faq-eyebrow {
   display: inline-block;
-  color: #87a66c;
+  color: var(--ds-link);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 1.8px;
@@ -31,7 +31,7 @@
 }
 
 .faq-hero .faq-eyebrow {
-  color: #d3e4c2;
+  color: var(--ds-on-green-muted);
 }
 
 .faq-hero h1 {
@@ -44,7 +44,7 @@
 .faq-hero p {
   max-width: 540px;
   margin: 0 auto;
-  color: #e4ebdf;
+  color: var(--ds-on-green-muted);
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -55,11 +55,11 @@
   gap: 12px;
   max-width: 560px;
   margin: 28px auto 0;
-  background: white;
+  background: var(--ds-surface);
   border-radius: 8px;
   padding: 0 16px;
   min-height: 52px;
-  color: #66805b;
+  color: var(--ds-text-muted);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
@@ -71,7 +71,7 @@
   border: none;
   outline: none;
   width: 100%;
-  color: #293d2e;
+  color: var(--ds-text);
   background: transparent;
   font: inherit;
   font-size: 0.9rem;
@@ -93,9 +93,9 @@
 
 .faq-categories button {
   padding: 9px 16px;
-  border: 1px solid #dfe7d8;
-  background: white;
-  color: #536a52;
+  border: 1px solid var(--ds-line);
+  background: var(--ds-surface);
+  color: var(--ds-text-muted);
   border-radius: 28px;
   font: inherit;
   font-size: 0.84rem;
@@ -105,14 +105,14 @@
 }
 
 .faq-categories button:hover {
-  border-color: #76965d;
-  color: #315d39;
+  border-color: var(--ds-line-control);
+  color: var(--ds-link);
 }
 
 .faq-categories button.active {
-  background: #315d39;
-  border-color: #315d39;
-  color: white;
+  background: var(--ds-action);
+  border-color: var(--ds-action);
+  color: var(--ds-on-action);
 }
 
 .faq-group {
@@ -122,18 +122,18 @@
 .faq-group h3 {
   font-size: 1.18rem;
   margin: 0 0 14px;
-  color: #315d39;
+  color: var(--ds-link);
   font-weight: 800;
   letter-spacing: 0.2px;
 }
 
 .faq-list {
-  border-top: 1px solid #e8ecdf;
+  border-top: 1px solid var(--ds-line);
 }
 
 .faq-item {
-  border-bottom: 1px solid #e8ecdf;
-  background: white;
+  border-bottom: 1px solid var(--ds-line);
+  background: var(--ds-surface);
   padding: 0 16px;
 }
 
@@ -143,7 +143,7 @@
   padding: 14px 20px;
   border: none;
   background: transparent;
-  color: #293d2e;
+  color: var(--ds-text);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -157,15 +157,15 @@
 }
 
 .faq-question:hover {
-  color: #3b6636;
+  color: var(--ds-link);
 }
 
 .faq-toggle {
   flex: 0 0 28px;
   height: 28px;
   border-radius: 50%;
-  background: #edf3e6;
-  color: #557747;
+  background: var(--ds-sunken);
+  color: var(--ds-link);
   display: grid;
   place-items: center;
   font-size: 1.2rem;
@@ -174,8 +174,8 @@
 }
 
 .faq-item.open .faq-toggle {
-  background: #315d39;
-  color: white;
+  background: var(--ds-brand-green);
+  color: var(--ds-on-green);
 }
 
 .faq-answer {
@@ -183,7 +183,7 @@
 }
 
 .faq-answer p {
-  color: #55665a;
+  color: var(--ds-text-muted);
   font-size: 0.94rem;
   line-height: 1.6;
   margin: 0;
@@ -192,7 +192,7 @@
 .faq-empty {
   padding: 38px 20px;
   text-align: center;
-  background: #f3f6ee;
+  background: var(--ds-quiet);
   border-radius: 12px;
 }
 
@@ -201,13 +201,13 @@
 }
 
 .faq-empty p {
-  color: #718075;
+  color: var(--ds-text-muted);
 }
 
 .faq-empty button {
   margin-top: 12px;
-  background: #315d39;
-  color: white;
+  background: var(--ds-action);
+  color: var(--ds-on-action);
   border: none;
   padding: 12px 22px;
   border-radius: 7px;
@@ -217,7 +217,7 @@
 }
 
 .faq-cta {
-  background: #f0f4e9;
+  background: var(--ds-quiet);
   padding: 50px max(4%, calc((100% - 1024px) / 2));
   display: flex;
   justify-content: space-between;
@@ -232,7 +232,7 @@
 
 .faq-cta p {
   max-width: 540px;
-  color: #55665a;
+  color: var(--ds-text-muted);
   line-height: 1.6;
   margin: 0;
   font-size: 1rem;
@@ -252,8 +252,8 @@
   justify-content: center;
   padding: 14px 20px;
   border-radius: 7px;
-  background: #315d39;
-  color: white;
+  background: var(--ds-action);
+  color: var(--ds-on-action);
   font-weight: 700;
   font-size: 1rem;
   text-decoration: none;
@@ -261,12 +261,12 @@
 }
 
 .faq-whatsapp-button:hover {
-  background: #24492c;
+  background: var(--ds-action-hover);
   transform: translateY(-2px);
 }
 
 .faq-contact-link {
-  color: #496c3e;
+  color: var(--ds-link);
   font-weight: 700;
   text-decoration: none;
 }

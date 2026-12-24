@@ -1,18 +1,19 @@
 :root {
-  --text: #243b2b;
-  --text-h: #123d2b;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #247b43;
-  --accent-bg: rgba(36, 123, 67, 0.1);
-  --accent-border: rgba(36, 123, 67, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
+  /* The old names now point at the design system: src/styles/tokens.css */
+  --text: var(--ds-text);
+  --text-h: var(--ds-text);
+  --bg: var(--ds-ground);
+  --border: var(--ds-line);
+  --code-bg: var(--ds-sunken);
+  --accent: var(--ds-link);
+  --accent-bg: var(--ds-sunken);
+  --accent-border: var(--ds-line-control);
+  --social-bg: var(--ds-sunken);
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans: var(--ds-font-body);
+  --heading: var(--ds-font-display);
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
@@ -31,15 +32,6 @@
 }
 
 :root[data-theme='dark'] {
-  --text: #dce8dd;
-  --text-h: #f0f5f0;
-  --bg: #101a14;
-  --border: #304536;
-  --code-bg: #1b2a20;
-  --accent: #79c58b;
-  --accent-bg: rgba(121, 197, 139, 0.15);
-  --accent-border: rgba(121, 197, 139, 0.5);
-  --social-bg: rgba(27, 42, 32, 0.5);
   --shadow:
     rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
 }
@@ -61,10 +53,33 @@ body {
 }
 
 h1,
-h2 {
+h2,
+h3,
+h4,
+button {
   font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+}
+
+input,
+select,
+textarea {
+  font-family: var(--sans);
+}
+
+a {
+  color: var(--ds-link);
+}
+
+h1,
+h2 {
+  font-weight: var(--ds-weight-heading);
+  /* Takes the colour of its section, so it stays readable on dark ones */
+  color: inherit;
+}
+
+h3,
+h4 {
+  font-weight: var(--ds-weight-title);
 }
 
 h1 {

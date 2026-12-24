@@ -1,5 +1,5 @@
 .about-page {
-  color: var(--text-color, #243b2b);
+  color: var(--text-color, var(--ds-text));
 }
 
 .about-page img {
@@ -24,20 +24,20 @@
   font-size: clamp(2.5rem, 5vw, 4.4rem);
   line-height: 1.08;
   margin: 18px 0;
-  color: var(--heading-color, #123d2b);
+  color: var(--heading-color, var(--ds-text));
 }
 
 .about-hero-content p,
 .about-story-content p,
 .about-support-content p {
   line-height: 1.8;
-  color: var(--text-muted, #657568);
+  color: var(--text-muted, var(--ds-text-muted));
   margin-bottom: 17px;
 }
 
 .about-eyebrow {
   display: inline-block;
-  color: #247b43;
+  color: var(--ds-link);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 2px;
@@ -57,8 +57,8 @@
   margin-top: 15px;
   padding: 14px 23px;
   border-radius: 7px;
-  background: #247b43;
-  color: white;
+  background: var(--ds-action);
+  color: var(--ds-on-action);
   text-decoration: none;
   font-weight: 700;
 }
@@ -70,7 +70,7 @@
 .about-story-content h2,
 .about-section-heading h2,
 .about-support-content h2 {
-  color: var(--heading-color, #123d2b);
+  color: var(--heading-color, var(--ds-text));
   font-size: clamp(2rem, 3.5vw, 3rem);
   line-height: 1.15;
   margin: 15px 0 20px;
@@ -78,7 +78,7 @@
 
 .about-focus {
   padding: 75px 4%;
-  background: var(--surface-color, #f5f7f1);
+  background: var(--surface-color, var(--ds-quiet));
 }
 
 .about-section-heading {
@@ -89,7 +89,7 @@
 
 .about-section-heading p {
   line-height: 1.7;
-  color: var(--text-muted, #657568);
+  color: var(--text-muted, var(--ds-text-muted));
 }
 
 .about-focus-grid {
@@ -102,9 +102,9 @@
 
 .about-focus-card {
   overflow: hidden;
-  background: var(--card-background, white);
+  background: var(--card-background, var(--ds-surface));
   border-radius: 14px;
-  border: 1px solid var(--border-color, #e5eae2);
+  border: 1px solid var(--border-color, var(--ds-line));
 }
 
 .about-focus-image {
@@ -117,17 +117,17 @@
 }
 
 .about-focus-content > span {
-  color: #d6a928;
+  color: var(--ds-warning-text);
   font-weight: 800;
 }
 
 .about-focus-content h3 {
-  color: var(--heading-color, #123d2b);
+  color: var(--heading-color, var(--ds-text));
   margin: 12px 0;
 }
 
 .about-focus-content p {
-  color: var(--text-muted, #657568);
+  color: var(--text-muted, var(--ds-text-muted));
   line-height: 1.7;
   font-size: 0.95rem;
 }
@@ -139,12 +139,12 @@
 .about-support-content ul {
   padding-left: 20px;
   line-height: 2;
-  color: var(--text-muted, #657568);
+  color: var(--text-muted, var(--ds-text-muted));
   margin: 20px 0;
 }
 
 .about-text-link {
-  color: #247b43;
+  color: var(--ds-link);
   font-weight: 800;
   text-decoration: none;
 }
@@ -152,12 +152,12 @@
 .about-promise {
   padding: 75px 5%;
   text-align: center;
-  background: #123d2b;
-  color: white;
+  background: var(--ds-ink);
+  color: var(--ds-on-green);
 }
 
 .about-promise .about-eyebrow {
-  color: #f5c842;
+  color: var(--ds-maize);
 }
 
 .about-promise h2 {
@@ -171,12 +171,12 @@
   max-width: 650px;
   margin: auto;
   line-height: 1.8;
-  color: #e1e9df;
+  color: var(--ds-on-green-muted);
 }
 
 .about-promise-button {
-  background: #f5c842;
-  color: #123d2b;
+  background: var(--ds-maize);
+  color: var(--ds-ink);
 }
 
 @media (max-width: 768px) {

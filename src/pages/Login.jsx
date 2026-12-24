@@ -140,7 +140,7 @@ export default function Login() {
           </button>
 
           <p style={{ marginTop: '4px', textAlign: 'right', fontSize: '0.86rem' }}>
-            <Link to="/forgot-password" style={{ color: '#245b38', fontWeight: 600 }}>
+            <Link to="/forgot-password" style={{ color: 'var(--ds-link)', fontWeight: 600 }}>
               Forgot password?
             </Link>
           </p>

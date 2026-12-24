@@ -1060,7 +1060,7 @@ export default function AdminPosSection() {
           </div>
 
           {pendingMpesa && (
-            <p className="admin-pos-validation" role="status" style={{ color: '#1f5c35' }}>
+            <p className="admin-pos-validation" role="status" style={{ color: 'var(--ds-success-text)' }}>
               Waiting for customer M-Pesa PIN confirmation ({pendingMpesa.payment?.status})...
             </p>
           )}

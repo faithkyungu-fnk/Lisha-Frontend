@@ -1,11 +1,11 @@
 
 .contact-page {
-  --contact-green: #245b38;
-  --contact-dark: #193c29;
-  --contact-muted: #68776c;
-  --contact-cream: #faf9f3;
-  color: #293b30;
-  background: #fff;
+  --contact-green: var(--ds-link);
+  --contact-dark: var(--ds-text);
+  --contact-muted: var(--ds-text-muted);
+  --contact-cream: var(--ds-quiet);
+  color: var(--ds-text);
+  background: var(--ds-surface);
 }
 
 .contact-page * {
@@ -58,8 +58,8 @@
   gap: 12px;
   padding: 15px 22px;
   margin-top: 17px;
-  background: var(--contact-green);
-  color: #fff;
+  background: var(--ds-action);
+  color: var(--ds-on-action);
   border-radius: 7px;
   text-decoration: none;
   font-weight: 700;
@@ -68,7 +68,7 @@
 
 .contact-primary-button:hover,
 .contact-whatsapp-button:hover {
-  background: var(--contact-dark);
+  background: var(--ds-action-hover);
   transform: translateY(-2px);
 }
 
@@ -76,7 +76,7 @@
   width: 225px;
   height: 225px;
   flex: 0 0 225px;
-  border: 1px solid #d9e4d1;
+  border: 1px solid var(--ds-line);
   border-radius: 50%;
   display: flex;
   flex-direction: column;
@@ -93,9 +93,9 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #e8efdc;
+  background: var(--ds-sunken);
   color: var(--contact-dark);
-  font-family: Georgia, serif;
+  font-family: var(--heading);
   font-size: 2.8rem;
   font-weight: 700;
 }
@@ -144,7 +144,7 @@
   display: grid;
   place-items: center;
   border-radius: 9px;
-  background: #edf3e7;
+  background: var(--ds-sunken);
   color: var(--contact-green);
   font-size: 1.3rem;
 }
@@ -184,8 +184,8 @@
 .contact-hours {
   padding: 23px 0;
   margin-top: 30px;
-  border-top: 1px solid #e6ece4;
-  border-bottom: 1px solid #e6ece4;
+  border-top: 1px solid var(--ds-line);
+  border-bottom: 1px solid var(--ds-line);
 }
 
 .hours-row {
@@ -209,7 +209,7 @@
 .contact-form-panel {
   padding: 38px;
   background: var(--contact-cream);
-  border: 1px solid #edf0e8;
+  border: 1px solid var(--ds-line);
   border-radius: 12px;
 }
 
@@ -235,10 +235,10 @@
 .contact-form textarea {
   width: 100%;
   padding: 14px 15px;
-  border: 1px solid #dce4d9;
+  border: 1px solid var(--ds-line);
   border-radius: 6px;
-  background: #fff;
-  color: #293b30;
+  background: var(--ds-surface);
+  color: var(--ds-text);
   font: inherit;
   font-size: 0.92rem;
   outline: none;
@@ -263,8 +263,8 @@
   border-radius: 7px;
   padding: 16px;
   margin-top: 12px;
-  background: var(--contact-green);
-  color: #fff;
+  background: var(--ds-action);
+  color: var(--ds-on-action);
   font: inherit;
   font-weight: 800;
   cursor: pointer;
@@ -272,7 +272,7 @@
 }
 
 .contact-submit-button:hover {
-  background: var(--contact-dark);
+  background: var(--ds-action-hover);
 }
 
 .contact-form small {
@@ -285,7 +285,7 @@
 
 .contact-bottom {
   padding: 65px 20px;
-  background: #eef3e7;
+  background: var(--ds-sunken);
   text-align: center;
 }
 
@@ -365,8 +365,8 @@
   min-height: 220px;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid #d9e4da;
-  background: #edf3ec;
+  border: 1px solid var(--ds-line);
+  background: var(--ds-quiet);
 }
 
 .contact-map-embed iframe {

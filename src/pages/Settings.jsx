@@ -134,7 +134,7 @@ export default function Settings({ theme, toggleTheme }) {
             </div>
           </div>
 
-          <div className="settings-logout-row" style={{ marginBottom: '18px', paddingBottom: '18px', borderBottom: '1px solid #e7ece7' }}>
+          <div className="settings-logout-row" style={{ marginBottom: '18px', paddingBottom: '18px', borderBottom: '1px solid var(--ds-line)' }}>
             <div>
               <strong>Password reset</strong>
               <p>
@@ -147,7 +147,7 @@ export default function Settings({ theme, toggleTheme }) {
               <button
                 type="button"
                 className="settings-logout-button"
-                style={{ background: '#245b38', borderColor: '#245b38' }}
+                style={{ background: 'var(--ds-action)', borderColor: 'var(--ds-action)', color: 'var(--ds-on-action)' }}
                 onClick={handleSendPasswordReset}
                 disabled={resetSending}
               >
@@ -157,14 +157,14 @@ export default function Settings({ theme, toggleTheme }) {
               <Link
                 to="/forgot-password"
                 className="settings-logout-button"
-                style={{ background: '#245b38', borderColor: '#245b38', textDecoration: 'none' }}
+                style={{ background: 'var(--ds-action)', borderColor: 'var(--ds-action)', color: 'var(--ds-on-action)', textDecoration: 'none' }}
               >
                 Reset password
               </Link>
             )}
           </div>
 
-          {resetMessage && <p className="settings-footnote" role="status" style={{ color: '#1f5c35', fontWeight: 600 }}>{resetMessage}</p>}
+          {resetMessage && <p className="settings-footnote" role="status" style={{ color: 'var(--ds-success-text)', fontWeight: 600 }}>{resetMessage}</p>}
           {resetError && <p className="settings-error" role="alert">{resetError}</p>}
 
           <div className="settings-logout-row">
