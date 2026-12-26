@@ -10,6 +10,10 @@ vi.mock('../context/AuthContext', () => ({
   useAuth: vi.fn(),
 }))
 
+vi.mock('../context/useCart', () => ({
+  useCart: () => ({ cartCount: 0 }),
+}))
+
 function renderNavbar(authOverrides = {}) {
   const auth = {
     user: null,
@@ -32,13 +36,18 @@ function renderNavbar(authOverrides = {}) {
   return auth
 }
 
+async function openAccount() {
+  await userEvent.click(screen.getByRole('button', { name: 'Account' }))
+}
+
 describe('Navbar authentication state', () => {
   beforeEach(() => {
     vi.clearAllMocks()
   })
 
-  it('shows a checking status while restoring the session', () => {
+  it('shows a checking status while restoring the session', async () => {
     renderNavbar({ loading: true })
+    await openAccount()
 
     expect(screen.getByRole('status')).toHaveTextContent(
       'Checking session...'
@@ -55,6 +64,7 @@ describe('Navbar authentication state', () => {
       sessionError: 'Could not connect to the server.',
       retrySession,
     })
+    await openAccount()
 
     expect(screen.getByRole('status')).toHaveTextContent(
       'Account status unavailable'
@@ -68,19 +78,21 @@ describe('Navbar authentication state', () => {
     expect(retrySession).toHaveBeenCalledOnce()
   })
 
-  it('shows account controls for a verified authenticated user', () => {
+  it('shows account controls for a verified authenticated user', async () => {
     renderNavbar({
       user: { full_name: 'Test Customer' },
       isAuthenticated: true,
     })
+    await openAccount()
 
     expect(screen.getByText('Test Customer')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Logout' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Login' })).not.toBeInTheDocument()
   })
 
-  it('shows login and signup links for a verified signed-out user', () => {
+  it('shows login and signup links for a verified signed-out user', async () => {
     renderNavbar()
+    await openAccount()
 
     expect(screen.getByRole('link', { name: 'Login' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Sign Up' })).toBeInTheDocument()

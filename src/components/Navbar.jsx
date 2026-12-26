@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { ChevronDown, Menu, Search, ShoppingCart, User, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { useCart } from '../context/useCart'
 import './Navbar.css'
 
 export default function Navbar() {
@@ -17,33 +19,25 @@ export default function Navbar() {
   const [logoutError, setLogoutError] = useState('')
   const [isLoggingOut, setIsLoggingOut] = useState(false)
 
-  // The menu is tied to the current page, so navigating closes it.
+  const { cartCount } = useCart()
+  // Keyed to the page, so navigating closes whatever is open.
   const locationKey = `${location.pathname}${location.search}${location.hash}`
-  const [menuLocationKey, setMenuLocationKey] = useState(null)
-  const isMenuOpen = menuLocationKey === locationKey
+  const [openAt, setOpenAt] = useState(null)
+  const open = openAt?.key === locationKey ? openAt.name : null
+  const toggle = (name) => setOpenAt(open === name ? null : { key: locationKey, name })
+  const close = () => setOpenAt(null)
 
   useEffect(() => {
-    if (!isMenuOpen) return undefined
-
-    function handleKeyDown(event) {
-      if (event.key === 'Escape') {
-        setMenuLocationKey(null)
-      }
+    if (!open) return undefined
+    const onKey = (e) => e.key === 'Escape' && setOpenAt(null)
+    const onDown = (e) => !e.target.closest('.site-header') && setOpenAt(null)
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onDown)
     }
-
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [isMenuOpen])
-
-  function closeMenu() {
-    setMenuLocationKey(null)
-  }
-
-  function toggleMenu() {
-    setMenuLocationKey((current) =>
-      current === locationKey ? null : locationKey
-    )
-  }
+  }, [open])
 
   async function handleLogout() {
     setLogoutError('')
@@ -51,7 +45,7 @@ export default function Navbar() {
 
     try {
       await logout()
-      closeMenu()
+      setOpenAt(null)
       navigate('/', { replace: true })
     } catch (error) {
       setLogoutError(
@@ -62,131 +56,81 @@ export default function Navbar() {
     }
   }
 
+  const isCustomer = isAuthenticated && user?.role === 'customer'
+  const trigger = (name, label) => (
+    <button type="button" className="nx-trigger" aria-expanded={open === name} onClick={() => toggle(name)}>
+      {label}<ChevronDown size={15} aria-hidden="true" />
+    </button>
+  )
+  const links = (items) => items.map(([to, label]) => (
+    <Link key={label} to={to} onClick={close}>{label}</Link>
+  ))
+  const columns = [
+    ['Farmer training', [['/training', 'Upcoming sessions'], ['/training', 'Register']]],
+    ['Veterinary', [['/services', 'Farm visits'], ['/services', 'Animal health']]],
+    ['Livestock', [['/shop', 'Feeds and supplements'], ['/services', 'Husbandry advice']]],
+    ['Crop protection', [['/shop', 'Crop products'], ['/services', 'Crop management']]],
+  ]
+
   return (
     <header className="site-header">
-      <div className="navbar container">
-        <Link to="/" className="brand" onClick={closeMenu}>
-          <img
-            src="/lisha-logo.png"
-            alt="Lisha Agrovita Agrovet"
-            className="brand-logo"
-            width="440"
-            height="181"
-          />
-        </Link>
-
-        <button
-          type="button"
-          className={`nav-toggle${isMenuOpen ? ' is-open' : ''}`}
-          aria-label={
-            isMenuOpen
-              ? 'Close navigation menu'
-              : 'Open navigation menu'
-          }
-          aria-expanded={isMenuOpen}
-          aria-controls="primary-navigation"
-          onClick={toggleMenu}
-        >
-          <span className="nav-toggle-bar" aria-hidden="true" />
-          <span className="nav-toggle-bar" aria-hidden="true" />
-          <span className="nav-toggle-bar" aria-hidden="true" />
+      <div className="nx-bar container">
+        <button type="button" className="nx-icon" aria-label={open === 'drawer' ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open === 'drawer'} onClick={() => toggle('drawer')}>
+          {open === 'drawer' ? <X /> : <Menu />}
         </button>
-
-        <div
-          id="primary-navigation"
-          className={`navbar-menu${isMenuOpen ? ' is-open' : ''}`}
-        >
-          <nav className="nav-links" aria-label="Main navigation">
-            <NavLink to="/" end>
-              Home
-            </NavLink>
-            <NavLink to="/about">About</NavLink>
-            <NavLink to="/shop">Shop</NavLink>
-            <NavLink to="/services">Services</NavLink>
-            <NavLink to="/training">Training</NavLink>
-            <NavLink to="/faq">FAQ</NavLink>
-            <NavLink to="/contact">Contact</NavLink>
-          </nav>
-
-          <div className="navbar-actions">
-            {isAuthenticated && user?.role === 'customer' && (
-              <NavLink
-                to="/my-bookings"
-                className={({ isActive }) =>
-                  isActive ? 'settings-link active' : 'settings-link'
-                }
-              >
-                My Bookings
-              </NavLink>
+        <Link to="/" className="brand" onClick={close}>
+          <img src="/lisha-logo.png" alt="Lisha Agrovita Agrovet" className="brand-logo" width="440" height="181" />
+        </Link>
+        <nav className="nx-links" aria-label="Main navigation">
+          {links([['/', 'Home'], ['/shop', 'Shop']])}
+          {trigger('services', 'Services and training')}
+          {trigger('help', 'Help')}
+          {links([['/about', 'About']])}
+          {isCustomer && links([['/my-bookings', 'My bookings']])}
+        </nav>
+        <div className="nx-actions">
+          <Link to="/shop" className="nx-icon" aria-label="Search products" onClick={close}><Search /></Link>
+          <div className="nx-account">
+            <button type="button" className="nx-icon" aria-label="Account" aria-expanded={open === 'account'} onClick={() => toggle('account')}><User /></button>
+            {open === 'account' && (
+              <div className="nx-drop">
+                {loading ? (
+                  <span role="status">Checking session...</span>
+                ) : sessionError ? (
+                  <>
+                    <span role="status">Account status unavailable</span>
+                    <button type="button" onClick={retrySession}>Retry</button>
+                  </>
+                ) : isAuthenticated && user ? (
+                  <>
+                    <strong>{user.full_name}</strong>
+                    {isCustomer && links([['/my-bookings', 'My bookings']])}
+                    {links([['/settings', 'Settings']])}
+                    <button type="button" onClick={handleLogout} disabled={isLoggingOut}>{isLoggingOut ? 'Signing out...' : 'Logout'}</button>
+                  </>
+                ) : (
+                  links([['/login', 'Login'], ['/signup', 'Sign Up'], ['/settings', 'Settings']])
+                )}
+              </div>
             )}
-
-            <NavLink
-              to="/settings"
-              className={({ isActive }) =>
-                isActive ? 'settings-link active' : 'settings-link'
-              }
-            >
-              Settings
-            </NavLink>
-
-            {loading ? (
-              <span className="nav-session-status" role="status">
-                Checking session...
-              </span>
-            ) : sessionError ? (
-              <>
-                <span className="nav-session-status" role="status">
-                  Account status unavailable
-                </span>
-
-                <button
-                  type="button"
-                  className="nav-button"
-                  onClick={retrySession}
-                >
-                  Retry
-                </button>
-              </>
-            ) : isAuthenticated && user ? (
-              <>
-                <span className="nav-user">{user.full_name}</span>
-
-                <button
-                  type="button"
-                  className="nav-button"
-                  onClick={handleLogout}
-                  disabled={isLoggingOut}
-                >
-                  {isLoggingOut ? 'Signing out...' : 'Logout'}
-                </button>
-              </>
-            ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="nav-button nav-button-outline"
-                >
-                  Login
-                </Link>
-
-                <Link to="/signup" className="nav-button">
-                  Sign Up
-                </Link>
-              </>
-            )}
-
-            <Link to="/shop" className="nav-button nav-button-cta">
-              Explore Shop
-            </Link>
           </div>
+          <Link to="/cart" className="nx-icon" aria-label={`Cart, ${cartCount} items`} onClick={close}>
+            <ShoppingCart />{cartCount > 0 && <b>{cartCount}</b>}
+          </Link>
         </div>
       </div>
-
-      {logoutError && (
-        <p className="auth-message nav-error" role="alert">
-          {logoutError}
-        </p>
+      {open === 'services' && (
+        <div className="nx-mega"><div className="container nx-grid">
+          {columns.map(([title, items]) => <div key={title}><h3>{title}</h3>{links(items)}</div>)}
+        </div></div>
       )}
+      {open === 'help' && <div className="nx-mega"><div className="container nx-row">{links([['/faq', 'FAQ'], ['/contact', 'Contact us']])}</div></div>}
+      {open === 'drawer' && (
+        <nav className="nx-drawer" aria-label="All pages">
+          {links([['/', 'Home'], ['/shop', 'Shop'], ['/services', 'Services'], ['/training', 'Training'], ['/about', 'About'], ['/faq', 'FAQ'], ['/contact', 'Contact'], ...(isCustomer ? [['/my-bookings', 'My bookings']] : []), ['/settings', 'Settings']])}
+        </nav>
+      )}
+      {logoutError && <p className="auth-message nav-error" role="alert">{logoutError}</p>}
     </header>
   )
 }
