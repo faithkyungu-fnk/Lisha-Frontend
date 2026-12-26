@@ -79,10 +79,6 @@ export default function Signup() {
   return (
     <main className="auth-page">
       <section className="auth-card signup-card">
-        <div className="auth-brand">
-          <img src="/lisha-logo.png" alt="Lisha Agrovita Agrovet" />
-          <span>Nourish. Grow. Thrive.</span>
-        </div>
 
         <div className="auth-heading">
           <span className="auth-eyebrow">JOIN OUR COMMUNITY</span>
