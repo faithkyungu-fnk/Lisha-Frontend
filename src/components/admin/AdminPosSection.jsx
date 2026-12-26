@@ -817,6 +817,13 @@ export default function AdminPosSection() {
                   className="admin-pos-product"
                   key={product.id}
                 >
+                  <img
+                    className="admin-pos-product-image"
+                    src={product.image_url || '/images/product-placeholder.svg'}
+                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/product-placeholder.svg' }}
+                    alt=""
+                    loading="lazy"
+                  />
                   <div className="admin-pos-product-top">
                     <div>
                       <span className="admin-pos-product-category">

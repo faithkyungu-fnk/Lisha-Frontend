@@ -223,7 +223,7 @@ describe('Shop page', () => {
 
     await user.click(addButtons[0])
 
-    expect(screen.getByText('1 item')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'View cart (1)' })).toHaveAttribute('href', '/cart')
   })
 
   it('displays the lowest price among available variants only', async () => {

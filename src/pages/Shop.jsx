@@ -1,3 +1,4 @@
+import { ShoppingCart } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getProducts, getCategories } from '../services/productService'
@@ -21,7 +22,6 @@ export default function Shop() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [cartError, setCartError] = useState('')
-  const [cartFeedback, setCartFeedback] = useState(null)
   const [justAddedProductId, setJustAddedProductId] = useState(null)
   const [retryCount, setRetryCount] = useState(0)
   const feedbackTimerRef = useRef(null)
@@ -84,13 +84,6 @@ export default function Shop() {
     try {
       addToCart(product, variant)
       setCartError('')
-      const existingItem = cartItems.find((item) => item.variantId === variant.id)
-      const nextQuantity = (existingItem?.quantity || 0) + 1
-      setCartFeedback({
-        productName: product.name,
-        packLabel: `${variant.packSize} ${variant.unit}`.trim(),
-        quantity: nextQuantity,
-      })
       setJustAddedProductId(product.id)
       if (feedbackTimerRef.current) {
         window.clearTimeout(feedbackTimerRef.current)
@@ -111,13 +104,6 @@ export default function Shop() {
             <h2>Shop agricultural supplies</h2>
             <p>Find the right supplies for your farm.</p>
           </div>
-          <Link to="/cart" className="cart-summary">
-            <span aria-hidden="true">🛒</span>
-            <div>
-              <strong>{formatCount(cartCount, 'item')}</strong>
-              <small>View your cart</small>
-            </div>
-          </Link>
         </div>
         <div className="shop-controls">
           <input
@@ -180,18 +166,6 @@ export default function Shop() {
                 <p className="shop-message" role="alert">
                   {cartError}
                 </p>
-              )}
-              {cartFeedback && (
-                <div className="shop-cart-feedback" role="status" aria-live="polite">
-                  <span>
-                    Added <strong>{cartFeedback.productName}</strong> ({cartFeedback.packLabel}) to your cart
-                    {' · '}
-                    Quantity in cart: <strong>{cartFeedback.quantity}</strong>
-                  </span>
-                  <Link to="/cart" className="shop-cart-feedback-link">
-                    View cart ({formatCount(cartCount, 'item')}) →
-                  </Link>
-                </div>
               )}
               <div className="product-grid">
                 {filteredProducts.map((product) => {
@@ -311,6 +285,18 @@ export default function Shop() {
           )}
         </section>
       </section>
+      {cartItems.length > 0 && (
+        <Link to="/cart" className="floating-cart" aria-label={`View cart (${cartCount})`}>
+          {cartItems.slice(-3).map((item) => (
+            <span key={item.variantId}>
+              <img src={item.image || '/images/product-placeholder.svg'} alt="" />
+              <b>{item.quantity}</b>
+            </span>
+          ))}
+          <ShoppingCart size={22} aria-hidden="true" />
+          <strong>{cartCount}</strong>
+        </Link>
+      )}
     </main>
   )
 }

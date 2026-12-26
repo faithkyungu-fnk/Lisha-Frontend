@@ -394,3 +394,8 @@
 .nx-mega a:hover,.nx-drop a:hover{background:rgb(35 107 58/.1);border-radius:6px}
 .nx-icon:hover{color:var(--accent)}
 @media(min-width:901px){.nx-bar>button.nx-icon:first-child{display:none}}
+
+/* Every menu item highlights under the cursor or keyboard focus */
+.site-header .nx-links a,.site-header .nx-trigger{padding:8px 10px;border-radius:8px}
+.site-header :is(.nx-links a,.nx-trigger,.nx-mega a,.nx-drop a,.nx-drop button,.nx-drawer a,.nx-icon):is(:hover,:focus-visible){background:var(--accent);color:#fff;text-decoration:none;border-radius:8px}
+.site-header :is(.nx-links a,.nx-trigger,.nx-mega a,.nx-drop a,.nx-drop button,.nx-drawer a){font-family:var(--sans);font-weight:600}

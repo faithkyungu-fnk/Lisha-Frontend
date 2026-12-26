@@ -357,3 +357,9 @@
 .shop-cart-feedback-link:hover {
   text-decoration: underline;
 }
+
+/* Picture-based floating cart */
+.floating-cart{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:15;display:grid;justify-items:center;gap:8px;padding:10px 8px;border-radius:36px;background:var(--accent);color:#fff;text-decoration:none;box-shadow:0 8px 24px rgb(0 0 0/.25)}
+.floating-cart span{position:relative}
+.floating-cart img{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff}
+.floating-cart b{position:absolute;top:-4px;right:-4px;min-width:18px;border-radius:9px;background:#f5a623;color:#111;font-size:11px;text-align:center}
