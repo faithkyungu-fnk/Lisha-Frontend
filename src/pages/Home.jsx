@@ -92,6 +92,11 @@ export default function Home() {
             <span>✓ Professional support</span>
           </div>
         </div>
+        <div className="hero-photos">
+          <img src="/images/services/crop-management.jpg" alt="Farmer picking coffee" />
+          <img src="/images/services/farm-visits.jpg" alt="Farmer checking maize" />
+          <img src="/images/services/veterinary-care.jpg" alt="Veterinary officer treating an animal" />
+        </div>
       </section>
       {/* BRAND STRIP */}
       <section className="brand-strip">

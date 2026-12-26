@@ -377,3 +377,12 @@
 .nx-drawer{left:0;top:100%;width:min(300px,85vw);max-height:80dvh;overflow:auto;display:grid;text-align:left}
 @media(max-width:900px){.nx-links{display:none}.nx-bar{gap:4px}.brand-logo{max-width:120px;height:auto}}
 @media(max-width:360px){.nx-bar.container{padding-inline:8px;gap:0}.nx-icon{width:40px}.nx-actions{gap:0}.site-header .brand-logo{max-width:100px}}
+/* Phones show the same menu as desktop, on a second row */
+@media(max-width:900px){
+  .nx-bar.container{flex-wrap:wrap}
+  .nx-links{display:flex;order:5;width:100%;flex-wrap:wrap;gap:0 16px;margin:0;font-size:14px}
+  .nx-links a,.nx-trigger{min-height:40px}
+  .nx-grid{grid-template-columns:1fr 1fr}
+  .nx-mega{max-height:60dvh;overflow:auto}
+}
+@media(max-width:900px){.nx-links{gap:0 10px;font-size:13px;justify-content:space-between}}

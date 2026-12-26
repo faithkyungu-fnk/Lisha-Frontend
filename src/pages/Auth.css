@@ -362,3 +362,5 @@
     padding: 20px 0 0;
   }
 }
+
+.auth-card input{box-sizing:border-box;width:100%;min-width:0}

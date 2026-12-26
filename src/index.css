@@ -52,7 +52,7 @@ body {
   width: 1126px;
   max-width: 100%;
   margin: 0 auto;
-  text-align: center;
+  text-align: left;
   border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
@@ -103,3 +103,25 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+/* Phone layout fixes */
+@media (max-width: 600px) {
+  .auth-card, .contact-information, .contact-information * { box-sizing: border-box; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .auth-page, .contact-page * { grid-template-columns: minmax(0, 1fr) !important; }
+  .training-button, .faq-whatsapp-button, .faq-contact-link { box-sizing: border-box; max-width: 100%; white-space: normal; }
+  .training-page [class*='actions'], .faq-page [class*='actions'], .faq-page [class*='contact'] { flex-wrap: wrap; min-width: 0; max-width: 100%; grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 360px) {
+  .nx-bar.container { padding-inline: 8px; gap: 0; }
+  .nx-icon { width: 40px; }
+  .nx-actions { gap: 0; }
+  .brand-logo { max-width: 100px !important; }
+}
+@media (max-width: 600px) {
+  .auth-card input { box-sizing: border-box; width: 100%; min-width: 0; }
+  div:has(> .faq-whatsapp-button) { flex-direction: column; align-items: stretch; min-width: 0; width: 100%; box-sizing: border-box; }
+  section:has(.faq-whatsapp-button) { grid-template-columns: minmax(0, 1fr); flex-direction: column; box-sizing: border-box; max-width: 100%; }
+}
+
+/* Keep headlines readable on dark photo banners */
+.shop-hero h1, .faq-hero h1 { color: #fff; }
+.faq-page [class*='search'] { margin-inline: 0; }

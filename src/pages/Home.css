@@ -692,3 +692,9 @@
     gap: 13px;
   }
 }
+
+/* Copy on the left, farm photos on the right */
+.hero-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-photos img{width:100%;height:220px;object-fit:cover;border-radius:16px}
+.hero-photos img:first-child{grid-column:1/-1;height:280px}
+@media(min-width:901px){.home-page .hero{grid-template-columns:1fr 1fr;gap:48px}}
