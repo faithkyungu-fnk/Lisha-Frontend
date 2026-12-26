@@ -125,3 +125,5 @@ code {
 /* Keep headlines readable on dark photo banners */
 .shop-hero h1, .faq-hero h1 { color: #fff; }
 .faq-page [class*='search'] { margin-inline: 0; }
+
+.back-button { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; width: fit-content; min-height: 44px; margin: 8px 16px; padding: 0 14px; background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--text-h); font: inherit; cursor: pointer; }

@@ -7,6 +7,7 @@ import {
 } from 'react-router-dom'
 
 import Navbar from './components/Navbar'
+import BackButton from './components/BackButton'
 
 import ProtectedRoute from './routes/ProtectedRoute'
 import { CartProvider } from './context/CartContext'
@@ -59,6 +60,7 @@ function AppContent({ theme, toggleTheme }) {
   return (
     <div className="app">
       {!isPortalPage && <Navbar />}
+      <BackButton />
 
       <Suspense fallback={<RouteLoading />}>
         <Routes>

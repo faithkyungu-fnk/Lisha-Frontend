@@ -104,19 +104,6 @@ export default function Shop() {
   }
   return (
     <main className="shop-page">
-      <section className="shop-hero">
-        <div className="shop-hero-content">
-          <span className="eyebrow">LISHA AGROVITA AGROVET COLLECTION</span>
-          <h1>Everything Your Farm Needs.</h1>
-          <p>
-            Explore agricultural supplies, livestock feeds,
-            crop protection products and farming equipment.
-          </p>
-          <a href="#shop-products" className="shop-hero-button">
-            Explore products
-          </a>
-        </div>
-      </section>
       <section className="shop-container">
         <div className="shop-topbar">
           <div>
