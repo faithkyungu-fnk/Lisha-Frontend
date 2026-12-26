@@ -6,7 +6,7 @@ import './FAQ.css'
 const WHATSAPP_NUMBER = '254704158848'
 
 const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=-1.264638%2C37.318266'
+  'https://www.google.com/maps/search/?api=1&query=Lisha+Agrovet&query_place_id=ChIJRfZXNQCLJRgROsBR_Pi04cQ'
 
 const faqGroups = [
   {

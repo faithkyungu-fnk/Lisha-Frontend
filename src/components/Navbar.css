@@ -386,3 +386,11 @@
   .nx-mega{max-height:60dvh;overflow:auto}
 }
 @media(max-width:900px){.nx-links{gap:0 10px;font-size:13px;justify-content:space-between}}
+
+/* One font, clear hover, and no hamburger on desktop */
+.site-header,.site-header :is(a,button,h3,strong){font-family:var(--sans);letter-spacing:normal}
+.nx-links a,.nx-trigger,.nx-mega a,.nx-drop a{font-size:15px;cursor:pointer;transition:color .15s,background-color .15s}
+.site-header :is(.nx-links a,.nx-trigger,.nx-mega a,.nx-drop a,.nx-drop button):hover{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+.nx-mega a:hover,.nx-drop a:hover{background:rgb(35 107 58/.1);border-radius:6px}
+.nx-icon:hover{color:var(--accent)}
+@media(min-width:901px){.nx-bar>button.nx-icon:first-child{display:none}}

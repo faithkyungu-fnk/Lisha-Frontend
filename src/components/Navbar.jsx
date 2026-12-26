@@ -26,6 +26,9 @@ export default function Navbar() {
   const open = openAt?.key === locationKey ? openAt.name : null
   const toggle = (name) => setOpenAt(open === name ? null : { key: locationKey, name })
   const close = () => setOpenAt(null)
+  const canHover = () => window.matchMedia?.('(hover: hover)').matches
+  const openOnHover = (name) => () => canHover() && setOpenAt({ key: locationKey, name })
+  const closeOnLeave = () => canHover() && (open === 'services' || open === 'help') && close()
 
   useEffect(() => {
     if (!open) return undefined
@@ -58,7 +61,7 @@ export default function Navbar() {
 
   const isCustomer = isAuthenticated && user?.role === 'customer'
   const trigger = (name, label) => (
-    <button type="button" className="nx-trigger" aria-expanded={open === name} onClick={() => toggle(name)}>
+    <button type="button" className="nx-trigger" aria-expanded={open === name} onPointerEnter={openOnHover(name)} onClick={(e) => (e.detail && canHover() ? openOnHover(name)() : toggle(name))}>
       {label}<ChevronDown size={15} aria-hidden="true" />
     </button>
   )
@@ -73,7 +76,7 @@ export default function Navbar() {
   ]
 
   return (
-    <header className="site-header">
+    <header className="site-header" onPointerLeave={closeOnLeave}>
       <div className="nx-bar container">
         <button type="button" className="nx-icon" aria-label={open === 'drawer' ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open === 'drawer'} onClick={() => toggle('drawer')}>
           {open === 'drawer' ? <X /> : <Menu />}

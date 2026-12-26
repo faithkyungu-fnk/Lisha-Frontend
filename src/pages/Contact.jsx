@@ -5,9 +5,9 @@ import './Contact.css'
 const WHATSAPP_NUMBER = '254704158848'
 
 const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=-1.264638%2C37.318266'
+  'https://www.google.com/maps/search/?api=1&query=Lisha+Agrovet&query_place_id=ChIJRfZXNQCLJRgROsBR_Pi04cQ'
 const MAPS_EMBED_URL =
-  'https://www.google.com/maps?q=-1.264638,37.318266&z=17&output=embed'
+  'https://www.google.com/maps?q=Lisha+Agrovet,+P8P9%2B48R+Tala&z=17&output=embed'
 
 export default function Contact() {
   const [form, setForm] = useState({
