@@ -1,3 +1,4 @@
+import AddProductForm from './AddProductForm'
 import { useCallback, useEffect, useState } from 'react'
 import {
   AlertCircle,
@@ -56,6 +57,7 @@ const emptyCategoryForm = {
 export default function AdminProductsSection() {
   const [products, setProducts] = useState([])
   const [categories, setCategories] = useState([])
+  const [adding, setAdding] = useState(false)
   const [pagination, setPagination] = useState(null)
   const [search, setSearch] = useState('')
   const [categoryId, setCategoryId] = useState('')
@@ -303,8 +305,19 @@ export default function AdminProductsSection() {
           >
             <RefreshCw size={16} /> Refresh
           </button>
+          <button type="button" className="admin-primary-button" onClick={() => setAdding(true)}>
+            <Plus size={16} /> Add product
+          </button>
         </div>
       </div>
+
+      {adding && (
+        <AddProductForm
+          categories={categories}
+          onCancel={() => setAdding(false)}
+          onCreated={() => { setAdding(false); handleRefresh() }}
+        />
+      )}
 
       <div className="admin-metrics">
         <ProductMetric
