@@ -1,7 +1,7 @@
 .site-header { padding: 8px; }
 .account { position: relative; }
 .account summary { list-style: none; cursor: pointer; }
-.account-list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; display: grid; min-width: 200px; padding: 8px; background: var(--card, Canvas); color: var(--text, CanvasText); border: 1px solid var(--line, #ccc); border-radius: 12px; text-align: left; }
+.account-list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; display: grid; min-width: 200px; padding: 8px; background: var(--ds-surface); color: var(--ds-text); border: 1px solid var(--ds-line); border-radius: 12px; text-align: left; }
 .account-list > * { padding: 10px 12px; font: inherit; color: inherit; background: none; border: 0; text-align: left; text-decoration: none; }
 .account-list :is(a, button):hover { text-decoration: underline; }
 .nav-error { margin: 8px 0 0; }
@@ -10,3 +10,8 @@
 
 /* Shared page width, used by Shop and Settings */
 .container { width: min(1120px, 92%); margin: 0 auto; }
+
+.back-button { display: flex; width: fit-content; align-items: center; gap: 6px; min-height: 44px; margin: 4px 16px; padding: 0 14px; background: transparent; border: 1px solid var(--ds-brand-green); border-radius: 10rem; color: inherit; font: inherit; cursor: pointer; }
+.back-button:hover { text-decoration: underline; }
+.shop-page .shop-container { text-align: left; }
+.shop-page .shop-container h1, .shop-page .shop-container h2, .shop-page .shop-container p { text-align: left; }
