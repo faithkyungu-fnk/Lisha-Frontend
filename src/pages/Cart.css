@@ -10,68 +10,51 @@
 }
 
 .cart-recent-add {
-  margin-bottom: 18px;
-  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 20px auto;
+  padding: 10px;
   background: var(--ds-quiet);
   border: 1px solid var(--ds-line);
-  border-radius: 9px;
-  color: var(--ds-text);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgb(18 61 43 / 10%);
 }
 
-.cart-recent-add > div {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 9px;
+.cart-recent-visual-item {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  flex: 0 0 66px;
+  border-radius: 10px;
+  background: var(--surface-color, var(--ds-ground));
 }
 
-.cart-recent-add strong {
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.cart-recent-add > div span {
-  font-size: 13px;
-  color: var(--ds-link);
-}
-
-.cart-recent-list {
-  margin: 0;
-  padding: 0 0 9px 16px;
-  list-style: disc;
-}
-
-.cart-recent-item {
-  padding: 3px 0;
-  font-size: 13px;
-  color: var(--ds-text);
-  line-height: 1.4;
+.cart-recent-visual-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
 .cart-recent-quantity {
-  color: var(--ds-text);
-  font-weight: 700;
-  margin-left: 6px;
-}
-
-.cart-recent-dismiss {
-  margin-top: 4px;
-  padding: 6px 14px;
-  background: transparent;
-  border: 1px solid var(--ds-line);
-  border-radius: 6px;
-  color: var(--ds-link);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.18s ease;
-}
-
-.cart-recent-dismiss:hover {
-  background: var(--ds-ink);
-  color: var(--ds-on-green);
-  border-color: var(--ds-ink);
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  display: grid;
+  place-items: center;
+  min-width: 25px;
+  height: 25px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--ds-action);
+  color: var(--ds-on-action);
+  border: 2px solid var(--ds-ground);
+  font-size: 11px;
+  font-weight: 800;
 }
 
 .cart-heading .eyebrow {

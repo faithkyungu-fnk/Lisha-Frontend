@@ -699,3 +699,64 @@
 .home-page .hero-content { text-align: left; justify-self: start; }
 .hero-shelf { width: 100%; height: auto; border-radius: 16px; }
 @media (min-width: 901px) { .home-page .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; } }
+
+
+/* Homepage hero: text left, farm images in a responsive grid */
+
+.home-page .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.home-page .hero-content {
+  max-width: 650px;
+  justify-self: start;
+  text-align: left;
+}
+
+.hero-farm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  height: 420px;
+}
+
+.hero-farm img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+@media (max-width: 900px) {
+  .home-page .hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero-farm {
+    height: 360px;
+    max-width: 650px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-farm {
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 12px;
+  }
+
+  .hero-farm img {
+    height: 240px;
+    min-height: 0;
+    max-height: none;
+  }
+}
