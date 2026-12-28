@@ -1,0 +1,145 @@
+.ds-field {
+  display: grid;
+  gap: var(--ds-space-2);
+}
+
+.ds-field label {
+  font-family: var(--ds-font-display);
+  font-weight: var(--ds-weight-words);
+}
+
+.ds-field p {
+  margin: 0;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-small);
+}
+
+.ds-input {
+  width: 100%;
+  min-height: var(--ds-control);
+  padding: var(--ds-space-3);
+  border: 2px solid var(--ds-line-control);
+  border-radius: var(--ds-sack);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  font: 400 var(--ds-text-body) / 1.3 var(--ds-font-body);
+}
+
+/* Two small triangles make the arrow, so it follows the colour of the text */
+select.ds-input {
+  padding-right: 2.5rem;
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, currentcolor 50%) right 1.25rem
+      center / 0.4rem 0.4rem no-repeat,
+    linear-gradient(-45deg, transparent 50%, currentcolor 50%) right 0.85rem
+      center / 0.4rem 0.4rem no-repeat,
+    var(--ds-surface);
+}
+
+/* The list that opens uses these colours */
+.ds-input option {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+textarea.ds-input {
+  resize: vertical;
+}
+
+.ds-input::placeholder,
+.ds-search input::placeholder {
+  color: var(--ds-text-muted);
+  opacity: 1;
+}
+
+.ds-input[aria-invalid='true'] {
+  border-color: var(--ds-danger-text);
+  border-width: 3px;
+}
+
+.ds-field .ds-error {
+  display: flex;
+  gap: var(--ds-space-1);
+  color: var(--ds-danger-text);
+}
+
+.ds-error svg {
+  flex: none;
+  margin-top: 0.125rem;
+}
+
+.ds-input:disabled {
+  border-color: transparent;
+  background: var(--ds-neutral-bg);
+  color: var(--ds-neutral-text);
+}
+
+/* Search */
+.ds-search {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: var(--ds-control);
+  padding-left: var(--ds-space-3);
+  border: 2px solid var(--ds-line-control);
+  border-radius: var(--ds-sack);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.ds-search svg {
+  flex: none;
+}
+
+/* The ring goes around the whole box, so the input has none of its own */
+.ds-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 var(--ds-space-3) 0 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: var(--ds-weight-words) var(--ds-text-body) / 1.3 var(--ds-font-display);
+}
+
+/* How many */
+.ds-stepper {
+  display: inline-grid;
+  grid-template-columns: 3rem 3rem 3rem;
+  align-items: center;
+  border: 2px solid var(--ds-line-control);
+  border-radius: var(--ds-sack);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.ds-stepper button {
+  display: grid;
+  height: 3rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: var(--ds-sack);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ds-stepper button:hover {
+  background: var(--ds-sunken);
+}
+
+.ds-stepper button:disabled {
+  background: transparent;
+  color: var(--ds-line-control);
+  cursor: not-allowed;
+}
+
+.ds-stepper output {
+  font-family: var(--ds-font-display);
+  font-weight: var(--ds-weight-words);
+  text-align: center;
+}

@@ -1,0 +1,164 @@
+/* A plain box: an order, a booking, a group of settings */
+.ds-card {
+  display: grid;
+  align-content: start;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-5);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-sack);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.ds-card p {
+  margin: 0;
+}
+
+.ds-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2) var(--ds-space-4);
+}
+
+/* A printed sack: a big link to one part of the shop */
+.ds-sack-card {
+  --ds-focus: var(--ds-ink);
+  --ds-ground: transparent;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0.25rem 0.25rem 2.5rem 2.5rem / 0.25rem 0.25rem 1.5rem 1.5rem;
+  background: var(--ds-maize);
+  color: var(--ds-ink);
+}
+
+.ds-sack-card--orange {
+  background: var(--ds-brand-orange);
+}
+
+.ds-sack-card--leaf {
+  background: var(--ds-leaf);
+}
+
+.ds-sack-card--tomato {
+  --ds-focus: var(--ds-on-green);
+
+  background: var(--ds-tomato);
+  color: var(--ds-on-green);
+}
+
+/* Green tape, because orange tape does not show on an orange sack */
+.ds-sack-card .ds-tape {
+  --ds-thread: var(--ds-maize);
+
+  background: var(--ds-brand-green);
+}
+
+.ds-sack-card img {
+  display: block;
+  width: 100%;
+  height: 12rem;
+  padding: var(--ds-space-5) var(--ds-space-5) 0;
+  object-fit: contain;
+  transform-origin: bottom;
+  transition: transform 250ms ease-out;
+}
+
+.ds-sack-card:hover img {
+  transform: scale(1.06);
+}
+
+.ds-sack-words {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  justify-items: start;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-5) var(--ds-space-5) var(--ds-space-6);
+}
+
+.ds-sack-words p {
+  margin: 0;
+}
+
+.ds-sack-words a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: 2.75rem;
+  color: inherit;
+  font: var(--ds-weight-words) var(--ds-text-body) / 1.2 var(--ds-font-display);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+/* The whole sack is the link */
+.ds-sack-words a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+/* Steps: numbered like a herd */
+.ds-steps {
+  display: grid;
+  gap: var(--ds-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-steps .ds-tag {
+  margin-bottom: var(--ds-space-3);
+  font-size: var(--ds-text-h2);
+}
+
+.ds-steps p {
+  margin: var(--ds-space-2) 0 0;
+}
+
+/* A list with painted ticks */
+.ds-ticks {
+  display: grid;
+  gap: var(--ds-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-ticks li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+}
+
+.ds-ticks svg {
+  flex: none;
+  width: 1.5rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ds-tomato);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-sack-card img {
+    transition: none;
+  }
+
+  .ds-sack-card:hover img {
+    transform: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  .ds-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
