@@ -215,7 +215,7 @@ function Training() {
   const totalPages = pagination?.total_pages || 1
 
   const whatsappMessage =
-    'Hello Lisha Agrovita Agrovet, I would like to enquire about farmer training and available sessions.'
+    'Hello Lisha Agrovet, I would like to enquire about farmer training and available sessions.'
 
   const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     whatsappMessage
@@ -234,7 +234,7 @@ function Training() {
           <p>
             Practical agricultural knowledge can make a real difference on
             your farm. Explore farmer education and training opportunities
-            with Lisha Agrovita Agrovet.
+            with Lisha Agrovet.
           </p>
 
           <div className="training-hero-actions">
@@ -320,7 +320,7 @@ function Training() {
           </div>
           <p>
             Browse practical articles, videos, guides and other resources
-            published by Lisha Agrovita Agrovet.
+            published by Lisha Agrovet.
           </p>
         </div>
 
@@ -504,7 +504,7 @@ function Training() {
         <span className="training-eyebrow">YOUR FARMING JOURNEY MATTERS</span>
         <h2>Ready to learn something new?</h2>
         <p>
-          Get in touch with Lisha Agrovita Agrovet and tell us what you would
+          Get in touch with Lisha Agrovet and tell us what you would
           like to learn. We would be happy to hear from you.
         </p>
         <a

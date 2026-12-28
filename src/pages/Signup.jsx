@@ -79,16 +79,12 @@ export default function Signup() {
   return (
     <main className="auth-page">
       <section className="auth-card signup-card">
-        <div className="auth-brand">
-          <img src="/lisha-logo.png" alt="Lisha Agrovita Agrovet" />
-          <span>Nourish. Grow. Thrive.</span>
-        </div>
 
         <div className="auth-heading">
           <span className="auth-eyebrow">JOIN OUR COMMUNITY</span>
           <h1>Create your account.</h1>
           <p>
-            Join Lisha Agrovita Agrovet and make managing your farming needs easier.
+            Join Lisha Agrovet and make managing your farming needs easier.
           </p>
         </div>
 
@@ -199,7 +195,7 @@ export default function Signup() {
           alt="A smiling farmer checking leafy crops on her farm"
         />
         <div className="auth-side-content">
-          <span className="auth-side-label">LISHA AGROVITA AGROVET</span>
+          <span className="auth-side-label">LISHA AGROVET</span>
           <h2>Your farming journey starts here.</h2>
           <p>
             Connect with quality farm supplies and practical

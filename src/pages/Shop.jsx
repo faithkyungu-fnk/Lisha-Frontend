@@ -104,19 +104,6 @@ export default function Shop() {
   }
   return (
     <main className="shop-page">
-      <section className="shop-hero">
-        <div className="shop-hero-content">
-          <span className="eyebrow">LISHA AGROVITA AGROVET COLLECTION</span>
-          <h1>Everything Your Farm Needs.</h1>
-          <p>
-            Explore agricultural supplies, livestock feeds,
-            crop protection products and farming equipment.
-          </p>
-          <a href="#shop-products" className="shop-hero-button">
-            Explore products
-          </a>
-        </div>
-      </section>
       <section className="shop-container">
         <div className="shop-topbar">
           <div>
@@ -124,13 +111,6 @@ export default function Shop() {
             <h2>Shop agricultural supplies</h2>
             <p>Find the right supplies for your farm.</p>
           </div>
-          <Link to="/cart" className="cart-summary">
-            <span aria-hidden="true">🛒</span>
-            <div>
-              <strong>{formatCount(cartCount, 'item')}</strong>
-              <small>View your cart</small>
-            </div>
-          </Link>
         </div>
         <div className="shop-controls">
           <input
@@ -324,6 +304,12 @@ export default function Shop() {
           )}
         </section>
       </section>
+      {cartCount > 0 && (
+        <aside className="floating-cart" aria-label="Your cart">
+          <span role="status">{cartCount} {cartCount === 1 ? 'item' : 'items'}</span>
+          <Link to="/cart">View cart</Link>
+        </aside>
+      )}
     </main>
   )
 }
