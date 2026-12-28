@@ -1,0 +1,60 @@
+/* A sack with its tape on. It rises from the bottom on a phone, near the thumb */
+.ds-dialog {
+  width: 100%;
+  max-width: none;
+  max-height: 88dvh;
+  margin: auto 0 0;
+  padding: 0;
+  overscroll-behavior: contain;
+  border: 0;
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  font: 400 var(--ds-text-body) / var(--ds-leading-text) var(--ds-font-body);
+  text-align: left;
+}
+
+.ds-dialog::backdrop {
+  background: rgb(8 20 11 / 0.6);
+}
+
+.ds-dialog-body {
+  display: grid;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-6);
+}
+
+.ds-dialog-body p {
+  margin: 0;
+}
+
+.ds-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+}
+
+@media (min-width: 40rem) {
+  .ds-dialog {
+    width: 32rem;
+    margin: auto;
+    border-radius: 0.25rem 0.25rem 1.5rem 1.5rem;
+  }
+
+  .ds-dialog-body {
+    padding: var(--ds-space-5) var(--ds-space-6) var(--ds-space-6);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-dialog[open] {
+    animation: ds-rise 260ms ease-out;
+  }
+}
+
+@keyframes ds-rise {
+  from {
+    transform: translateY(4rem);
+    opacity: 0;
+  }
+}

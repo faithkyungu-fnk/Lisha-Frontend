@@ -1,0 +1,178 @@
+/* Cards sit side by side with no gap, so their planks join into one shelf */
+.ds-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--ds-text);
+  text-align: center;
+}
+
+/* White in both themes, because most photos come with a white background */
+.ds-stand {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 11rem;
+  padding: var(--ds-space-4) var(--ds-space-3) 0;
+  background: var(--ds-photo);
+}
+
+/* The whole pack shows, so the label can be read */
+.ds-stand img {
+  display: block;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+/* The front of the shelf */
+.ds-plank {
+  height: 1.5rem;
+  border-bottom: 5px solid var(--ds-timber-deep);
+  background: var(--ds-timber) url('/brand/plank.webp') 0 0 / auto 100%;
+}
+
+/* A plain carton, until there is a photo */
+.ds-carton {
+  display: grid;
+  width: 7rem;
+  height: 7rem;
+  padding: var(--ds-space-3);
+  place-items: center;
+  border-top: 1rem solid var(--ds-timber-deep);
+  background: var(--ds-timber);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-small);
+  line-height: 1.2;
+}
+
+.ds-product-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--ds-space-2) var(--ds-space-6);
+}
+
+/* The tag hangs from a stud in the plank */
+.ds-product .ds-tag {
+  z-index: 1;
+  margin: -0.125rem 0 var(--ds-space-4);
+  box-shadow: 0 4px 6px var(--ds-shadow);
+  transform-origin: 50% -0.5rem;
+}
+
+.ds-product-name {
+  margin: 0;
+  font: var(--ds-weight-title) var(--ds-text-body) / 1.25 var(--ds-font-display);
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+.ds-product-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ds-product-name a:hover {
+  text-decoration: underline;
+}
+
+/* Stretches the link over the photo, so pressing the picture works too */
+.ds-product-name a::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 12.5rem;
+  content: '';
+}
+
+.ds-product p {
+  margin: 0 0 var(--ds-space-1);
+  color: var(--ds-text-muted);
+  font-size: var(--ds-text-small);
+}
+
+/* Pushed to the bottom, so the buttons in a row line up */
+.ds-product-buy {
+  display: grid;
+  gap: var(--ds-space-2);
+  width: 100%;
+  max-width: 14rem;
+  margin-top: auto;
+  padding-top: var(--ds-space-2);
+}
+
+.ds-product-buy .ds-input {
+  min-height: 2.75rem;
+  padding-block: var(--ds-space-1);
+}
+
+.ds-product-buy .ds-button {
+  padding-inline: var(--ds-space-1);
+  font-size: var(--ds-text-small);
+  white-space: nowrap;
+}
+
+.ds-product.is-out img {
+  opacity: 0.45;
+}
+
+.ds-product.is-out .ds-tag,
+.ds-product.is-out .ds-tag::before {
+  background-color: var(--ds-neutral-bg);
+  color: var(--ds-neutral-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The tag swings on its stud when you reach for the product */
+  .ds-product:hover .ds-tag,
+  .ds-product.is-added .ds-tag {
+    animation: ds-swing 900ms ease-out;
+  }
+
+  .ds-product.is-added .ds-stand > * {
+    animation: ds-hop 450ms ease-out;
+  }
+}
+
+@keyframes ds-swing {
+  20% {
+    transform: rotate(9deg);
+  }
+
+  45% {
+    transform: rotate(-6deg);
+  }
+
+  70% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes ds-hop {
+  40% {
+    transform: translateY(-1.25rem) rotate(-3deg);
+  }
+}
+
+@media (min-width: 48rem) {
+  .ds-shelf {
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  }
+
+  .ds-product .ds-tag {
+    font-size: var(--ds-text-h3);
+  }
+}

@@ -1,0 +1,289 @@
+/* The site's bar. It is rounded and floats over the page, orange in both themes */
+.ds-bar {
+  --ds-focus: var(--ds-ink);
+  --ds-ground: var(--ds-brand-orange);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-4);
+  height: 3.75rem;
+  padding-inline: var(--ds-space-5) var(--ds-space-2);
+  border: 2px solid var(--ds-brand-green);
+  border-radius: 10rem;
+  background: var(--ds-brand-orange);
+  box-shadow: 0 1rem 2rem -1.25rem var(--ds-shadow);
+  color: var(--ds-on-orange);
+}
+
+/* The account and the cart, at the far end */
+.ds-bar-end {
+  display: flex;
+  gap: var(--ds-space-1);
+  margin-left: auto;
+}
+
+/* On a phone these are in the menu instead */
+.ds-bar .ds-wide-only {
+  display: none;
+}
+
+.ds-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-menu li a {
+  color: inherit;
+  font-family: var(--ds-font-display);
+  font-weight: var(--ds-weight-words);
+  text-decoration: none;
+}
+
+/* The words Menu and Close */
+.ds-pill {
+  min-height: 2.75rem;
+  padding-inline: var(--ds-space-4);
+  border: 0;
+  border-radius: 10rem;
+  background: var(--ds-ink);
+  color: var(--ds-on-green);
+  font: var(--ds-weight-words) var(--ds-text-small) / 1.2 var(--ds-font-display);
+  cursor: pointer;
+}
+
+.ds-menu-row {
+  display: none;
+}
+
+.ds-menu-panel {
+  --ds-focus: var(--ds-ink);
+  --ds-ground: var(--ds-brand-orange);
+
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-5);
+  border: 0;
+  background: var(--ds-brand-orange);
+  color: var(--ds-on-orange);
+}
+
+.ds-menu-panel[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+}
+
+/* The page behind stays still while the menu is open */
+html:has(.ds-menu-panel[open]) {
+  overflow: hidden;
+}
+
+.ds-menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.75rem;
+}
+
+.ds-menu-panel li {
+  border-bottom: 2px solid color-mix(in srgb, var(--ds-ink) 22%, transparent);
+}
+
+.ds-menu-panel .ds-menu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--ds-space-3);
+  font-size: var(--ds-text-h2);
+  line-height: 1.1;
+}
+
+/* A dot marks the page you are on */
+.ds-menu-panel .active::after {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: currentcolor;
+  content: '';
+}
+
+/* Stays in view, also on a short phone */
+.ds-menu-extra {
+  position: sticky;
+  bottom: calc(-1 * var(--ds-space-5));
+  display: grid;
+  gap: var(--ds-space-2);
+  margin-top: auto;
+  margin-bottom: calc(-1 * var(--ds-space-5));
+  padding-block: var(--ds-space-3) var(--ds-space-5);
+  background: var(--ds-brand-orange);
+}
+
+/* The round tag on the cart says how many */
+.ds-bar-icon {
+  position: relative;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ds-cart-count {
+  position: absolute;
+  top: -0.125rem;
+  right: -0.25rem;
+  min-width: 1.5rem;
+  padding-inline: 0.25rem;
+  border-radius: 0.75rem;
+  background: var(--ds-ink);
+  color: var(--ds-maize);
+  font: var(--ds-weight-words) var(--ds-text-small) / 1.6 var(--ds-font-display);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-cart-count {
+    animation: ds-pop 260ms ease-out;
+  }
+}
+
+@keyframes ds-pop {
+  from {
+    transform: scale(1.6);
+  }
+}
+
+@media (hover: hover) {
+  .ds-bar-icon:hover,
+  .ds-menu-row .ds-menu-link:not(.active):hover {
+    background: color-mix(in srgb, var(--ds-ink) 14%, transparent);
+  }
+
+  .ds-pill:hover {
+    background: var(--ds-brand-green);
+  }
+}
+
+@media (min-width: 62rem) {
+  .ds-bar {
+    height: 4.25rem;
+  }
+
+  /* The links come first */
+  .ds-bar-end {
+    order: 1;
+  }
+
+  .ds-bar .ds-wide-only {
+    display: grid;
+  }
+
+  .ds-menu > .ds-pill {
+    display: none;
+  }
+
+  /* As tall as the bar, so a panel opens just under it */
+  .ds-menu,
+  .ds-menu-row,
+  .ds-menu-row > ul,
+  .ds-menu-row > ul > li {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  .ds-menu-row .ds-menu-link {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    min-height: 2.75rem;
+    padding-inline: 0.8rem;
+    border: 0;
+    border-radius: 10rem;
+    background: transparent;
+    color: inherit;
+    font: var(--ds-weight-words) var(--ds-text-small) / 1.2 var(--ds-font-display);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .ds-menu-row .active {
+    background: var(--ds-on-green);
+  }
+}
+
+/* A panel of links under the bar */
+.ds-menu-item {
+  position: relative;
+}
+
+/* A wide panel lines up with the whole bar, not with its own button */
+.ds-menu-item.is-wide {
+  position: static;
+}
+
+.ds-menu-link[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+
+/* The space above the panel belongs to it, so a mouse can cross it */
+.ds-menu-drop {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  min-width: 13rem;
+  padding-top: var(--ds-space-2);
+}
+
+.is-wide .ds-menu-drop {
+  right: 0;
+}
+
+/* Its own ring colour, because the panel changes with the theme and the bar does not */
+.ds-menu-groups {
+  --ds-focus: var(--ds-link);
+  --ds-ground: var(--ds-surface);
+
+  display: grid;
+  padding: var(--ds-space-3);
+  border: 2px solid var(--ds-brand-green);
+  border-radius: 1.25rem;
+  background: var(--ds-surface);
+  box-shadow: 0 1.5rem 3rem -1.5rem var(--ds-shadow);
+  color: var(--ds-text);
+}
+
+.is-wide .ds-menu-groups {
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-5) var(--ds-space-4) var(--ds-space-4);
+}
+
+.ds-menu-title {
+  margin: 0;
+  padding: 0 var(--ds-space-3) var(--ds-space-2);
+  font: var(--ds-weight-title) var(--ds-text-body) / 1.3 var(--ds-font-display);
+}
+
+.ds-menu-groups li a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: var(--ds-space-3);
+  border-radius: 0.75rem;
+  font-family: var(--ds-font-body);
+}
+
+.ds-menu-groups li a:hover {
+  background: var(--ds-maize);
+  color: var(--ds-ink);
+}
