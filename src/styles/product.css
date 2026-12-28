@@ -1,7 +1,8 @@
-/* Cards sit side by side with no gap, so their planks join into one shelf */
+/* Cards sit side by side with no gap, so their planks join into one
+   shelf. Two in a row on the smallest phones, and more as the page gets wider */
 .ds-shelf {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(50%, 10rem), 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -123,6 +124,17 @@
   padding-inline: var(--ds-space-1);
   font-size: var(--ds-text-small);
   white-space: nowrap;
+}
+
+/* Very small phones: more room for the words, and two lines if they need it */
+@media (max-width: 22rem) {
+  .ds-product-details {
+    padding-inline: 2px;
+  }
+
+  .ds-product-buy .ds-button {
+    white-space: normal;
+  }
 }
 
 .ds-product.is-out img {
