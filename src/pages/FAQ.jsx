@@ -95,7 +95,7 @@ const faqGroups = [
       {
         question: 'Where is Lisha Agrovet located?',
         answer:
-          'We are located at P8P9+48R, Kisukioni Road, Tala, Machakos County, Kenya.',
+          'We are located at Lisha Agrovet, Kisukioni Road, Tala, Machakos County, Kenya.',
       },
       {
         question: 'What are your opening hours?',
@@ -105,7 +105,7 @@ const faqGroups = [
       {
         question: 'How can I get directions?',
         answer:
-          'Open Google Maps and navigate to P8P9+48R, Kisukioni Road, Tala, Machakos County, Kenya (coordinates -1.264638, 37.318266).',
+          'Open Google Maps and navigate to Lisha Agrovet, Kisukioni Road, Tala, Machakos County, Kenya (coordinates -1.264638, 37.318266).',
       },
     ],
   },
