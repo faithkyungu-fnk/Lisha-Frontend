@@ -67,11 +67,11 @@ export default function Navbar() {
       <div className="navbar container">
         <Link to="/" className="brand" onClick={closeMenu}>
           <img
-            src="/lisha-logo.png"
-            alt="Lisha Agrovita Agrovet"
+            src="/brand/logo-on-white.svg"
+            alt="Lisha Agrovet"
             className="brand-logo"
-            width="440"
-            height="181"
+            width="132"
+            height="64"
           />
         </Link>
 

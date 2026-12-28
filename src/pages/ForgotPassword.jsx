@@ -48,7 +48,7 @@ export default function ForgotPassword() {
     <main className="auth-page">
       <section className="auth-card">
         <div className="auth-brand">
-          <img src="/lisha-logo.png" alt="Lisha Agrovita Agrovet" />
+          <img src="/brand/logo-on-white.svg" alt="Lisha Agrovet" />
           <span>Nourish. Grow. Thrive.</span>
         </div>
 
@@ -116,7 +116,7 @@ export default function ForgotPassword() {
           alt="A smiling farmer checking leafy crops on her farm"
         />
         <div className="auth-side-content">
-          <span className="auth-side-label">LISHA AGROVITA AGROVET</span>
+          <span className="auth-side-label">LISHA AGROVET</span>
           <h2>Nourish. Grow. Thrive.</h2>
           <p>
             Quality agricultural products, professional expertise and practical

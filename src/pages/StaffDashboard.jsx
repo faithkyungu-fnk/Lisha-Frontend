@@ -151,7 +151,7 @@ export default function StaffDashboard() {
           <div className="admin-brand-mark">L</div>
           <div>
             <strong>LISHA</strong>
-            <span>AGROVITA AGROVET</span>
+            <span>AGROVET STAFF</span>
           </div>
           <button
             type="button"

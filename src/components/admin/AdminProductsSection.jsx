@@ -292,7 +292,7 @@ export default function AdminProductsSection() {
         <div>
           <span className="admin-eyebrow">CATALOGUE MANAGEMENT</span>
           <h2>Products</h2>
-          <p>Manage the products, categories, variants and availability offered by Lisha Agrovita Agrovet.</p>
+          <p>Manage the products, categories, variants and availability offered by Lisha Agrovet.</p>
         </div>
         <div className="admin-heading-actions">
           <button

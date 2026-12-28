@@ -52,14 +52,14 @@ export default function ResetPassword() {
     <main className="auth-page">
       <section className="auth-card">
         <div className="auth-brand">
-          <img src="/lisha-logo.png" alt="Lisha Agrovita Agrovet" />
+          <img src="/brand/logo-on-white.svg" alt="Lisha Agrovet" />
           <span>Nourish. Grow. Thrive.</span>
         </div>
 
         <div className="auth-heading">
           <span className="auth-eyebrow">NEW PASSWORD</span>
           <h1>Reset your password.</h1>
-          <p>Choose a strong new password for your Lisha Agrovita Agrovet account.</p>
+          <p>Choose a strong new password for your Lisha Agrovet account.</p>
         </div>
 
         {!token ? (
@@ -138,7 +138,7 @@ export default function ResetPassword() {
           alt="A smiling farmer checking leafy crops on her farm"
         />
         <div className="auth-side-content">
-          <span className="auth-side-label">LISHA AGROVITA AGROVET</span>
+          <span className="auth-side-label">LISHA AGROVET</span>
           <h2>Nourish. Grow. Thrive.</h2>
           <p>
             Quality agricultural products, professional expertise and practical

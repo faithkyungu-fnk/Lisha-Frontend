@@ -33,7 +33,7 @@ export default function About() {
           <span className="about-eyebrow">GET TO KNOW US</span>
           <h1>Helping Farmers Grow with Confidence.</h1>
           <p>
-            Lisha Agrovita Agrovet is a professional agrovet and farm solutions
+            Lisha Agrovet is a professional agrovet and farm solutions
             business focused on providing quality agricultural inputs,
             livestock products and practical support to farmers.
           </p>
@@ -55,7 +55,7 @@ export default function About() {
         <div className="about-story-image">
           <img
             src="/images/company/image3.jpeg"
-            alt="Lisha Agrovita Agrovet products and agricultural supplies"
+            alt="Lisha Agrovet products and agricultural supplies"
             loading="lazy"
           />
         </div>

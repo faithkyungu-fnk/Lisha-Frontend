@@ -73,7 +73,7 @@ export default function Home() {
             <strong> Better Outcomes.</strong>
           </h1>
           <p className="hero-description">
-            Lisha Agrovita Agrovet is your partner in agriculture, providing quality
+            Lisha Agrovet is your partner in agriculture, providing quality
             agricultural inputs, livestock products and professional farm
             support. We bring products and practical knowledge together to
             help farmers make informed decisions and improve productivity.
@@ -189,7 +189,7 @@ export default function Home() {
       <section
         style={{
           padding: '75px 6%',
-          background: 'var(--section-background, #f5f7f1)',
+          background: 'var(--ds-sunken)',
         }}
       >
         <div style={{ maxWidth: '1150px', margin: '0 auto' }}>
@@ -214,8 +214,8 @@ export default function Home() {
               <article
                 key={topic.title}
                 style={{
-                  background: 'var(--card-background, #ffffff)',
-                  border: '1px solid var(--card-border, #e5e9e1)',
+                  background: 'var(--ds-surface)',
+                  border: '1px solid var(--ds-line)',
                   borderRadius: '14px',
                   padding: '25px',
                 }}
@@ -248,15 +248,15 @@ export default function Home() {
           you need for your farm.
         </p>
         <Link to="/shop" className="closing-button">
-          Shop With Lisha Agrovita Agrovet →
+          Shop With Lisha Agrovet →
         </Link>
       </section>
       {/* FOOTER ACCESS */}
       <footer
         style={{
           padding: '22px 6%',
-          background: '#173d29',
-          color: '#ffffff',
+          background: 'var(--ds-brand-green)',
+          color: 'var(--ds-on-green)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -265,7 +265,7 @@ export default function Home() {
         }}
       >
         <span style={{ fontSize: '13px' }}>
-          © {new Date().getFullYear()} Lisha Agrovita Agrovet. Nourish. Grow. Thrive.
+          © {new Date().getFullYear()} Lisha Agrovet. Nourish. Grow. Thrive.
         </span>
       </footer>
     </main>
