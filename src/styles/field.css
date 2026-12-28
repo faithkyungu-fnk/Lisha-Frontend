@@ -102,7 +102,7 @@ textarea.ds-input {
   outline: 0;
   background: transparent;
   color: inherit;
-  font: 400 var(--ds-text-body) / 1.3 var(--ds-font-body);
+  font: var(--ds-weight-words) var(--ds-text-body) / 1.3 var(--ds-font-display);
 }
 
 /* How many */
