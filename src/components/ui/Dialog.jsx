@@ -11,7 +11,11 @@ export default function Dialog({ open, title, onClose, actions, children }) {
   useEffect(() => {
     const dialog = dialogRef.current
 
-    if (open && !dialog.open) dialog.showModal()
+    if (open && !dialog.open) {
+      dialog.showModal()
+      // Ready to type, when there is something to fill in.
+      dialog.querySelector('input')?.focus()
+    }
     if (!open && dialog.open) dialog.close()
   }, [open])
 

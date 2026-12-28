@@ -52,7 +52,7 @@ export default function Spec() {
       <header className="spec-header">
         <div className="spec-container">
           <div className="ds-bar">
-            <Logo on="orange" height={40} />
+            <Logo on="green" height={40} />
             <ThemeSwitch dark={isDark} onChange={changeTheme} />
           </div>
         </div>

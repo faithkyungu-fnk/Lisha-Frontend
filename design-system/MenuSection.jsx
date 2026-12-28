@@ -1,8 +1,10 @@
-import { Link } from 'react-router-dom'
-import { MessageCircle, Phone, User } from 'lucide-react'
+import { useState } from 'react'
+import { MessageCircle, Phone, Search } from 'lucide-react'
 import Button from '../src/components/ui/Button'
 import CartLink from '../src/components/ui/CartLink'
+import Dialog from '../src/components/ui/Dialog'
 import Logo from '../src/components/ui/Logo'
+import SearchBox from '../src/components/ui/SearchBox'
 import SiteMenu from '../src/components/ui/SiteMenu'
 import Section from './Section'
 
@@ -64,37 +66,52 @@ const PHONE_LINKS = [
   { to: '/shop', label: 'Shop' },
   { to: '/services', label: 'Services' },
   { to: '/training', label: 'Training' },
-  { to: '/faq', label: 'Help' },
-  { to: '/contact', label: 'Contact' },
   { to: '/about', label: 'About' },
+  { to: '/faq', label: 'FAQ' },
+  { to: '/contact', label: 'Contact' },
   { to: '/login', label: 'Your account' },
 ]
 
 export default function MenuSection() {
+  const [searching, setSearching] = useState(false)
+
   return (
     <Section
       title="Menu"
-      note="A rounded bar that floats over the page, orange in both themes. The page you are on is white. An item with an arrow opens a panel. On a narrow screen every page is in one list, with the ways to reach the shop at the bottom. Press the links to try it."
+      note="A rounded bar that floats over the page, green in both themes. The page you are on has a lighter patch behind it. An item with an arrow opens a panel, and search opens a dialog. On a narrow screen every page is in one list, with the ways to reach the shop at the bottom. Press the links to try it."
     >
       <div className="ds-bar">
-        <Logo on="orange" height={40} />
+        <Logo on="green" height={40} />
         <div className="ds-bar-end">
-          <Link to="/login" className="ds-bar-icon ds-wide-only" aria-label="Your account">
-            <User size={24} aria-hidden="true" />
-          </Link>
+          <button
+            type="button"
+            className="ds-bar-icon ds-wide-only"
+            aria-label="Search the shop"
+            aria-haspopup="dialog"
+            onClick={() => setSearching(true)}
+          >
+            <Search size={24} aria-hidden="true" />
+          </button>
           <CartLink count={3} />
+          <a className="ds-pill ds-wide-only" href="https://wa.me/254704158848">
+            <MessageCircle size={20} aria-hidden="true" />
+            WhatsApp us
+          </a>
         </div>
         <SiteMenu links={LINKS} phoneLinks={PHONE_LINKS}>
-          <Button look="ink" href="tel:+254704158848">
+          <Button look="outline" href="tel:+254704158848">
             <Phone size={20} aria-hidden="true" />
             Call 0704 158848
           </Button>
-          <Button look="ink" href="https://wa.me/254704158848">
+          <Button look="outline" href="https://wa.me/254704158848">
             <MessageCircle size={20} aria-hidden="true" />
             WhatsApp
           </Button>
         </SiteMenu>
       </div>
+      <Dialog open={searching} title="Search the shop" onClose={() => setSearching(false)}>
+        <SearchBox label="Feeds, seeds, tools" />
+      </Dialog>
     </Section>
   )
 }

@@ -54,6 +54,17 @@ describe('ShopToolbar', () => {
   })
 })
 
+describe('Dialog with a field', () => {
+  it('is ready to type in when it opens', () => {
+    render(
+      <Dialog open title="Search the shop" onClose={() => {}}>
+        <input aria-label="Search" />
+      </Dialog>
+    )
+    expect(screen.getByRole('textbox', { name: 'Search' })).toHaveFocus()
+  })
+})
+
 describe('SiteMenu', () => {
   it('opens, marks the page you are on, and closes when a link is pressed', async () => {
     render(

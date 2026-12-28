@@ -16,6 +16,15 @@ export default function SiteMenu({ links, phoneLinks = links, top, children }) {
     if (panelRef.current.open) panelRef.current.close()
   }, [location])
 
+  // A phone turned on its side, or a window made wider, has the full bar again.
+  useEffect(() => {
+    const wide = window.matchMedia?.('(min-width: 62rem)')
+    const closeWhenWide = () => wide.matches && panelRef.current.close()
+
+    wide?.addEventListener('change', closeWhenWide)
+    return () => wide?.removeEventListener('change', closeWhenWide)
+  }, [])
+
   return (
     <div className="ds-menu">
       <nav className="ds-menu-row" aria-label="Main menu">
@@ -43,7 +52,7 @@ export default function SiteMenu({ links, phoneLinks = links, top, children }) {
 
       <dialog ref={panelRef} className="ds-menu-panel" aria-label="Menu">
         <div className="ds-menu-top">
-          <Logo on="orange" height={40} />
+          <Logo on="green" height={40} />
           <button
             type="button"
             className="ds-pill"

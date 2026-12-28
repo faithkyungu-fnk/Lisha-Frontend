@@ -1,7 +1,7 @@
-/* The site's bar. It is rounded and floats over the page, orange in both themes */
+/* The site's bar. It is rounded and floats over the page, green in both themes */
 .ds-bar {
-  --ds-focus: var(--ds-ink);
-  --ds-ground: var(--ds-brand-orange);
+  --ds-focus: var(--ds-on-green);
+  --ds-ground: var(--ds-brand-green);
 
   position: relative;
   display: flex;
@@ -9,14 +9,14 @@
   gap: var(--ds-space-4);
   height: 3.75rem;
   padding-inline: var(--ds-space-5) var(--ds-space-2);
-  border: 2px solid var(--ds-brand-green);
+  border: 1px solid rgb(255 255 255 / 0.28); /* shows the bar on a green page */
   border-radius: 10rem;
-  background: var(--ds-brand-orange);
+  background: var(--ds-brand-green);
   box-shadow: 0 1rem 2rem -1.25rem var(--ds-shadow);
-  color: var(--ds-on-orange);
+  color: var(--ds-on-green);
 }
 
-/* The account and the cart, at the far end */
+/* Search, the cart and WhatsApp, at the far end */
 .ds-bar-end {
   display: flex;
   gap: var(--ds-space-1);
@@ -24,8 +24,10 @@
 }
 
 /* On a phone these are in the menu instead */
-.ds-bar .ds-wide-only {
-  display: none;
+@media (max-width: 61.99rem) {
+  .ds-bar .ds-wide-only {
+    display: none;
+  }
 }
 
 .ds-menu ul {
@@ -41,15 +43,20 @@
   text-decoration: none;
 }
 
-/* The words Menu and Close */
+/* A white pill on the bar: Menu, Close and WhatsApp */
 .ds-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
   min-height: 2.75rem;
   padding-inline: var(--ds-space-4);
   border: 0;
   border-radius: 10rem;
-  background: var(--ds-ink);
-  color: var(--ds-on-green);
+  background: var(--ds-on-green);
+  color: var(--ds-ink);
   font: var(--ds-weight-words) var(--ds-text-small) / 1.2 var(--ds-font-display);
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -58,8 +65,8 @@
 }
 
 .ds-menu-panel {
-  --ds-focus: var(--ds-ink);
-  --ds-ground: var(--ds-brand-orange);
+  --ds-focus: var(--ds-on-green);
+  --ds-ground: var(--ds-brand-green);
 
   width: 100%;
   max-width: none;
@@ -68,8 +75,8 @@
   margin: 0;
   padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-5);
   border: 0;
-  background: var(--ds-brand-orange);
-  color: var(--ds-on-orange);
+  background: var(--ds-brand-green);
+  color: var(--ds-on-green);
 }
 
 .ds-menu-panel[open] {
@@ -91,7 +98,7 @@ html:has(.ds-menu-panel[open]) {
 }
 
 .ds-menu-panel li {
-  border-bottom: 2px solid color-mix(in srgb, var(--ds-ink) 22%, transparent);
+  border-bottom: 2px solid rgb(255 255 255 / 0.25);
 }
 
 .ds-menu-panel .ds-menu-link {
@@ -121,21 +128,26 @@ html:has(.ds-menu-panel[open]) {
   margin-top: auto;
   margin-bottom: calc(-1 * var(--ds-space-5));
   padding-block: var(--ds-space-3) var(--ds-space-5);
-  background: var(--ds-brand-orange);
+  background: var(--ds-brand-green);
 }
 
-/* The round tag on the cart says how many */
+/* A picture with no words: search and the cart. Always give it an aria-label */
 .ds-bar-icon {
   position: relative;
   display: grid;
   width: 2.75rem;
   height: 2.75rem;
+  padding: 0;
   place-items: center;
+  border: 0;
   border-radius: 50%;
+  background: transparent;
   color: inherit;
   text-decoration: none;
+  cursor: pointer;
 }
 
+/* The round tag on the cart says how many */
 .ds-cart-count {
   position: absolute;
   top: -0.125rem;
@@ -143,8 +155,8 @@ html:has(.ds-menu-panel[open]) {
   min-width: 1.5rem;
   padding-inline: 0.25rem;
   border-radius: 0.75rem;
-  background: var(--ds-ink);
-  color: var(--ds-maize);
+  background: var(--ds-tomato);
+  color: var(--ds-on-green);
   font: var(--ds-weight-words) var(--ds-text-small) / 1.6 var(--ds-font-display);
   text-align: center;
 }
@@ -164,11 +176,11 @@ html:has(.ds-menu-panel[open]) {
 @media (hover: hover) {
   .ds-bar-icon:hover,
   .ds-menu-row .ds-menu-link:not(.active):hover {
-    background: color-mix(in srgb, var(--ds-ink) 14%, transparent);
+    background: rgb(255 255 255 / 0.12);
   }
 
   .ds-pill:hover {
-    background: var(--ds-brand-green);
+    background: var(--ds-on-green-muted);
   }
 }
 
@@ -180,10 +192,6 @@ html:has(.ds-menu-panel[open]) {
   /* The links come first */
   .ds-bar-end {
     order: 1;
-  }
-
-  .ds-bar .ds-wide-only {
-    display: grid;
   }
 
   .ds-menu > .ds-pill {
@@ -216,7 +224,7 @@ html:has(.ds-menu-panel[open]) {
   }
 
   .ds-menu-row .active {
-    background: var(--ds-on-green);
+    background: rgb(255 255 255 / 0.2);
   }
 }
 
@@ -250,7 +258,7 @@ html:has(.ds-menu-panel[open]) {
 
 /* Its own ring colour, because the panel changes with the theme and the bar does not */
 .ds-menu-groups {
-  --ds-focus: var(--ds-link);
+  --ds-focus: var(--ds-text);
   --ds-ground: var(--ds-surface);
 
   display: grid;
@@ -284,6 +292,5 @@ html:has(.ds-menu-panel[open]) {
 }
 
 .ds-menu-groups li a:hover {
-  background: var(--ds-maize);
-  color: var(--ds-ink);
+  background: var(--ds-sunken);
 }
