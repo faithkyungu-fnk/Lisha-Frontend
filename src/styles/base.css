@@ -1,0 +1,53 @@
+/* Rules that many parts share */
+[class^='ds-'],
+[class*=' ds-'],
+[class^='ds-']::before,
+[class^='ds-']::after {
+  box-sizing: border-box;
+}
+
+/* Read aloud by screen readers, not shown */
+.ds-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Keyboard focus. Two rings, so one of them shows on any colour */
+.ds-button:focus-visible,
+.ds-icon-button:focus-visible,
+.ds-pill:focus-visible,
+.ds-input:focus-visible,
+.ds-search:focus-within,
+.ds-choice:focus-visible,
+.ds-stepper button:focus-visible,
+.ds-product-name a:focus-visible,
+.ds-sack-card a:focus-visible,
+.ds-menu a:focus-visible,
+.ds-menu-link:focus-visible,
+.ds-bar-icon:focus-visible {
+  outline: 3px solid var(--ds-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ds-ground);
+}
+
+/* A painted part of a page. It is the same in light and dark, and so is the ring */
+.ds-on-orange {
+  --ds-focus: var(--ds-ink);
+  --ds-ground: var(--ds-brand-orange);
+
+  background: var(--ds-brand-orange);
+  color: var(--ds-on-orange);
+}
+
+.ds-on-green {
+  --ds-focus: var(--ds-on-green);
+  --ds-ground: var(--ds-brand-green);
+
+  background: var(--ds-brand-green);
+  color: var(--ds-on-green);
+}

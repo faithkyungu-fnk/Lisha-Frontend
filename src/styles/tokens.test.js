@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 // Fails if someone changes a colour and text becomes hard to read.
@@ -51,6 +51,8 @@ const pairs = [
   ['on-hero', 'hero', 4.5],
   ['ink', 'maize', 4.5],
   ['ink', 'leaf', 4.5],
+  ['ink', 'photo', 4.5],
+  ['ink', 'timber', 4.5],
   ['on-green', 'tomato', 4.5],
   ['action', 'hero', 3],
   ['on-green', 'brand-green', 4.5],
@@ -71,9 +73,20 @@ describe.each(Object.entries(themes))('%s theme', (_, colours) => {
   })
 })
 
+// Every style file except the tokens and the font files, joined together
+const folder = new URL('./', import.meta.url)
+const styles = readdirSync(folder)
+  .filter((file) => file.endsWith('.css') && !['tokens.css', 'fonts.css'].includes(file))
+  .map((file) => readFileSync(new URL(file, folder), 'utf8'))
+  .join('\n')
+
 // Every size comes from the type scale, so pages stay in step with each other.
-it('uses no one-off font sizes in the text styles', () => {
-  const styles = readFileSync(new URL('./type.css', import.meta.url), 'utf8')
+it('uses no one-off font sizes in any style file', () => {
   const oneOffs = [...styles.matchAll(/font(?:-size)?:[^;]*?[\d.]+(?:rem|px)[^;]*;/g)]
   expect(oneOffs.map((match) => match[0])).toEqual([])
+})
+
+// Titles take their weight from the title tokens, so no file needs a bold number.
+it('keeps bold for titles', () => {
+  expect(styles).not.toMatch(/font(-weight)?: (bold|[6-9]00)/)
 })
