@@ -1,0 +1,23 @@
+/* Montserrat, for headings, prices, buttons and labels. One file holds every weight.
+   Served by us and not by Google. Licence in public/fonts */
+@font-face {
+  font-family: 'Montserrat';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/Montserrat.woff2') format('woff2');
+}
+
+/* IBM Plex Sans, for paragraphs. Bold is for links and strong words inside them */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/PlexSans-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/PlexSans-Bold.woff2') format('woff2');
+}

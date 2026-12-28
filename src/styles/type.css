@@ -1,0 +1,77 @@
+/* Text styles. Seven sizes, all from tokens.css. */
+.ds-display,
+.ds-h1,
+.ds-h2,
+.ds-h3 {
+  margin: 0;
+  color: inherit;
+  text-wrap: balance;
+}
+
+.ds-display,
+.ds-h1,
+.ds-h2 {
+  /* Big letters carry empty space on their left. This pulls them back in line
+     with the paragraph under them */
+  margin-left: -0.04em;
+  font-family: var(--ds-font-display);
+  font-weight: var(--ds-weight-heading);
+  letter-spacing: -0.045em;
+}
+
+.ds-display {
+  font-size: var(--ds-text-display);
+  line-height: 1;
+}
+
+.ds-h1 {
+  font-size: var(--ds-text-h1);
+  line-height: 1.08;
+}
+
+.ds-h2 {
+  font-size: var(--ds-text-h2);
+  font-weight: var(--ds-weight-title);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.ds-h3 {
+  font: var(--ds-weight-title) var(--ds-text-h3) / 1.3 var(--ds-font-display);
+  letter-spacing: normal;
+}
+
+.ds-lead {
+  margin: 0;
+  font-size: var(--ds-text-lead);
+}
+
+.ds-muted {
+  color: var(--ds-text-muted);
+}
+
+.ds-small {
+  font-size: var(--ds-text-small);
+}
+
+.ds-link {
+  color: var(--ds-link);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.ds-link:hover {
+  text-decoration-thickness: 3px;
+}
+
+.ds-link:focus-visible {
+  outline: 3px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+
+.ds-error {
+  margin: 0;
+  color: var(--ds-danger-text);
+  font-size: var(--ds-text-small);
+  font-weight: 700;
+}

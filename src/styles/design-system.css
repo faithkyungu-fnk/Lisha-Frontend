@@ -1,0 +1,5 @@
+/* The one file to import */
+@import './fonts.css';
+@import './tokens.css';
+@import './type.css';
+@import './theme-switch.css';

@@ -1,0 +1,69 @@
+/* Theme switch: one goes down behind the edge while the other comes up */
+.ds-theme-switch {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ds-theme-switch svg {
+  grid-area: 1 / 1;
+  transition: transform var(--ds-spring-speed) var(--ds-spring);
+}
+
+.ds-theme-switch .ds-sun,
+.ds-theme-switch.is-dark .ds-moon {
+  transform: translateY(2.75rem) rotate(-120deg);
+}
+
+.ds-theme-switch.is-dark .ds-sun {
+  transform: none;
+}
+
+@media (hover: hover) {
+  .ds-theme-switch:not(.is-dark):hover .ds-moon {
+    transform: rotate(-18deg);
+  }
+
+  .ds-theme-switch.is-dark:hover .ds-sun {
+    transform: rotate(45deg);
+  }
+}
+
+.ds-theme-switch:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}
+
+/* The new theme spreads out from the switch: see revealTheme.js */
+.ds-revealing::view-transition-old(root),
+.ds-revealing::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Three rings of water, just behind the edge of the new theme */
+.ds-rings {
+  position: fixed;
+  z-index: 999;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    transparent 58%,
+    var(--ds-ring) 64%,
+    transparent 70%,
+    transparent 74%,
+    var(--ds-ring) 81%,
+    transparent 87%,
+    var(--ds-ring) 97%,
+    transparent
+  );
+}

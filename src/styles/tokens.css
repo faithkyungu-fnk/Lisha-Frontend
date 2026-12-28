@@ -1,0 +1,123 @@
+/*
+  Lisha Agrovet design tokens.
+  Colours come from the logo file; the names say what each colour is for.
+  Components use these names, never raw hex values. They all start with
+  "--ds-" so they never clash with the names in index.css.
+*/
+
+/* data-theme also works on one part of a page, not only on the whole page */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Brand: the same in both themes */
+  --ds-brand-green: #254d27;
+  --ds-brand-orange: #f9a01b;
+  --ds-on-green: #ffffff;
+  --ds-on-green-muted: #cfdccb;
+  --ds-on-orange: #102a17;
+
+  /* Paint: the colours of the drawings in the logo. Behind text, never text themselves */
+  --ds-maize: #fcd404;
+  --ds-leaf: #91bc4f;
+  --ds-tomato: #c62d27;
+  --ds-ink: #102a17;
+
+  /* The first thing people see on a page */
+  --ds-hero: #f9a01b;
+  --ds-on-hero: #102a17;
+
+  /* Surfaces */
+  --ds-ground: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-quiet: #f5f8f2;
+  --ds-sunken: #eaf3dd;
+
+  /* Text */
+  --ds-text: #18261b;
+  --ds-text-muted: #52604f;
+  --ds-link: #2f6b34;
+
+  /* Lines */
+  --ds-line: #d8e0d3;
+  --ds-line-control: #7f8f7c;
+
+  /* Main action */
+  --ds-action: #254d27;
+  --ds-action-hover: #18381b;
+  --ds-on-action: #ffffff;
+  --ds-focus: #2f6b34;
+
+  /* Status: always shown with a word */
+  --ds-success-text: #1f6428;
+  --ds-success-bg: #e3f1df;
+  --ds-warning-text: #7d4a00;
+  --ds-warning-bg: #fff0d6;
+  --ds-danger-text: #a8241c;
+  --ds-danger-bg: #fde9e6;
+  --ds-info-text: #1f5673;
+  --ds-info-bg: #e2f0f6;
+  --ds-neutral-text: #47544a;
+  --ds-neutral-bg: #e9ede6;
+
+  /* Type: two fonts, seven sizes */
+  --ds-font-display: 'Montserrat', system-ui, sans-serif;
+  --ds-weight-heading: 800;
+  --ds-weight-title: 600;
+  --ds-font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --ds-text-display: clamp(3.25rem, 1.9rem + 6.2vw, 7rem);
+  --ds-text-h1: clamp(2.25rem, 1.7rem + 2.6vw, 3.75rem);
+  --ds-text-h2: clamp(1.75rem, 1.45rem + 1.3vw, 2.375rem);
+  --ds-text-h3: 1.375rem;
+  --ds-text-lead: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --ds-text-body: 1.0625rem;
+  --ds-text-small: 0.9375rem;
+  --ds-leading-text: 1.5;
+
+  /* Theme switch */
+  --ds-spring: linear(0, 0.045, 0.156, 0.3, 0.453, 0.601, 0.731, 0.839, 0.924, 0.986, 1.028, 1.054, 1.066, 1.068, 1.064, 1.056, 1.046, 1.035, 1.025, 1.017, 1.01, 1.004, 1, 0.998, 0.996, 0.995, 0.995, 0.996, 1);
+  --ds-spring-speed: 700ms;
+  --ds-ring: rgb(145 188 79 / 35%);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ds-hero: #254d27;
+  --ds-on-hero: #ffffff;
+
+  --ds-ground: #0d1a10;
+  --ds-surface: #1a2a1e;
+  --ds-quiet: #121e15;
+  --ds-sunken: #23372a;
+
+  --ds-text: #eef3ea;
+  --ds-text-muted: #b0bfae;
+  --ds-link: #a5cf6b;
+
+  --ds-line: #31473a;
+  --ds-line-control: #789079;
+
+  /* Dark green disappears on a dark page, so the main action turns orange */
+  --ds-action: #f9a01b;
+  --ds-action-hover: #ffb74a;
+  --ds-on-action: #102a17;
+  --ds-focus: #f9a01b;
+
+  --ds-success-text: #a9dc9a;
+  --ds-success-bg: #1f3d24;
+  --ds-warning-text: #ffc873;
+  --ds-warning-bg: #3d2c10;
+  --ds-danger-text: #ffaca2;
+  --ds-danger-bg: #45201d;
+  --ds-info-text: #a3d3ea;
+  --ds-info-bg: #183746;
+  --ds-neutral-text: #c4cfc2;
+  --ds-neutral-bg: #2b3a30;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-spring-speed: 0ms;
+  }
+}
