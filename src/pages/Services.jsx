@@ -149,12 +149,12 @@ export default function Services() {
           <span className="services-eyebrow">LET'S TALK ABOUT YOUR FARM</span>
           <h2>Have a farming challenge? Let's work through it together.</h2>
           <p>
-            Get in touch with Lisha Agrovita Agrovet and tell us what kind of support
+            Get in touch with Lisha Agrovet and tell us what kind of support
             you need.
           </p>
         </div>
         <Link to="/contact" className="services-button cta-button">
-          Contact Lisha Agrovita Agrovet <span aria-hidden="true">→</span>
+          Contact Lisha Agrovet <span aria-hidden="true">→</span>
         </Link>
       </section>
     </main>

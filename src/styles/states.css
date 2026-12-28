@@ -1,0 +1,57 @@
+/* Loading: a seam being sewn, with the words under it */
+.ds-loading {
+  display: grid;
+  gap: var(--ds-space-3);
+  padding-block: var(--ds-space-5);
+  color: var(--ds-text);
+  font-family: var(--ds-font-display);
+  font-weight: var(--ds-weight-words);
+}
+
+.ds-loading::before {
+  --ds-thread: var(--ds-brand-orange);
+
+  width: 8.75rem;
+}
+
+/* Loading products: an empty shelf with blank tags */
+.ds-shelf-loading .ds-tag {
+  width: 5.5rem;
+  height: 2.25rem;
+  margin: -0.125rem auto var(--ds-space-4);
+}
+
+.ds-shelf-loading .ds-line {
+  display: block;
+  width: 60%;
+  height: 1rem;
+  margin: 0 auto var(--ds-space-6);
+  border-radius: 0.25rem;
+  background: var(--ds-sunken);
+}
+
+/* Nothing here, or something went wrong */
+.ds-message {
+  display: grid;
+  gap: var(--ds-space-5);
+}
+
+.ds-message .ds-stand {
+  height: 13rem;
+}
+
+.ds-message-words {
+  display: grid;
+  align-content: center;
+  gap: var(--ds-space-3);
+}
+
+.ds-message p {
+  margin: 0;
+}
+
+@media (min-width: 62rem) {
+  .ds-message {
+    grid-template-columns: 1fr 1.4fr;
+  }
+}

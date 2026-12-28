@@ -1,0 +1,40 @@
+/*
+  The seam that sews a feed sack shut. It marks what you can press or open:
+  the main button, a dialog and a sack card. While something loads, it runs.
+*/
+.ds-button--main::before,
+.ds-tape::before,
+.ds-loading::before {
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ds-thread) 0 0.625rem,
+    transparent 0.625rem 0.875rem
+  );
+  content: '';
+}
+
+/* The paper strip folded over the top of a sack, sewn through */
+.ds-tape {
+  --ds-thread: var(--ds-ink);
+
+  display: grid;
+  align-items: center;
+  height: 1.125rem;
+  background: var(--ds-brand-orange);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-button--main:hover::before,
+  .ds-button.is-busy::before,
+  .ds-loading::before {
+    animation: ds-sew 500ms linear infinite;
+  }
+}
+
+/* One stitch and one gap, so the end of the loop meets the start */
+@keyframes ds-sew {
+  to {
+    background-position: 0.875rem 0;
+  }
+}

@@ -5,8 +5,8 @@
 }
 
 :root[data-theme='light'] body {
-  background: #fffdf7;
-  color: #243b2b;
+  background: var(--ds-ground);
+  color: var(--ds-text);
 }
 
 /* DARK THEME */
@@ -15,96 +15,96 @@
 }
 
 :root[data-theme='dark'] body {
-  background: #101a14;
-  color: #e8efe9;
+  background: var(--ds-ground);
+  color: var(--ds-text);
 }
 
 /* NAVBAR */
 :root[data-theme='dark'] .site-header {
-  background: rgba(23, 37, 27, 0.97);
-  border-bottom-color: #304536;
+  background: var(--ds-surface);
+  border-bottom-color: var(--ds-line);
 }
 
 :root[data-theme='dark'] .nav-links a {
-  color: #dce8dd;
+  color: var(--ds-text);
 }
 
 :root[data-theme='dark'] .nav-links a:hover,
 :root[data-theme='dark'] .nav-links a.active {
-  color: #79c58b;
-  background: rgba(121, 197, 139, 0.12);
+  color: var(--ds-link);
+  background: var(--ds-sunken);
 }
 
 :root[data-theme='dark'] .navbar-menu {
-  background: #17251b;
-  border-color: #304536;
+  background: var(--ds-surface);
+  border-color: var(--ds-line);
   box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
 }
 
 :root[data-theme='dark'] .navbar-actions {
-  border-top-color: #304536;
+  border-top-color: var(--ds-line);
 }
 
 :root[data-theme='dark'] .settings-link {
-  color: #dce8dd;
+  color: var(--ds-text);
 }
 
 :root[data-theme='dark'] .settings-link:hover,
 :root[data-theme='dark'] .settings-link.active {
-  color: #79c58b;
+  color: var(--ds-link);
 }
 
 :root[data-theme='dark'] .nav-user,
 :root[data-theme='dark'] .nav-session-status {
-  color: #b5c4b8;
+  color: var(--ds-text-muted);
 }
 
 :root[data-theme='dark'] .nav-toggle {
-  background: #1b2a20;
-  border-color: #35483a;
+  background: var(--ds-surface);
+  border-color: var(--ds-line-control);
 }
 
 :root[data-theme='dark'] .nav-toggle:hover {
-  background: #243a2b;
-  border-color: #45614d;
+  background: var(--ds-sunken);
+  border-color: var(--ds-line-control);
 }
 
 :root[data-theme='dark'] .nav-toggle-bar {
-  background: #dce8dd;
+  background: var(--ds-action);
 }
 
 :root[data-theme='dark'] .nav-button-outline {
   background: transparent;
-  color: #dce8dd;
-  border-color: #45614d;
+  color: var(--ds-text);
+  border-color: var(--ds-line-control);
 }
 
 :root[data-theme='dark'] .nav-button-outline:hover {
-  background: rgba(121, 197, 139, 0.12);
-  border-color: #79c58b;
-  color: #dce8dd;
+  background: var(--ds-sunken);
+  border-color: var(--ds-link);
+  color: var(--ds-text);
 }
 
 :root[data-theme='dark'] .nav-toggle:focus-visible,
 :root[data-theme='dark'] .nav-links a:focus-visible,
 :root[data-theme='dark'] .nav-button:focus-visible {
-  outline-color: #79c58b;
+  outline-color: var(--ds-link);
 }
 
 :root[data-theme='dark'] .navbar-actions .settings-link {
-  background: #1b2a20;
+  background: var(--ds-surface);
 }
 
 @media (max-width: 920px) {
   :root[data-theme='dark'] .settings-link {
-    background: #1b2a20;
+    background: var(--ds-surface);
   }
 }
 
 /* HOMEPAGE */
 :root[data-theme='dark'] .home-page {
-  background: #101a14;
-  color: #e8efe9;
+  background: var(--ds-ground);
+  color: var(--ds-text);
 }
 
 :root[data-theme='dark'] .hero-content h1,
@@ -112,7 +112,7 @@
 :root[data-theme='dark'] .category-content h3,
 :root[data-theme='dark'] .services-intro h2,
 :root[data-theme='dark'] .service-card h3 {
-  color: #e8f1e8;
+  color: var(--ds-text);
 }
 
 :root[data-theme='dark'] .hero-description,
@@ -120,112 +120,112 @@
 :root[data-theme='dark'] .category-content p,
 :root[data-theme='dark'] .services-intro p,
 :root[data-theme='dark'] .service-card p {
-  color: #b5c4b8;
+  color: var(--ds-text-muted);
 }
 
 :root[data-theme='dark'] .hero-label {
-  background: #3b3520;
-  color: #f5c842;
+  background: var(--ds-warning-bg);
+  color: var(--ds-warning-text);
 }
 
 :root[data-theme='dark'] .hero-points span {
-  color: #b9d6bf;
+  color: var(--ds-text-muted);
 }
 
 :root[data-theme='dark'] .secondary-button {
-  color: #e8efe9;
-  border-color: #d6a928;
+  color: var(--ds-text);
+  border-color: var(--ds-brand-orange);
 }
 
 :root[data-theme='dark'] .secondary-button:hover {
-  background: #303523;
+  background: var(--ds-sunken);
 }
 
 :root[data-theme='dark'] .category-card,
 :root[data-theme='dark'] .service-card {
-  background: #1b2a20;
-  border-color: #35483a;
+  background: var(--ds-surface);
+  border-color: var(--ds-line-control);
 }
 
 :root[data-theme='dark'] .category-link,
 :root[data-theme='dark'] .service-card a {
-  color: #83d398;
+  color: var(--ds-link);
 }
 
 :root[data-theme='dark'] .services-section {
-  background: #17251b;
+  background: var(--ds-surface);
 }
 
 :root[data-theme='dark'] .service-number {
-  color: #758779;
+  color: var(--ds-text-muted);
 }
 
 :root[data-theme='dark'] .service-icon {
-  background: #3b3520;
+  background: var(--ds-warning-bg);
 }
 
 /* SHOP PAGE */
 :root[data-theme='dark'] .shop-page {
-  background: #101a14;
-  color: #e8efe9;
+  background: var(--ds-ground);
+  color: var(--ds-text);
 }
 
 :root[data-theme='dark'] .shop-container {
-  color: #e8efe9;
+  color: var(--ds-text);
 }
 
 :root[data-theme='dark'] .shop-topbar h2,
 :root[data-theme='dark'] .results-heading h2,
 :root[data-theme='dark'] .product-information h3 {
-  color: #e8efe9;
+  color: var(--ds-text);
 }
 
 :root[data-theme='dark'] .shop-topbar p,
 :root[data-theme='dark'] .results-heading span,
 :root[data-theme='dark'] .product-information p {
-  color: #b5c4b8;
+  color: var(--ds-text-muted);
 }
 
 :root[data-theme='dark'] .cart-summary,
 :root[data-theme='dark'] .product-card {
-  background: #1b2a20;
-  border-color: #35483a;
+  background: var(--ds-surface);
+  border-color: var(--ds-line-control);
 }
 
 :root[data-theme='dark'] .cart-summary small,
 :root[data-theme='dark'] .product-price small {
-  color: #b5c4b8;
+  color: var(--ds-text-muted);
 }
 
 :root[data-theme='dark'] .shop-controls input {
-  background: #1b2a20;
-  border-color: #405745;
-  color: #f0f5f0;
+  background: var(--ds-surface);
+  border-color: var(--ds-line-control);
+  color: var(--ds-text);
 }
 
 :root[data-theme='dark'] .shop-controls input::placeholder {
-  color: #9aaa9e;
+  color: var(--ds-text-muted);
 }
 
 :root[data-theme='dark'] .category-filters button {
-  background: #1b2a20;
-  border-color: #405745;
-  color: #dce8dd;
+  background: var(--ds-surface);
+  border-color: var(--ds-line-control);
+  color: var(--ds-text);
 }
 
 :root[data-theme='dark'] .category-filters button:hover,
 :root[data-theme='dark'] .category-filters button.selected {
-  background: #246b3b;
-  border-color: #246b3b;
-  color: #fff;
+  background: var(--ds-action-hover);
+  border-color: var(--ds-action-hover);
+  color: var(--ds-on-action);
 }
 
 :root[data-theme='dark'] .product-card-bottom {
-  border-top-color: #35483a;
+  border-top-color: var(--ds-line-control);
 }
 
 :root[data-theme='dark'] .empty-products {
-  color: #b5c4b8;
+  color: var(--ds-text-muted);
 }
 
 /* GENERAL */
@@ -234,55 +234,61 @@
 }
 
 :root[data-theme='dark'] .app-shell main:not(.home-page):not(.shop-page) {
-  color: #e8efe9;
+  color: var(--ds-text);
 }
 
 
 /* SETTINGS PAGE */
 :root[data-theme='dark'] .settings-page {
-  background: #101a14;
-  color: #e8efe9;
+  background: var(--ds-ground);
+  color: var(--ds-text);
 }
 
 :root[data-theme='dark'] .settings-heading h1,
 :root[data-theme='dark'] .settings-panel h2,
 :root[data-theme='dark'] .theme-choice-row strong {
-  color: #e8efe9;
+  color: var(--ds-text);
 }
 
 :root[data-theme='dark'] .settings-heading p,
 :root[data-theme='dark'] .settings-panel-heading p,
 :root[data-theme='dark'] .theme-choice-row p,
 :root[data-theme='dark'] .settings-footnote {
-  color: #b5c4b8;
+  color: var(--ds-text-muted);
 }
 
 :root[data-theme='dark'] .settings-panel {
-  background: #1b2a20;
-  border-color: #35483a;
+  background: var(--ds-surface);
+  border-color: var(--ds-line-control);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
 }
 
 :root[data-theme='dark'] .settings-panel-heading,
 :root[data-theme='dark'] .settings-footnote {
-  border-color: #35483a;
+  border-color: var(--ds-line-control);
 }
 
 :root[data-theme='dark'] .settings-icon {
-  background: #3b3520;
-  color: #f5c842;
+  background: var(--ds-warning-bg);
+  color: var(--ds-warning-text);
 }
 
 :root[data-theme='dark'] .theme-switch {
-  background: #526356;
+  background: var(--ds-action);
 }
 
 :root[data-theme='dark'] .theme-switch.is-active {
-  background: #247b43;
+  background: var(--ds-action);
 }
 
 
 :root[data-theme='dark'] .learning-topic-icon {
-  background: #3b3520;
-  color: #f5c842;
+  background: var(--ds-warning-bg);
+  color: var(--ds-warning-text);
+}
+
+/* LOGO: the version made for dark backgrounds */
+:root[data-theme='dark'] .brand-logo,
+:root[data-theme='dark'] img[src='/brand/logo-on-white.svg'] {
+  content: url('/brand/logo-on-green.svg');
 }

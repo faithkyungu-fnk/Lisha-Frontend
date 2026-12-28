@@ -6,7 +6,7 @@ const FILES = '/design-system/logo'
 const GROUPS = {
   'Main logo': [
     ['/brand/logo-on-white.svg', 'white', 'On white', 'White pages, letterheads'],
-    ['/brand/logo-on-green.svg', 'green', 'On green', 'Site header and footer, aprons'],
+    ['/brand/logo-on-green.svg', 'green', 'On green', 'Site footer, aprons'],
     ['/brand/logo-on-orange.svg', 'orange', 'On orange', 'Leaf and Agrovet turn white'],
   ],
   'One colour': [

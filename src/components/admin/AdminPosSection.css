@@ -18,7 +18,7 @@
 .admin-pos-receipt-toolbar h2 {
   margin: 5px 0 6px;
   font-size: 23px;
-  font-weight: 750;
+  font-weight: var(--ds-weight-heading);
   letter-spacing: -0.5px;
 }
 
@@ -89,7 +89,7 @@
 .admin-pos-section-heading h3 {
   margin: 0 0 5px;
   font-size: 15px;
-  font-weight: 750;
+  font-weight: var(--ds-weight-title);
 }
 
 .admin-pos-section-heading p {
@@ -114,7 +114,7 @@
   border: 1px solid var(--admin-border);
   border-radius: 8px;
   color: var(--admin-muted);
-  background: var(--admin-bg, #f8faf8);
+  background: var(--admin-bg, var(--ds-quiet));
 }
 
 .admin-pos-search:focus-within {
@@ -160,7 +160,7 @@
   border: 1px solid var(--admin-border);
   border-radius: 20px;
   background: var(--admin-white);
-  color: #56645a;
+  color: var(--ds-text-muted);
   font: inherit;
   font-size: 10px;
   cursor: pointer;
@@ -170,7 +170,7 @@
 .admin-pos-categories button:hover,
 .admin-pos-categories button.active {
   border-color: var(--admin-green);
-  background: #edf4ee;
+  background: var(--ds-quiet);
   color: var(--admin-green-dark);
 }
 
@@ -281,9 +281,9 @@
   gap: 4px;
   min-height: 29px;
   padding: 0 9px;
-  border: 1px solid #cbd9cd;
+  border: 1px solid var(--ds-line);
   border-radius: 6px;
-  background: #edf4ee;
+  background: var(--ds-quiet);
   color: var(--admin-green-dark);
   font: inherit;
   font-size: 10px;
@@ -293,7 +293,7 @@
 
 .admin-pos-variant-action button:hover:not(:disabled) {
   border-color: var(--admin-green);
-  background: #e1eee3;
+  background: var(--ds-sunken);
 }
 
 .admin-pos-variant-action button:disabled {
@@ -371,7 +371,7 @@
   gap: 6px;
   padding: 6px 9px;
   border-radius: 20px;
-  background: #edf4ee;
+  background: var(--ds-quiet);
   color: var(--admin-green-dark);
   font-size: 10px;
   font-weight: 700;
@@ -427,7 +427,7 @@
   border: 1px solid var(--admin-border);
   border-radius: 6px;
   background: var(--admin-white);
-  color: #a34c43;
+  color: var(--ds-danger-text);
   cursor: pointer;
 }
 
@@ -554,7 +554,7 @@
 
 .admin-pos-payment-methods button.active {
   border-color: var(--admin-green);
-  background: #edf4ee;
+  background: var(--ds-quiet);
   color: var(--admin-green-dark);
 }
 
@@ -588,12 +588,12 @@
 .admin-pos-change {
   padding: 10px 11px;
   border-radius: 7px;
-  background: var(--admin-bg, #f6f8f5);
+  background: var(--admin-bg, var(--ds-quiet));
 }
 
 .admin-pos-validation {
   margin: -5px 0 0;
-  color: #a34c43;
+  color: var(--ds-danger-text);
   font-size: 10px;
 }
 
@@ -633,22 +633,22 @@
 }
 
 .admin-pos-alert-warning {
-  border-color: #ead9a7;
-  background: #fff9e9;
-  color: #775a13;
+  border-color: var(--ds-line);
+  background: var(--ds-warning-bg);
+  color: var(--ds-warning-text);
 }
 
 .admin-pos-alert-error {
-  border-color: #efc7c3;
-  background: #fff1ef;
-  color: #963c35;
+  border-color: var(--ds-line);
+  background: var(--ds-danger-bg);
+  color: var(--ds-danger-text);
 }
 
 .admin-pos-alert-success {
   align-items: center;
-  border-color: #c9e2ce;
-  background: #edf7ef;
-  color: #245b3b;
+  border-color: var(--ds-line);
+  background: var(--ds-quiet);
+  color: var(--ds-link);
 }
 
 .admin-pos-alert-success button {
@@ -677,8 +677,8 @@
   gap: 8px;
   padding: 10px;
   border-radius: 7px;
-  background: #fff1ef;
-  color: #963c35;
+  background: var(--ds-danger-bg);
+  color: var(--ds-danger-text);
   font-size: 10px;
 }
 
@@ -723,8 +723,8 @@
   padding: 34px;
   border: 1px solid var(--admin-border);
   border-radius: 10px;
-  background: white;
-  color: #202820;
+  background: var(--ds-surface);
+  color: var(--ds-text);
   box-shadow: 0 5px 22px #173d290a;
 }
 
@@ -740,21 +740,21 @@
   height: 45px;
   margin: 0 auto 10px;
   border-radius: 12px;
-  background: #245b3b;
-  color: white;
+  background: var(--ds-brand-green);
+  color: var(--ds-on-green);
   font-size: 15px;
   font-weight: 800;
 }
 
 .admin-pos-receipt-brand h2 {
   margin: 0;
-  color: #202820;
+  color: var(--ds-text);
   font-size: 19px;
 }
 
 .admin-pos-receipt-brand p {
   margin: 5px 0 0;
-  color: #68736a;
+  color: var(--ds-text-muted);
   font-size: 11px;
 }
 
@@ -764,9 +764,9 @@
   justify-content: center;
   gap: 7px;
   padding: 10px;
-  border-top: 1px dashed #cbd5cc;
-  border-bottom: 1px dashed #cbd5cc;
-  color: #245b3b;
+  border-top: 1px dashed var(--ds-line);
+  border-bottom: 1px dashed var(--ds-line);
+  color: var(--ds-link);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -788,12 +788,12 @@
 
 .admin-pos-receipt-meta strong {
   overflow-wrap: anywhere;
-  color: #202820;
+  color: var(--ds-text);
   font-size: 11px;
 }
 
 .admin-pos-receipt-items {
-  border-top: 1px solid #dfe5df;
+  border-top: 1px solid var(--ds-line);
 }
 
 .admin-pos-receipt-row {
@@ -802,8 +802,8 @@
   align-items: center;
   gap: 10px;
   padding: 12px 0;
-  border-bottom: 1px solid #edf0ed;
-  color: #202820;
+  border-bottom: 1px solid var(--ds-line);
+  color: var(--ds-text);
   font-size: 11px;
 }
 
@@ -823,12 +823,12 @@
 }
 
 .admin-pos-receipt-row small {
-  color: #68736a;
+  color: var(--ds-text-muted);
   font-size: 9px;
 }
 
 .admin-pos-receipt-header {
-  color: #68736a;
+  color: var(--ds-text-muted);
   font-size: 9px;
   font-weight: 750;
   text-transform: uppercase;
@@ -850,33 +850,33 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: #68736a;
+  color: var(--ds-text-muted);
   font-size: 11px;
 }
 
 .admin-pos-receipt-totals strong {
-  color: #202820;
+  color: var(--ds-text);
 }
 
 .admin-pos-receipt-totals .admin-pos-receipt-grand-total {
   padding: 12px 0;
-  border-top: 1px solid #dfe5df;
-  border-bottom: 1px solid #dfe5df;
-  color: #202820;
+  border-top: 1px solid var(--ds-line);
+  border-bottom: 1px solid var(--ds-line);
+  color: var(--ds-text);
   font-size: 13px;
   font-weight: 800;
 }
 
 .admin-pos-receipt-grand-total strong {
-  color: #245b3b;
+  color: var(--ds-link);
   font-size: 16px;
 }
 
 .admin-pos-receipt-footer {
   margin: 24px 0 0;
   padding-top: 15px;
-  border-top: 1px dashed #cbd5cc;
-  color: #68736a;
+  border-top: 1px dashed var(--ds-line);
+  color: var(--ds-text-muted);
   font-size: 10px;
   text-align: center;
 }

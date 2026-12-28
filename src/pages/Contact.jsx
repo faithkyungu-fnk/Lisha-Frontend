@@ -26,7 +26,7 @@ export default function Contact() {
     event.preventDefault()
 
     const message = [
-      'Hello Lisha Agrovita Agrovet,',
+      'Hello Lisha Agrovet,',
       '',
       `My name is ${form.name}.`,
       `My phone number is ${form.phone}.`,
@@ -50,7 +50,7 @@ export default function Contact() {
           <h1>Let's talk about your farm.</h1>
           <p>
             Have a question about a product, need farming advice or want to
-            learn more about our services? Reach out to the Lisha Agrovita Agrovet team.
+            learn more about our services? Reach out to the Lisha Agrovet team.
           </p>
           <a href="#contact-details" className="contact-primary-button">
             Get in touch <span aria-hidden="true">↓</span>
@@ -112,7 +112,7 @@ export default function Contact() {
               </span>
               <div className="contact-map-embed">
                 <iframe
-                  title="Lisha Agrovita Agrovet location map"
+                  title="Lisha Agrovet location map"
                   src={MAPS_EMBED_URL}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -137,7 +137,7 @@ export default function Contact() {
           <a
             className="contact-whatsapp-button"
             href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-              'Hello Lisha Agrovita Agrovet, I would like to make an enquiry.'
+              'Hello Lisha Agrovet, I would like to make an enquiry.'
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -218,7 +218,7 @@ export default function Contact() {
       </section>
 
       <section className="contact-bottom">
-        <span className="contact-eyebrow">LISHA AGROVITA AGROVET</span>
+        <span className="contact-eyebrow">LISHA AGROVET</span>
         <h2>Your farming journey matters to us.</h2>
         <p>Quality Products. Professional Expertise. Practical Support.</p>
       </section>

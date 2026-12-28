@@ -56,7 +56,6 @@
 
 .ds-link {
   color: var(--ds-link);
-  font-weight: 700;
   text-underline-offset: 0.2em;
 }
 
@@ -73,5 +72,4 @@
   margin: 0;
   color: var(--ds-danger-text);
   font-size: var(--ds-text-small);
-  font-weight: 700;
 }
