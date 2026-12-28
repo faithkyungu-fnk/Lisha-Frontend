@@ -1,0 +1,57 @@
+/* On a phone each row becomes a small list. Give every td a data-label */
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ds-text);
+  text-align: left;
+}
+
+.ds-table th,
+.ds-table td {
+  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-3) 0;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.ds-table th {
+  border-bottom: 3px dashed var(--ds-line-control);
+  font: var(--ds-weight-words) var(--ds-text-small) / 1.3 var(--ds-font-display);
+}
+
+.ds-table .ds-number {
+  padding-right: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: right;
+}
+
+@media (max-width: 40rem) {
+  .ds-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .ds-table tr {
+    display: block;
+    padding-block: var(--ds-space-3);
+    border-bottom: 3px dashed var(--ds-line-control);
+  }
+
+  .ds-table td,
+  .ds-table .ds-number {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ds-space-4);
+    padding: var(--ds-space-1) 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .ds-table td::before {
+    color: var(--ds-text-muted);
+    font-size: var(--ds-text-small);
+    content: attr(data-label);
+  }
+}

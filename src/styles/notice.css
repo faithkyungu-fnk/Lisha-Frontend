@@ -1,0 +1,21 @@
+/* A tinted box: its colour and its icon say what kind of news it is */
+.ds-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-4) 1.125rem;
+  border-radius: 0.5rem;
+}
+
+.ds-notice svg {
+  flex: none;
+  margin-top: 0.125rem;
+}
+
+.ds-notice p {
+  margin: 0;
+}
+
+.ds-notice a {
+  color: inherit;
+}
