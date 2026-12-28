@@ -87,7 +87,7 @@ Before you add something new, ask which of the three it is. If it is none of the
 | `Loading`, `LoadingShelf` | Something is on its way | the words |
 | `ShelfMessage` | Nothing here, or something went wrong | `title`, `art`, `problem`, `actions` |
 
-Some are classes only. `ds-bar` is the rounded green bar at the top of every page. `ds-pill` is a white button on it. `ds-card` is a plain box for an order or a booking. `ds-on-orange` and `ds-on-green` paint a section and keep the keyboard ring easy to see on it. `ds-table` is for the staff and admin pages. Give each `<td>` a `data-label`, which becomes its label on a phone.
+Some are classes only. `ds-bar` is the rounded green bar at the top of every page. `ds-pill` is a white button on it. Put `WhatsAppIcon` beside the word WhatsApp. Every other icon comes from `lucide-react`. `ds-card` is a plain box for an order or a booking. `ds-on-orange` and `ds-on-green` paint a section and keep the keyboard ring easy to see on it. `ds-table` is for the staff and admin pages. Give each `<td>` a `data-label`, which becomes its label on a phone.
 
 ### A product
 

@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { MessageCircle, Phone, Search } from 'lucide-react'
+import { Phone, Search } from 'lucide-react'
 import Button from '../src/components/ui/Button'
 import CartLink from '../src/components/ui/CartLink'
 import Dialog from '../src/components/ui/Dialog'
 import Logo from '../src/components/ui/Logo'
 import SearchBox from '../src/components/ui/SearchBox'
 import SiteMenu from '../src/components/ui/SiteMenu'
+import WhatsAppIcon from '../src/components/ui/WhatsAppIcon'
 import Section from './Section'
 
 // An item with groups opens a panel. The rest go straight to a page.
@@ -94,8 +95,8 @@ export default function MenuSection() {
           </button>
           <CartLink count={3} />
           <a className="ds-pill ds-wide-only" href="https://wa.me/254704158848">
-            <MessageCircle size={20} aria-hidden="true" />
-            WhatsApp us
+            <WhatsAppIcon size={20} />
+            WhatsApp
           </a>
         </div>
         <SiteMenu links={LINKS} phoneLinks={PHONE_LINKS}>
@@ -104,7 +105,7 @@ export default function MenuSection() {
             Call 0704 158848
           </Button>
           <Button look="outline" href="https://wa.me/254704158848">
-            <MessageCircle size={20} aria-hidden="true" />
+            <WhatsAppIcon size={20} />
             WhatsApp
           </Button>
         </SiteMenu>
