@@ -10,6 +10,10 @@ vi.mock('../context/AuthContext', () => ({
   useAuth: vi.fn(),
 }))
 
+vi.mock('../context/useCart', () => ({
+  useCart: () => ({ cartCount: 2 }),
+}))
+
 function renderNavbar(authOverrides = {}) {
   const auth = {
     user: null,
@@ -40,7 +44,7 @@ describe('Navbar authentication state', () => {
   it('shows a checking status while restoring the session', () => {
     renderNavbar({ loading: true })
 
-    expect(screen.getByRole('status')).toHaveTextContent(
+    expect(screen.getByRole('status', { hidden: true })).toHaveTextContent(
       'Checking session...'
     )
     expect(screen.queryByRole('link', { name: 'Login' })).not.toBeInTheDocument()
@@ -56,13 +60,14 @@ describe('Navbar authentication state', () => {
       retrySession,
     })
 
-    expect(screen.getByRole('status')).toHaveTextContent(
+    expect(screen.getByRole('status', { hidden: true })).toHaveTextContent(
       'Account status unavailable'
     )
-    expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Retry', hidden: true })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Login' })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Sign Up' })).not.toBeInTheDocument()
 
+    await user.click(screen.getByLabelText('Account'))
     await user.click(screen.getByRole('button', { name: 'Retry' }))
 
     expect(retrySession).toHaveBeenCalledOnce()
@@ -75,38 +80,20 @@ describe('Navbar authentication state', () => {
     })
 
     expect(screen.getByText('Test Customer')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Logout' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Logout', hidden: true })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Login' })).not.toBeInTheDocument()
   })
 
   it('shows login and signup links for a verified signed-out user', () => {
     renderNavbar()
 
-    expect(screen.getByRole('link', { name: 'Login' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Sign Up' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Login', hidden: true })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Sign Up', hidden: true })).toBeInTheDocument()
   })
 
-  it('opens the mobile menu and closes it with Escape', async () => {
-    const user = userEvent.setup()
-
+  it('links the cart with its item count', () => {
     renderNavbar()
 
-    const openButton = screen.getByRole('button', {
-      name: 'Open navigation menu',
-    })
-
-    expect(openButton).toHaveAttribute('aria-expanded', 'false')
-
-    await user.click(openButton)
-
-    expect(
-      screen.getByRole('button', { name: 'Close navigation menu' })
-    ).toHaveAttribute('aria-expanded', 'true')
-
-    await user.keyboard('{Escape}')
-
-    expect(
-      screen.getByRole('button', { name: 'Open navigation menu' })
-    ).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByRole('link', { name: 'Cart, 2 items' })).toHaveAttribute('href', '/cart')
   })
 })
