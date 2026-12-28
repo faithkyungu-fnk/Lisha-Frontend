@@ -92,7 +92,25 @@ export default function Home() {
             <span>✓ Professional support</span>
           </div>
         </div>
-        <img className="hero-shelf" src="/images/company/image4.jpeg" alt="Animal health products on the shelves at Lisha Agrovet" width="600" height="375" />
+        <div className="hero-farm">
+          <img
+            className="hero-main-image hero-cow-image"
+            src="/images/home/cow.jpg"
+            alt="Healthy cattle on a farm"
+            width="600"
+            height="750"
+            fetchPriority="high"
+          />
+          <img
+            className="hero-secondary-image"
+            src="/images/home/crops.jpg"
+            alt="Healthy growing crops"
+            width="600"
+            height="450"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </section>
       {/* BRAND STRIP */}
       <section className="brand-strip">

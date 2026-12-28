@@ -306,7 +306,22 @@ export default function Shop() {
       </section>
       {cartCount > 0 && (
         <aside className="floating-cart" aria-label="Your cart">
-          <span role="status">{cartCount} {cartCount === 1 ? 'item' : 'items'}</span>
+          <div className="floating-cart-images" aria-hidden="true">
+            {cartItems.slice(0, 3).map((item) => (
+              <img
+                key={item.variantId}
+                src={item.image || '/images/product-placeholder.svg'}
+                alt=""
+                onError={(event) => {
+                  event.currentTarget.onerror = null
+                  event.currentTarget.src = '/images/product-placeholder.svg'
+                }}
+              />
+            ))}
+          </div>
+          <span role="status">
+            {cartCount} {cartCount === 1 ? 'item' : 'items'}
+          </span>
           <Link to="/cart">View cart</Link>
         </aside>
       )}

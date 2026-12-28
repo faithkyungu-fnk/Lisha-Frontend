@@ -148,9 +148,9 @@ export function CartProvider({ children }) {
       }
       addedInfo = {
         name: existingItem.name,
+        image: existingItem.image || '',
         variantId: existingItem.variantId,
         quantity: nextQuantity,
-        message: `Quantity updated to ${nextQuantity}`,
       }
       nextItems = currentItems.map((item) =>
         item.variantId === variant.id
@@ -181,9 +181,9 @@ export function CartProvider({ children }) {
       }
       addedInfo = {
         name: newItem.name,
+        image: newItem.image || '',
         variantId: newItem.variantId,
         quantity: newItem.quantity,
-        message: `${newItem.quantity} ${newItem.quantity === 1 ? 'item' : 'items'} added`,
       }
       nextItems = [
         ...currentItems,
@@ -196,7 +196,12 @@ export function CartProvider({ children }) {
       localStorage.setItem(
         'lisha-cart-recent-add',
         JSON.stringify({
-          items: [{ name: addedInfo.name, variantId: addedInfo.variantId, quantity: addedInfo.quantity }],
+          items: [{
+            name: addedInfo.name,
+            image: addedInfo.image,
+            variantId: addedInfo.variantId,
+            quantity: addedInfo.quantity,
+          }],
           message: addedInfo.message,
           savedAt: Date.now(),
         })

@@ -4,10 +4,8 @@ import './Contact.css'
 
 const WHATSAPP_NUMBER = '254704158848'
 
-const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=-1.264638%2C37.318266'
 const MAPS_EMBED_URL =
-  'https://www.google.com/maps?q=-1.264638,37.318266&z=17&output=embed'
+  'https://www.google.com/maps?q=Lisha+Agrovet,+Tala,+Machakos+County,+Kenya&output=embed'
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -97,22 +95,11 @@ export default function Contact() {
             <div>
               <h3>Visit our shop</h3>
               <p>
-                P8P9+48R, Kisukioni Road, Tala, Machakos County, Kenya
+                Lisha Agrovet, Tala, Machakos County, Kenya.
               </p>
-              <a
-                className="contact-directions"
-                href={MAPS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open location in Google Maps ↗
-              </a>
-              <span>
-                Find us at P8P9+48R, Kisukioni Road, Tala, Machakos County, Kenya.
-              </span>
               <div className="contact-map-embed">
                 <iframe
-                  title="Lisha Agrovet location map"
+                  title="Lisha Agrovet business location"
                   src={MAPS_EMBED_URL}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
