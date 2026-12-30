@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import ProductCard from './ProductCard'
 import { formatPrice } from './formatPrice'
-import { formatSize } from './formatSize'
+import { formatProductSize, formatSize } from './formatSize'
 
 const small = { id: 1, packSize: '10', unit: 'kg', priceCents: 65000, inStock: true }
 const large = { id: 2, packSize: '70', unit: 'kg', priceCents: 380000, inStock: true }
@@ -74,7 +74,35 @@ describe('formatSize', () => {
     ['1', 'litre', '1 litre'],
     ['2', 'litre', '2 litres'],
     ['size', '7', 'Size 7'],
+    ['1', 'each', ''],
   ])('writes %s and %s as %s', (packSize, unit, words) => {
     expect(formatSize({ packSize, unit })).toBe(words)
+  })
+
+  it('hides a size already present in the product name', () => {
+    expect(
+      formatProductSize('10kg Blue line dog meal', {
+        packSize: '10',
+        unit: 'kg',
+      })
+    ).toBe('')
+  })
+
+  it('keeps a meaningful size not present in the product name', () => {
+    expect(
+      formatProductSize('Blue line dog meal', {
+        packSize: '10',
+        unit: 'kg',
+      })
+    ).toBe('10 kg')
+  })
+
+  it('hides the fallback each unit', () => {
+    expect(
+      formatProductSize('Blue line dog meal', {
+        packSize: '1',
+        unit: 'each',
+      })
+    ).toBe('')
   })
 })

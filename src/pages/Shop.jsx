@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getProducts, getCategories } from '../services/productService'
 import { useCart } from '../context/useCart'
+import { formatProductSize } from '../components/ui/formatSize'
 import './Shop.css'
 function formatPrice(cents, currency = 'KES') {
   return new Intl.NumberFormat('en-KE', {
@@ -88,7 +89,7 @@ export default function Shop() {
       const nextQuantity = (existingItem?.quantity || 0) + 1
       setCartFeedback({
         productName: product.name,
-        packLabel: `${variant.packSize} ${variant.unit}`.trim(),
+        packLabel: formatProductSize(product.name, variant),
         quantity: nextQuantity,
       })
       setJustAddedProductId(product.id)
@@ -177,7 +178,8 @@ export default function Shop() {
               {cartFeedback && (
                 <div className="shop-cart-feedback" role="status" aria-live="polite">
                   <span>
-                    Added <strong>{cartFeedback.productName}</strong> ({cartFeedback.packLabel}) to your cart
+                    Added <strong>{cartFeedback.productName}</strong>
+                    {cartFeedback.packLabel && <> ({cartFeedback.packLabel})</>} to your cart
                     {' · '}
                     Quantity in cart: <strong>{cartFeedback.quantity}</strong>
                   </span>
@@ -246,7 +248,7 @@ export default function Shop() {
                                 </strong>
                                 <small>
                                   {variants.length === 1
-                                    ? `${lowestPriceVariant.packSize} ${lowestPriceVariant.unit}`
+                                    ? formatProductSize(product.name, lowestPriceVariant)
                                     : `${availableVariants.length} available pack options`}
                                 </small>
                               </>

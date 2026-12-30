@@ -4,7 +4,7 @@ import { Check, MessageCircle, Plus } from 'lucide-react'
 import Button from './Button'
 import EarTag from './EarTag'
 import { formatPrice } from './formatPrice'
-import { formatSize } from './formatSize'
+import { formatProductSize } from './formatSize'
 
 // One product standing on the shelf, with its price on an ear tag.
 //
@@ -50,7 +50,9 @@ export default function ProductCard({ product, askLink, added, onAdd }) {
           <Link to={`/shop/${product.id}`}>{product.name}</Link>
         </h3>
         {product.brand && <p>{product.brand}</p>}
-        {variants.length === 1 && <p>{formatSize(size)}</p>}
+        {variants.length === 1 && formatProductSize(product.name, size) && (
+          <p>{formatProductSize(product.name, size)}</p>
+        )}
 
         <div className="ds-product-buy">
           {variants.length > 1 && (
@@ -60,9 +62,9 @@ export default function ProductCard({ product, askLink, added, onAdd }) {
               value={sizeId}
               onChange={(event) => setSizeId(Number(event.target.value))}
             >
-              {variants.map((variant) => (
+              {variants.map((variant, index) => (
                 <option key={variant.id} value={variant.id}>
-                  {formatSize(variant)}
+                  {formatProductSize(product.name, variant) || `Option ${index + 1}`}
                   {!variant.inStock && ', out of stock'}
                 </option>
               ))}
