@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getProductById } from '../services/productService'
 import { useCart } from '../context/useCart'
+import { formatProductSize } from '../components/ui/formatSize'
 import './ProductDetails.css'
 
 function formatPrice(cents, currency = 'KES') {
@@ -195,9 +196,9 @@ export default function ProductDetails() {
                       setCartError('')
                     }}
                   >
-                    {product.variants.map((variant) => (
+                    {product.variants.map((variant, index) => (
                       <option key={variant.id} value={variant.id}>
-                        {variant.packSize} {variant.unit}
+                        {formatProductSize(product.name, variant) || `Option ${index + 1}`}
                         {' — '}
                         {formatPrice(variant.priceCents, variant.currency)}
                         {variant.inStock ? '' : ' (Out of stock)'}
@@ -216,9 +217,11 @@ export default function ProductDetails() {
                         selectedVariant.currency
                       )}
                     </strong>
-                    <span>
-                      {selectedVariant.packSize} {selectedVariant.unit}
-                    </span>
+                    {formatProductSize(product.name, selectedVariant) && (
+                      <span>
+                        {formatProductSize(product.name, selectedVariant)}
+                      </span>
+                    )}
                   </div>
 
                   <p className="product-stock-status">

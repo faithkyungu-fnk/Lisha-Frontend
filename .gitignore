@@ -25,3 +25,27 @@ backend/
 *.sw?
 .vercel
 .env*
+.env
+.env.*
+*.pem
+*.key
+secrets/
+instance/
+*.sqlite
+*.db
+
+# Local environment and confidential configuration
+.env
+.env.*
+!.env.example
+
+# Private keys and secrets
+*.pem
+*.key
+secrets/
+
+# Local databases and instance files
+instance/
+*.sqlite
+*.sqlite3
+*.db

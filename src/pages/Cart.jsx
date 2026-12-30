@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/useCart'
+import { formatProductSize } from '../components/ui/formatSize'
 import './Cart.css'
 
 function formatPrice(cents, currency = 'KES') {
@@ -64,8 +65,9 @@ export default function Cart() {
                   <h3>{item.name}</h3>
                   <p>
                     {formatPrice(item.priceCents, item.currency)}
-                    {' / '}
-                    {item.packSize} {item.unit}
+                    {formatProductSize(item.name, item) && (
+                      <> {' / '} {formatProductSize(item.name, item)}</>
+                    )}
                   </p>
 
                   <div className="cart-item-actions">

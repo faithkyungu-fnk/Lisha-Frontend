@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/useCart'
+import { formatProductSize } from '../components/ui/formatSize'
 import { createCheckout } from '../services/checkoutService'
 import {
   getCustomerPaymentStatus,
@@ -370,9 +371,9 @@ function OrderSummary({ cartItems, cartTotalCents }) {
                 {item.name}
               </strong>
 
-              {item.packSize && (
+              {formatProductSize(item.name, item) && (
                 <span className="checkout-product-pack">
-                  {item.packSize} {item.unit}
+                  {formatProductSize(item.name, item)}
                 </span>
               )}
 
