@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import AdminProductsSection from '../components/admin/AdminProductsSection'
 import AdminInventorySection from '../components/admin/AdminInventorySection'
 import AdminOrdersSection from '../components/admin/AdminOrdersSection'
@@ -1248,6 +1248,28 @@ export default function AdminDashboard() {
   const location = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
+  const sidebarCloseTimer = useRef(null)
+
+  function openSidebar() {
+    clearTimeout(sidebarCloseTimer.current)
+    setSidebarOpen(true)
+  }
+
+  function scheduleSidebarClose() {
+    clearTimeout(sidebarCloseTimer.current)
+
+    sidebarCloseTimer.current = setTimeout(() => {
+      if (window.matchMedia('(min-width: 761px)').matches) {
+        setSidebarOpen(false)
+      }
+    }, 180)
+  }
+
+  useEffect(() => {
+    return () => clearTimeout(sidebarCloseTimer.current)
+  }, [])
+
+
   // Keep the open section in the address bar so a page refresh stays on it.
   const requestedSection = location.pathname
     .replace(/^\/admin\/?/, '')
@@ -1255,8 +1277,6 @@ export default function AdminDashboard() {
   const activeSection = navigation.some(item => item.id === requestedSection)
     ? requestedSection
     : 'overview'
-
-  const activeItem = navigation.find(item => item.id === activeSection)
 
   function navigateTo(section) {
     setSidebarOpen(false)
@@ -1303,7 +1323,14 @@ export default function AdminDashboard() {
         />
       )}
 
-      <aside className={`admin-sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}>
+      <aside
+        id="admin-sidebar"
+        aria-hidden={!sidebarOpen}
+        inert={!sidebarOpen}
+        className={`admin-sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}
+        onMouseEnter={openSidebar}
+        onMouseLeave={scheduleSidebarClose}
+      >
         <div className="admin-brand">
           <div className="admin-brand-mark">L</div>
           <div>
@@ -1344,17 +1371,20 @@ export default function AdminDashboard() {
           <button
             type="button"
             className="admin-menu-button"
-            onClick={() => setSidebarOpen(true)}
-            aria-label="Open navigation"
+            onClick={() => {
+              if (window.matchMedia('(max-width: 760px)').matches) {
+                setSidebarOpen(open => !open)
+              }
+            }}
+            onMouseEnter={openSidebar}
+            onMouseLeave={scheduleSidebarClose}
+            onFocus={openSidebar}
+            aria-controls="admin-sidebar"
+            aria-expanded={sidebarOpen}
+            aria-label={sidebarOpen ? 'Close navigation' : 'Open navigation'}
           >
             <Menu size={21} />
           </button>
-
-          <div className="admin-breadcrumb">
-            <span>Admin</span>
-            <span>/</span>
-            <strong>{activeItem?.label}</strong>
-          </div>
 
           <div className="admin-profile">
             <div className="admin-avatar">
